@@ -1,12 +1,12 @@
 // Chrome Web Store listing screenshots (1280×800) of the real extension on public pages.
-// Usage: node scripts/store-screenshots.mjs  →  store/screenshots/*.png
+// Usage: node scripts/store-screenshots.mjs  →  marketing/screenshots/*.png
 import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, 'store', 'screenshots');
+const out = path.join(root, 'marketing', 'screenshots');
 const tmp = path.join(root, 'test', '.store-shots');
 const ext = path.join(tmp, 'ext');
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -24,12 +24,12 @@ Features
 
 How to use: click the toolbar button, use the right-click menu, or press Alt+Shift+P.
 
-Source code, issues and feature requests: https://github.com/luistodobom/pagetopdf
+Source code, issues and feature requests: https://github.com/luistodobom/OpenRobin/tree/main/extensions/pagetopdf
 
-**Homepage URL:** https://github.com/luistodobom/pagetopdf
-**Support URL:** https://github.com/luistodobom/pagetopdf/issues
+**Homepage URL:** https://github.com/luistodobom/OpenRobin/tree/main/extensions/pagetopdf
+**Support URL:** https://github.com/luistodobom/OpenRobin/issues
 
-**Screenshots:** store/screenshots/1-popup.png … 4-dark.png (1280×800).
+**Screenshots:** marketing/screenshots/1-popup.png … 4-dark.png (1280×800).
 **Small promo tile (optional):** 440×280.
 
 ## Privacy practices tab
@@ -71,7 +71,7 @@ Optional and never requested at install. Chrome sometimes refuses the one-time a
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** https://github.com/luistodobom/pagetopdf/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/luistodobom/OpenRobin/blob/main/extensions/pagetopdf/PRIVACY.md
 (Live once PRIVACY.md is pushed to main.)
 
 ## Distribution tab

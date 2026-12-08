@@ -1,8 +1,11 @@
 node_modules/
-test/out/
-test/.profile*/
 dist/
 .DS_Store
-test/.build*/
 .claude/
 xcuserdata/
+**/test/out/
+**/test/.profile*/
+**/test/.build*/
+**/test/.store-shots/
+PLAYBOOK.md
+CLAUDE.md
