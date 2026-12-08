@@ -1,5 +1,6 @@
 import { hydrateIcons, initPageChrome, toast } from './icons.js';
 import { getSettings, setSettings, DEFAULTS, PAPER_SIZES } from '../lib/settings.js';
+import { BROWSER, BROWSER_NAME, IS_CHROME, CAN_HIRES, CAN_DOWNLOAD, CAN_AUTO_DOWNLOAD } from '../lib/platform.js';
 
 hydrateIcons();
 initPageChrome();
@@ -21,7 +22,7 @@ const SECTIONS = [
     { key: 'oneClick', type: 'bool', label: 'One-click capture', help: 'Clicking the toolbar button starts a capture immediately instead of opening the menu.' },
   ]},
   { title: 'Toolbar button', rows: [
-    { key: 'toolbarIcon', type: 'select', label: 'Toolbar icon', help: 'Chrome doesn’t let extensions see your toolbar’s colour (custom themes can make it light even in dark mode), so pick whichever stands out on your toolbar.', options: { black: 'Black — for light toolbars', white: 'White — for dark toolbars' } },
+    { key: 'toolbarIcon', type: 'select', label: 'Toolbar icon', help: `${BROWSER_NAME} doesn’t let extensions see your toolbar’s colour (custom themes can make it light even in dark mode), so pick whichever stands out on your toolbar.`, options: { black: 'Black — for light toolbars', white: 'White — for dark toolbars' } },
   ]},
   { title: 'Images & downloads', rows: [
     { key: 'imageFormat', type: 'select', label: 'Default image format', options: { png: 'PNG — lossless', jpg: 'JPG — smaller' } },
@@ -44,6 +45,15 @@ const SECTIONS = [
   ]},
 ];
 
+// Features some browsers don't offer (see lib/platform.js): drop their rows.
+const UNSUPPORTED = new Set([
+  ...(CAN_HIRES ? [] : ['hiRes', 'hiResScale']),
+  ...(CAN_AUTO_DOWNLOAD ? [] : ['autoDownload']),
+  ...(CAN_DOWNLOAD ? [] : ['saveAs', 'directory']),
+]);
+for (const sec of SECTIONS) sec.rows = sec.rows.filter(r => !UNSUPPORTED.has(r.key));
+if (!CAN_DOWNLOAD) SECTIONS.find(x => x.title === 'Images & downloads').title = 'Images';
+
 function rowHTML(r) {
   const help = r.help ? `<small>${r.help}</small>` : '';
   let ctl = '';
@@ -65,24 +75,51 @@ for (const sec of SECTIONS) {
   root.appendChild(el);
 }
 const cmd = (await chrome.commands.getAll()).find(c => c.name === 'capture-page');
+// Firefox 137+ can open its shortcut editor; Safari has none.
+const canChangeShortcut = IS_CHROME || !!chrome.commands.openShortcutSettings;
+const SHORTCUT_HELP = {
+  chrome: 'Change it on Chrome’s keyboard shortcuts page.',
+  firefox: 'Change it in Firefox’s add-ons manager (Manage Extension Shortcuts).',
+  safari: 'Safari doesn’t let you change extension shortcuts.',
+}[BROWSER];
+const incognitoAllowed = await chrome.extension.isAllowedIncognitoAccess().catch(() => false);
+const PRIVATE = {
+  chrome: {
+    title: 'Incognito windows',
+    allowed: 'Allowed. Captures taken in incognito are kept only in incognito and deleted when you close all incognito windows.',
+    notAllowed: 'Not allowed. To capture in incognito, turn on “Allow in Incognito” on the extension’s details page. Captures taken there stay in incognito and are deleted when it closes.',
+  },
+  firefox: {
+    title: 'Private windows',
+    allowed: 'Allowed. Captures taken in private windows are only listed there and are deleted when you close the last private window.',
+    notAllowed: 'Not allowed. To capture in private windows, open Firefox’s add-ons manager (about:addons), choose PageToPDF and set “Run in Private Windows” to Allow. Captures taken there are deleted when you close the last private window.',
+  },
+  safari: {
+    title: 'Private windows',
+    allowed: 'Allowed. Captures taken in private windows are only listed there and are deleted when you close the last private window.',
+    notAllowed: 'To capture in private windows, turn on “Allow in Private Browsing” for PageToPDF in Safari Settings → Extensions. Captures taken there are deleted when you close the last private window.',
+  },
+}[BROWSER];
 const extra = document.createElement('section');
 extra.className = 'settings';
 extra.id = 'shortcut';
 extra.innerHTML = `<div class="sec-head"><h2 class="sec-title">Keyboard shortcut &amp; reset</h2></div>
   <div class="card">
-    <div class="row"><span class="lbl"><b>Capture full page</b><small>Change it on Chrome’s keyboard shortcuts page.</small></span>
-      <span class="ctl"><span class="kbd">${cmd?.shortcut || 'Not set'}</span><button class="btn" id="sc">Change</button></span></div>
-    <div class="row" id="incognitoRow"><span class="lbl"><b>Incognito windows</b><small>${await chrome.extension.isAllowedIncognitoAccess()
-      ? 'Allowed. Captures taken in incognito are kept only in incognito and deleted when you close all incognito windows.'
-      : 'Not allowed. To capture in incognito, turn on “Allow in Incognito” on the extension’s details page. Captures taken there stay in incognito and are deleted when it closes.'}</small></span>
-      <span class="ctl">${await chrome.extension.isAllowedIncognitoAccess() ? '' : '<button class="btn" id="incog">Details</button>'}</span></div>
+    <div class="row"><span class="lbl"><b>Capture full page</b><small>${SHORTCUT_HELP}</small></span>
+      <span class="ctl"><span class="kbd">${cmd?.shortcut || 'Not set'}</span>${canChangeShortcut ? '<button class="btn" id="sc">Change</button>' : ''}</span></div>
+    <div class="row" id="incognitoRow"><span class="lbl"><b>${PRIVATE.title}</b><small>${incognitoAllowed ? PRIVATE.allowed : PRIVATE.notAllowed}</small></span>
+      <span class="ctl">${incognitoAllowed || !IS_CHROME ? '' : '<button class="btn" id="incog">Details</button>'}</span></div>
     <div class="row" id="accessRow"><span class="lbl"><b>Site access</b><small id="accessText"></small></span>
       <span class="ctl"><button class="btn" id="accessBtn"></button></span></div>
     <div class="row"><span class="lbl"><b>Reset settings</b><small>Restore all settings to their original defaults.</small></span>
       <span class="ctl"><button class="btn" id="reset">Reset</button></span></div>
   </div>`;
 root.appendChild(extra);
-document.getElementById('sc').onclick = e => { e.preventDefault(); chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }); };
+document.getElementById('sc')?.addEventListener('click', e => {
+  e.preventDefault();
+  if (IS_CHROME) chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  else chrome.commands.openShortcutSettings();
+});
 document.getElementById('incog')?.addEventListener('click', () => chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` }));
 
 // Site access. Normally Chrome grants PageToPDF one-time access to a tab when you click its
@@ -93,8 +130,8 @@ async function paintAccess() {
   const all = origins.some(o => o === '<all_urls>' || o === '*://*/*');
   const sites = origins.filter(o => o !== '<all_urls>' && o !== '*://*/*').map(o => o.replace(/^\w+:\/\/|\/\*$/g, ''));
   document.getElementById('accessText').textContent = all
-    ? 'Allowed on all sites: captures never depend on Chrome’s one-time permission.'
-    : `Only when you click the toolbar button${sites.length ? `, plus always on ${sites.join(', ')}` : ''}. If Chrome refuses a capture, allow the site from the popup, or allow all sites here.`;
+    ? `Allowed on all sites: captures never depend on ${BROWSER_NAME}’s one-time permission.`
+    : `Only when you click the toolbar button${sites.length ? `, plus always on ${sites.join(', ')}` : ''}. If ${BROWSER_NAME} refuses a capture, allow the site from the popup, or allow all sites here.`;
   const btn = document.getElementById('accessBtn');
   btn.textContent = all || sites.length ? 'Remove access' : 'Allow on all sites';
   btn.onclick = async () => {

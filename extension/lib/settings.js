@@ -1,4 +1,5 @@
 // Central definition of user settings and their defaults.
+import { CAN_HIRES, CAN_AUTO_DOWNLOAD } from './platform.js';
 export const PAPER_SIZES = {
   // width x height in PDF points (1/72 inch), portrait.
   letter: { label: 'Letter (8.5 × 11 in)', w: 612, h: 792 },
@@ -48,7 +49,11 @@ export const DEFAULTS = {
 
 export async function getSettings() {
   const stored = await chrome.storage.sync.get(DEFAULTS);
-  return { ...DEFAULTS, ...stored };
+  const s = { ...DEFAULTS, ...stored };
+  // Settings sync between browsers: ignore ones this browser can't honour.
+  if (!CAN_HIRES) s.hiRes = false;
+  if (!CAN_AUTO_DOWNLOAD) s.autoDownload = 'none';
+  return s;
 }
 
 export async function setSettings(patch) {

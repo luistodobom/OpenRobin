@@ -1,5 +1,9 @@
 import { hydrateIcons, initPageChrome, toast } from './icons.js';
-import { listCaptures, deleteCapture } from '../lib/db.js';
+import { listCaptures as listAll, deleteCapture } from '../lib/db.js';
+import { SPLIT_INCOGNITO, IN_PRIVATE } from '../lib/platform.js';
+
+// Firefox/Safari share one database between regular and private windows: show each only its own.
+const listCaptures = async () => (await listAll()).filter(c => SPLIT_INCOGNITO || c.private === IN_PRIVATE);
 import { formatDateTime } from '../lib/util.js';
 
 hydrateIcons();

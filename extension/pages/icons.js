@@ -1,5 +1,6 @@
 // Inline SVG icon set: monochrome outline glyphs on a 24x24 grid, drawn with
 // currentColor so they follow the theme (Material Symbols-like weight).
+import { IS_CHROME } from '../lib/platform.js';
 
 const P = {
   // Brand glyph: a page inside viewfinder corners (capture frame). Outline version of icons/icon.svg.
@@ -84,7 +85,11 @@ export function toast(msg, ms = 2600) {
 
 // Shared behaviour of the captures/settings page chrome (toolbar + navigation rail).
 export function initPageChrome() {
-  document.getElementById('navShortcuts')?.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
+  const nav = document.getElementById('navShortcuts');
+  // Chrome: its shortcuts page. Firefox 137+: its shortcut editor. Safari: no way to change them.
+  if (IS_CHROME) nav?.addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
+  else if (chrome.commands.openShortcutSettings) nav?.addEventListener('click', () => chrome.commands.openShortcutSettings());
+  else nav?.remove();
   const bar = document.querySelector('.cr-toolbar');
   if (bar) addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 0), { passive: true });
 }

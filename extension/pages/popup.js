@@ -1,6 +1,7 @@
 import { hydrateIcons } from './icons.js';
 import { getSettings, setSettings } from '../lib/settings.js';
 import { listCaptures } from '../lib/db.js';
+import { CAN_HIRES } from '../lib/platform.js';
 
 hydrateIcons();
 const $ = id => document.getElementById(id);
@@ -16,6 +17,7 @@ for (const key of ['removeBackgrounds', 'hiRes', 'adjustRepeating']) {
   });
 }
 $('hiResRow').hidden = !settings.hiRes;
+if (!CAN_HIRES) $('hiRes').closest('.row').remove(); // Chrome only (debugger API)
 const seg = $('hiResScale');
 const paintSeg = v => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.v) === Number(v)));
 paintSeg(settings.hiResScale);

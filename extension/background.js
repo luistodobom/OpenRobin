@@ -1,8 +1,10 @@
 import { getSettings } from './lib/settings.js';
 import { initThemeIcon } from './lib/theme-icon.js';
-import { putCapture } from './lib/db.js';
+import { putCapture, listCaptures, deleteCapture, serveDb } from './lib/db.js';
 import { Stitcher, makeThumb } from './lib/stitcher.js';
 import { buildFilename, sleep } from './lib/util.js';
+import { BROWSER, BROWSER_NAME, CAN_HIRES, IS_CHROME, SPLIT_INCOGNITO } from './lib/platform.js';
+import { exportImage, exportPDF } from './lib/export.js';
 
 initThemeIcon(); // toolbar icon colour from the 'toolbarIcon' setting (black by default)
 
@@ -68,7 +70,7 @@ function createMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: 'capture', title: 'Capture full page', contexts: ['page', 'action'] });
     chrome.contextMenus.create({ id: 'capture-nobg', title: 'Capture full page without backgrounds', contexts: ['page', 'action'] });
-    chrome.contextMenus.create({ id: 'capture-hires', title: 'Capture full page in high resolution', contexts: ['page', 'action'] });
+    if (CAN_HIRES) chrome.contextMenus.create({ id: 'capture-hires', title: 'Capture full page in high resolution', contexts: ['page', 'action'] });
     chrome.contextMenus.create({ id: 'capture-visible', title: 'Capture visible area only', contexts: ['page', 'action'] });
     chrome.contextMenus.create({ id: 'files', title: 'Open captured files', contexts: ['action'] });
     chrome.contextMenus.create({ id: 'stop-keep', title: 'Stop capture and save what’s captured', contexts: ['page', 'action'], visible: false });
@@ -85,6 +87,19 @@ chrome.runtime.onInstalled.addListener(async () => {
 // (chrome.storage settings are still shared). That instance never receives onInstalled and
 // its context menus are separate, so it registers them itself on every start.
 if (chrome.extension.inIncognitoContext) createMenus();
+// Firefox and Safari only support "spanning" incognito: one background for every window, so
+// captures from private windows share the database with regular ones. Those are tagged
+// (rec.private), hidden from regular windows, and deleted once no private window is left.
+if (!SPLIT_INCOGNITO) {
+  if (!IS_CHROME) createMenus(); // menus may not survive a background restart outside Chrome
+  const purgePrivate = async () => {
+    const wins = await chrome.windows.getAll().catch(() => null);
+    if (!wins || wins.some(w => w.incognito)) return;
+    for (const c of await listCaptures().catch(() => [])) if (c.private) await deleteCapture(c.id).catch(() => {});
+  };
+  chrome.windows.onRemoved.addListener(purgePrivate);
+  purgePrivate(); // also covers a browser that quit with private windows open
+}
 chrome.runtime.onStartup.addListener(syncActionMode);
 chrome.storage.onChanged.addListener(c => { if (c.oneClick) syncActionMode(); });
 
@@ -125,6 +140,7 @@ chrome.commands.onCommand.addListener(async (cmd, tab) => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === 'db') return serveDb(msg, sendResponse); // private-window pages (lib/db.js)
   if (msg.type === 'capture') {
     chrome.tabs.get(msg.tabId).then(tab => startCapture(tab, msg.overrides || {}));
     sendResponse({ ok: true });
@@ -202,6 +218,7 @@ async function waitForFront(tab, stopper) {
 // Chrome kept refusing chrome.tabs.captureVisibleTab for this window; the caller switches to
 // the debugger's screenshot instead (see screenshotFallback).
 class ScreenshotRefused extends Error {}
+const CAPTURE_INTERVAL = BROWSER === 'firefox' ? 0 : 520;
 
 async function grabVisible(tab, stopper) {
   const sleep = ms => stopper.sleep(ms);
@@ -210,13 +227,13 @@ async function grabVisible(tab, stopper) {
   // A refusal for our (front) tab: retry briefly, then let the caller fall back.
   const refused = async e => {
     refusedSince ||= Date.now();
-    report(tab.id, { ...running.get(tab.id), step: `Chrome refused the screenshot (${e.message.replace(/\.$/, '')}); retrying…` });
+    report(tab.id, { ...running.get(tab.id), step: `${BROWSER_NAME} refused the screenshot (${e.message.replace(/\.$/, '')}); retrying…` });
     if (Date.now() - refusedSince > 3000) throw new ScreenshotRefused(e.message);
     await sleep(250);
   };
-  // chrome.tabs.captureVisibleTab is limited to 2 calls/second.
+  // chrome.tabs.captureVisibleTab is limited to 2 calls/second in Chrome (Firefox has no limit).
   for (let attempt = 0; ; attempt++) {
-    const wait = 520 - (Date.now() - lastCapture);
+    const wait = CAPTURE_INTERVAL - (Date.now() - lastCapture);
     if (wait > 0) await sleep(wait);
     stopper.throwIfCancelled();
     await waitForFront(tab, stopper); // right before the shot: a tab switch during the wait counts
@@ -255,7 +272,7 @@ function attachError(e) {
     return new HiResUnavailable('Another debugger (DevTools or an extension) is attached to this tab, so high resolution was not available.');
   }
   if (/cannot (access|attach)|not allowed|chrome:\/\/|chrome-extension:|devtools:\/\//i.test(m)) {
-    return new HiResUnavailable('Chrome does not allow high-resolution capture of this page.');
+    return new HiResUnavailable(`${BROWSER_NAME} does not allow high-resolution capture of this page.`);
   }
   return new HiResUnavailable(`High resolution is unavailable (${m}).`);
 }
@@ -366,7 +383,7 @@ const FALLBACK_NOTE = 'Chrome refused normal screenshots in this window, so this
 // Screenshots and page scripts rely on the one-time 'activeTab' permission Chrome grants when
 // the toolbar button is clicked. If Chrome refuses (the grant didn't cover this page, or was
 // withdrawn), the popup offers to allow the site permanently (optional host permission).
-const NEEDS_ACCESS = /'<all_urls>' or 'activeTab' permission is required|Cannot access contents of|must request permission to access/i;
+const NEEDS_ACCESS = /'<all_urls>' or 'activeTab' permission is required|Cannot access contents of|must request permission to access|Missing activeTab permission|Missing host permission/i; // Chrome | Firefox
 function needsSiteAccess(e, tab) {
   if (!NEEDS_ACCESS.test(String(e?.message || e))) return null;
   try {
@@ -394,6 +411,7 @@ export async function startCapture(tab, overrides = {}) {
   let cancelled = false;
   try {
     const settings = { ...(await getSettings()), ...overrides };
+    if (!CAN_HIRES) settings.hiRes = false;
     stopper.throwIfCancelled();
     try {
       await retryTransient(() => chrome.scripting.executeScript({ target: { tabId }, files: ['agent.js'] }), stopper);
@@ -413,13 +431,14 @@ export async function startCapture(tab, overrides = {}) {
     stopper.committed = true; // from here on the capture is saved; stopping is ignored
     syncStopMenus();
     const { hiResUsed, hiResNote: note, ...capture } = result;
-    const hiResNote = settings.hiRes && !injected && !settings.visibleOnly ? 'Chrome does not allow high-resolution capture of this page.' : note;
+    const hiResNote = settings.hiRes && !injected && !settings.visibleOnly ? `${BROWSER_NAME} does not allow high-resolution capture of this page.` : note;
     const thumb = await makeThumb(capture.tiles[0]);
     const rec = {
       id: crypto.randomUUID(),
       url: tab.url || result.url || '',
       title: result.title || tab.title || '',
       createdAt: Date.now(),
+      ...(tab.incognito && !SPLIT_INCOGNITO ? { private: true } : {}),
       ...capture,
       thumb,
       capturedWith: {
@@ -447,7 +466,7 @@ export async function startCapture(tab, overrides = {}) {
     console.error('Capture failed', e);
     const access = needsSiteAccess(e, tab);
     report(tabId, access
-      ? { stage: 'error', error: `Chrome didn’t allow PageToPDF to capture ${access.host} this time. Allow it on this site and try again.`, needsAccess: access.pattern, host: access.host }
+      ? { stage: 'error', error: `${BROWSER_NAME} didn’t allow PageToPDF to capture ${access.host} this time. Allow it on this site and try again.`, needsAccess: access.pattern, host: access.host }
       : { stage: 'error', error: String(e.message || e) });
     setTimeout(() => chrome.action.setBadgeText({ text: '', tabId }).catch(() => {}), 6000);
     throw e;
@@ -498,7 +517,7 @@ async function captureVisibleOnly(tab, settings, injected, stopper) {
       if (shooter) blob = await shooter.grab();
       else {
         try { blob = await grabVisible(tab, stopper); } catch (e) {
-          if (!(e instanceof ScreenshotRefused) || !injected) throw e;
+          if (!(e instanceof ScreenshotRefused) || !injected || !CAN_HIRES) throw e;
           const [{ result: dpr }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => devicePixelRatio });
           shooter = await screenshotFallback(tab.id, dpr || 1, e.message, stopper);
           visibleFallback = true;
@@ -564,7 +583,7 @@ async function captureFull(tab, settings, setShooter, stopper) {
     try {
       return await grabVisible(tab, stopper);
     } catch (e) {
-      if (!(e instanceof ScreenshotRefused)) throw e;
+      if (!(e instanceof ScreenshotRefused) || !CAN_HIRES) throw e;
       // Keep the pixel density of the frames already stitched (or the page's own).
       shooter = await screenshotFallback(tabId, stitcher ? stitcher.scale : (m.dpr || 1), e.message, stopper);
       setShooter(shooter); fallbackUsed = true;
@@ -736,15 +755,28 @@ async function ensureOffscreen() {
   }
 }
 
+// Firefox: the background is an event page with a DOM, so it can make blob URLs itself.
+async function exportHere(rec, fmt, settings) {
+  const files = fmt === 'pdf'
+    ? [{ blob: await exportPDF(rec, settings), ext: 'pdf', suffix: '' }]
+    : await exportImage(rec, fmt, settings.jpgQuality);
+  return { files: files.map(f => ({ url: URL.createObjectURL(f.blob), ext: f.ext, suffix: f.suffix })) };
+}
+
 async function autoDownload(rec, settings) {
-  await ensureOffscreen();
   const fmt = settings.autoDownload;
-  const res = await chrome.runtime.sendMessage({ type: 'offscreen-export', id: rec.id, format: fmt, settings });
+  const offscreen = !!chrome.offscreen;
+  if (offscreen) await ensureOffscreen();
+  const res = offscreen
+    ? await chrome.runtime.sendMessage({ type: 'offscreen-export', id: rec.id, format: fmt, settings })
+    : await exportHere(rec, fmt, settings);
   if (!res || res.error) throw new Error(res?.error || 'Export failed');
   for (const f of res.files) {
     await chrome.downloads.download({ url: f.url, filename: buildFilename(settings.filenameTemplate, rec, f.ext, settings.directory).replace(/(\.\w+)$/, (f.suffix || '') + '$1'), saveAs: false });
   }
-  setTimeout(() => chrome.runtime.sendMessage({ type: 'offscreen-revoke', urls: res.files.map(f => f.url) }).catch(() => {}), 60000);
+  setTimeout(() => offscreen
+    ? chrome.runtime.sendMessage({ type: 'offscreen-revoke', urls: res.files.map(f => f.url) }).catch(() => {})
+    : res.files.forEach(f => URL.revokeObjectURL(f.url)), 60000);
 }
 
 // Test hook (used by the automated test-suite through the service worker).

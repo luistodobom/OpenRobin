@@ -1,0 +1,617 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		939F45FA30C86923003E3BC3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939F45F930C86923003E3BC3 /* AppDelegate.swift */; };
+		939F45FE30C86923003E3BC3 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 939F45FC30C86923003E3BC3 /* Main.html */; };
+		939F460030C86923003E3BC3 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 939F45FF30C86923003E3BC3 /* Icon.png */; };
+		939F460230C86923003E3BC3 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 939F460130C86923003E3BC3 /* Style.css */; };
+		939F460430C86923003E3BC3 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 939F460330C86923003E3BC3 /* Script.js */; };
+		939F460630C86923003E3BC3 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939F460530C86923003E3BC3 /* ViewController.swift */; };
+		939F460930C86923003E3BC3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 939F460730C86923003E3BC3 /* Main.storyboard */; };
+		939F460B30C86923003E3BC3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 939F460A30C86923003E3BC3 /* Assets.xcassets */; };
+		939F461230C86923003E3BC3 /* PageToPDF Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 939F461130C86923003E3BC3 /* PageToPDF Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		939F461730C86924003E3BC3 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939F461630C86924003E3BC3 /* SafariWebExtensionHandler.swift */; };
+		939F462930C86924003E3BC3 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 939F462330C86924003E3BC3 /* background.js */; };
+		939F462A30C86924003E3BC3 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 939F462430C86924003E3BC3 /* icons */; };
+		939F462B30C86924003E3BC3 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 939F462530C86924003E3BC3 /* manifest.json */; };
+		939F462C30C86924003E3BC3 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 939F462630C86924003E3BC3 /* lib */; };
+		939F462D30C86924003E3BC3 /* pages in Resources */ = {isa = PBXBuildFile; fileRef = 939F462730C86924003E3BC3 /* pages */; };
+		939F462E30C86924003E3BC3 /* agent.js in Resources */ = {isa = PBXBuildFile; fileRef = 939F462830C86924003E3BC3 /* agent.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		939F461330C86923003E3BC3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 939F45EE30C86923003E3BC3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 939F461030C86923003E3BC3;
+			remoteInfo = "PageToPDF Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		939F461E30C86924003E3BC3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				939F461230C86923003E3BC3 /* PageToPDF Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		939F45F630C86923003E3BC3 /* PageToPDF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PageToPDF.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		939F45F930C86923003E3BC3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		939F45FD30C86923003E3BC3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		939F45FF30C86923003E3BC3 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		939F460130C86923003E3BC3 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		939F460330C86923003E3BC3 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		939F460530C86923003E3BC3 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		939F460830C86923003E3BC3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		939F460A30C86923003E3BC3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		939F460C30C86923003E3BC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		939F461130C86923003E3BC3 /* PageToPDF Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "PageToPDF Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		939F461630C86924003E3BC3 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		939F461830C86924003E3BC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		939F462330C86924003E3BC3 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		939F462430C86924003E3BC3 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../dist/safari/icons; sourceTree = "<group>"; };
+		939F462530C86924003E3BC3 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		939F462630C86924003E3BC3 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		939F462730C86924003E3BC3 /* pages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = pages; path = ../../../dist/safari/pages; sourceTree = "<group>"; };
+		939F462830C86924003E3BC3 /* agent.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = agent.js; path = ../../../dist/safari/agent.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		939F45F330C86923003E3BC3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939F460E30C86923003E3BC3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		939F45ED30C86923003E3BC3 = {
+			isa = PBXGroup;
+			children = (
+				939F45F830C86923003E3BC3 /* PageToPDF */,
+				939F461530C86924003E3BC3 /* PageToPDF Extension */,
+				939F45F730C86923003E3BC3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		939F45F730C86923003E3BC3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				939F45F630C86923003E3BC3 /* PageToPDF.app */,
+				939F461130C86923003E3BC3 /* PageToPDF Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		939F45F830C86923003E3BC3 /* PageToPDF */ = {
+			isa = PBXGroup;
+			children = (
+				939F45F930C86923003E3BC3 /* AppDelegate.swift */,
+				939F460530C86923003E3BC3 /* ViewController.swift */,
+				939F460730C86923003E3BC3 /* Main.storyboard */,
+				939F460A30C86923003E3BC3 /* Assets.xcassets */,
+				939F460C30C86923003E3BC3 /* Info.plist */,
+				939F45FB30C86923003E3BC3 /* Resources */,
+			);
+			path = PageToPDF;
+			sourceTree = "<group>";
+		};
+		939F45FB30C86923003E3BC3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				939F45FC30C86923003E3BC3 /* Main.html */,
+				939F45FF30C86923003E3BC3 /* Icon.png */,
+				939F460130C86923003E3BC3 /* Style.css */,
+				939F460330C86923003E3BC3 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		939F461530C86924003E3BC3 /* PageToPDF Extension */ = {
+			isa = PBXGroup;
+			children = (
+				939F462230C86924003E3BC3 /* Resources */,
+				939F461630C86924003E3BC3 /* SafariWebExtensionHandler.swift */,
+				939F461830C86924003E3BC3 /* Info.plist */,
+			);
+			path = "PageToPDF Extension";
+			sourceTree = "<group>";
+		};
+		939F462230C86924003E3BC3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				939F462330C86924003E3BC3 /* background.js */,
+				939F462430C86924003E3BC3 /* icons */,
+				939F462530C86924003E3BC3 /* manifest.json */,
+				939F462630C86924003E3BC3 /* lib */,
+				939F462730C86924003E3BC3 /* pages */,
+				939F462830C86924003E3BC3 /* agent.js */,
+			);
+			name = Resources;
+			path = "PageToPDF Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		939F45F530C86923003E3BC3 /* PageToPDF */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939F461F30C86924003E3BC3 /* Build configuration list for PBXNativeTarget "PageToPDF" */;
+			buildPhases = (
+				939F45F230C86923003E3BC3 /* Sources */,
+				939F45F330C86923003E3BC3 /* Frameworks */,
+				939F45F430C86923003E3BC3 /* Resources */,
+				939F461E30C86924003E3BC3 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				939F461430C86923003E3BC3 /* PBXTargetDependency */,
+			);
+			name = PageToPDF;
+			packageProductDependencies = (
+			);
+			productName = PageToPDF;
+			productReference = 939F45F630C86923003E3BC3 /* PageToPDF.app */;
+			productType = "com.apple.product-type.application";
+		};
+		939F461030C86923003E3BC3 /* PageToPDF Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939F461B30C86924003E3BC3 /* Build configuration list for PBXNativeTarget "PageToPDF Extension" */;
+			buildPhases = (
+				939F460D30C86923003E3BC3 /* Sources */,
+				939F460E30C86923003E3BC3 /* Frameworks */,
+				939F460F30C86923003E3BC3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "PageToPDF Extension";
+			packageProductDependencies = (
+			);
+			productName = "PageToPDF Extension";
+			productReference = 939F461130C86923003E3BC3 /* PageToPDF Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		939F45EE30C86923003E3BC3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					939F45F530C86923003E3BC3 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					939F461030C86923003E3BC3 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = 939F45F130C86923003E3BC3 /* Build configuration list for PBXProject "PageToPDF" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 939F45ED30C86923003E3BC3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 939F45F730C86923003E3BC3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				939F45F530C86923003E3BC3 /* PageToPDF */,
+				939F461030C86923003E3BC3 /* PageToPDF Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		939F45F430C86923003E3BC3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939F460030C86923003E3BC3 /* Icon.png in Resources */,
+				939F460930C86923003E3BC3 /* Main.storyboard in Resources */,
+				939F460430C86923003E3BC3 /* Script.js in Resources */,
+				939F45FE30C86923003E3BC3 /* Main.html in Resources */,
+				939F460B30C86923003E3BC3 /* Assets.xcassets in Resources */,
+				939F460230C86923003E3BC3 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939F460F30C86923003E3BC3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939F462930C86924003E3BC3 /* background.js in Resources */,
+				939F462D30C86924003E3BC3 /* pages in Resources */,
+				939F462E30C86924003E3BC3 /* agent.js in Resources */,
+				939F462B30C86924003E3BC3 /* manifest.json in Resources */,
+				939F462C30C86924003E3BC3 /* lib in Resources */,
+				939F462A30C86924003E3BC3 /* icons in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		939F45F230C86923003E3BC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939F460630C86923003E3BC3 /* ViewController.swift in Sources */,
+				939F45FA30C86923003E3BC3 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939F460D30C86923003E3BC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939F461730C86924003E3BC3 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		939F461430C86923003E3BC3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 939F461030C86923003E3BC3 /* PageToPDF Extension */;
+			targetProxy = 939F461330C86923003E3BC3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		939F45FC30C86923003E3BC3 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				939F45FD30C86923003E3BC3 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		939F460730C86923003E3BC3 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				939F460830C86923003E3BC3 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		939F461930C86924003E3BC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		939F461A30C86924003E3BC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		939F461C30C86924003E3BC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PageToPDF Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PageToPDF Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PageToPDF.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		939F461D30C86924003E3BC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PageToPDF Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PageToPDF Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PageToPDF.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		939F462030C86924003E3BC3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PageToPDF/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PageToPDF;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PageToPDF;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		939F462130C86924003E3BC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PageToPDF/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PageToPDF;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PageToPDF;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		939F45F130C86923003E3BC3 /* Build configuration list for PBXProject "PageToPDF" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939F461930C86924003E3BC3 /* Debug */,
+				939F461A30C86924003E3BC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		939F461B30C86924003E3BC3 /* Build configuration list for PBXNativeTarget "PageToPDF Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939F461C30C86924003E3BC3 /* Debug */,
+				939F461D30C86924003E3BC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		939F461F30C86924003E3BC3 /* Build configuration list for PBXNativeTarget "PageToPDF" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939F462030C86924003E3BC3 /* Debug */,
+				939F462130C86924003E3BC3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 939F45EE30C86923003E3BC3 /* Project object */;
+}

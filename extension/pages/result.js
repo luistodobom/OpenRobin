@@ -748,7 +748,12 @@ $('dlPdf').onclick = () => download('pdf');
 async function saveBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   try {
-    await chrome.downloads.download({ url, filename, saveAs: !!settings.saveAs });
+    if (chrome.downloads) await chrome.downloads.download({ url, filename, saveAs: !!settings.saveAs });
+    else {
+      // Safari has no downloads API: a download link saves to the user's Downloads folder.
+      const a = Object.assign(document.createElement('a'), { href: url, download: filename.split('/').pop() });
+      document.body.append(a); a.click(); a.remove();
+    }
   } finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
 }
 
