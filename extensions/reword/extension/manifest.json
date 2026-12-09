@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "ReWord — Private AI Writing & Translation",
+  "short_name": "ReWord",
+  "version": "1.0.0",
+  "description": "Grammar, rewrites and translation of text, pages and documents, with the AI on your device. Offline, unlimited, free and open source.",
+  "minimum_chrome_version": "138",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "ReWord",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-light-16.png",
+      "32": "icons/toolbar-light-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "pages/options.html",
+  "incognito": "spanning",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/core.js",
+        "content/fields.js",
+        "content/select.js",
+        "content/page.js",
+        "content/subtitles.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "translate-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Translate this page (again to show the original)"
+    },
+    "rewrite-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Rewrite or translate the selected text"
+    }
+  }
+}

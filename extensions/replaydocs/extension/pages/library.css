@@ -1,0 +1,19 @@
+/* Library: a list like chrome://history: date headings, then a card of rows. */
+.howto { display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; margin: 12px 0 20px; }
+.howto-ic { color: var(--accent); display: grid; }
+.howto-ic svg.i { width: 28px; height: 28px; stroke-width: 1.6; }
+.howto p { margin: 2px 0 0; color: var(--text-2); }
+.day { margin: 0 0 16px; }
+.day h2 { margin: 16px 0 8px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.doc-row { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 8px 8px 20px; }
+.doc-row + .doc-row { border-top: 1px solid var(--border); }
+.doc-row .kind { color: var(--accent); display: grid; flex: none; }
+.doc-row .body { flex: 1; min-width: 0; }
+.doc-row a.t { color: var(--text); font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-row a.t:hover { text-decoration: underline; }
+.doc-row .m { color: var(--text-2); font-size: 12px; }
+.doc-row .when { color: var(--text-2); font-size: 12px; flex: none; }
+.doc-row .tag { color: var(--paste-tag, #b26a00); }
+@media (prefers-color-scheme: dark) { .doc-row .tag { color: #fdd663; } }
+.foot { margin: 24px 0 0; font-size: 12px; }
+.foot button { vertical-align: baseline; }

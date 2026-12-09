@@ -1,0 +1,37 @@
+/* Page chrome of the settings page, modelled on chrome://settings,
+   chrome://history and chrome://downloads: a 56px toolbar with a title and a centred
+   search pill, a left navigation rail, and a centred content column. */
+:root { --nav-sel-bg: #d3e3fd; --nav-sel-text: #0b57d0; --sidebar-w: 256px; }
+@media (prefers-color-scheme: dark) { :root { --nav-sel-bg: #a8c7fa; --nav-sel-text: #062e6f; } }
+
+.cr-toolbar { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+.tb-main, .selbar { display: flex; align-items: center; height: 56px; padding: 0 16px 0 0; }
+.tb-main .brand { width: var(--sidebar-w); flex: none; padding-left: 20px; font-size: 22px; }
+.tb-center { flex: 1; min-width: 0; display: flex; justify-content: center; padding: 0 8px 0 24px; margin-right: -16px; }
+.selbar { background: var(--accent-soft); color: var(--accent-soft-text); padding-left: 12px; gap: 8px; font-size: 16px; }
+.selbar .btn.icon { color: inherit; }
+.selbar .spacer { flex: 1; }
+.cr-toolbar.scrolled { box-shadow: 0 1px 0 var(--border); }
+
+.cr-body { display: flex; align-items: flex-start; }
+.sidebar { position: sticky; top: 56px; width: var(--sidebar-w); flex: none; padding: 8px 0; display: flex; flex-direction: column; }
+.nav-item {
+  display: flex; align-items: center; gap: 20px; height: 40px; margin-right: 16px; padding: 0 16px 0 24px;
+  border: 0; border-radius: 0 20px 20px 0; background: transparent; color: var(--text);
+  font: 500 13px var(--font); text-decoration: none; cursor: pointer; text-align: left; white-space: nowrap;
+}
+.nav-item svg.i { color: var(--text-2); }
+.nav-item:hover { background: var(--hover); text-decoration: none; }
+.nav-item.on { background: var(--nav-sel-bg); color: var(--nav-sel-text); }
+.nav-item.on svg.i { color: inherit; }
+.nav-item:focus-visible { outline-offset: -2px; }
+.nav-item .ext { margin-left: -12px; display: inline-grid; color: var(--text-2); }
+.nav-item .ext svg.i { width: 16px; height: 16px; }
+.nav-sep { height: 1px; background: var(--border); margin: 8px 16px 8px 0; }
+
+.content { flex: 1; min-width: 0; max-width: 680px; margin: 0 auto; padding: 8px 24px 64px; }
+.content.wide { max-width: 1040px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; min-height: 40px; margin: 12px 0 8px; }
+.sec-title { margin: 0; font-size: 16px; font-weight: 400; color: var(--text); }
+.small { font-size: 12px; }
+

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: two lines of text, a wavy underline, a spark. -->
+  <rect x="1" y="4" width="6" height="2"/>
+  <rect x="1" y="8" width="9" height="2"/>
+  <rect x="1" y="12" width="2" height="2"/><rect x="3" y="13" width="2" height="2"/><rect x="5" y="12" width="2" height="2"/><rect x="7" y="13" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/>
+  <rect x="12" y="0" width="1" height="7"/><rect x="9" y="3" width="7" height="1"/><rect x="11" y="2" width="3" height="3"/>
+</svg>

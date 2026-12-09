@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player · PlaySpeed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="brand"><span class="logo" data-icon="logo"></span>Player</span>
+    <span class="fname" id="fname"></span>
+    <button class="btn" id="openBtn" data-icon="file">Open a file</button>
+    <input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.flac,.ogg,.opus,.aac,.mp4,.webm,.mkv,.mov" hidden>
+  </header>
+  <div class="wrap">
+    <main class="stage" id="stage">
+      <div class="drop" id="drop">
+        <div class="drop-ico" data-icon="music"></div>
+        <b>Open an audio or video file</b>
+        <p class="muted">Drop it here or <button class="btn ghost" id="chooseBtn">choose a file</button>. It’s played right here and never leaves your computer.</p>
+      </div>
+      <video id="media" controls hidden playsinline></video>
+    </main>
+    <aside class="side" id="side"></aside>
+  </div>
+  <script src="../content/defaults.js"></script>
+  <script src="../content/dsp.js"></script>
+  <script type="module" src="player.js"></script>
+</body>
+</html>

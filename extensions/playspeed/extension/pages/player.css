@@ -1,0 +1,21 @@
+/* File player: a Chrome-style toolbar, the media on the left, the PlaySpeed panel on the right. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); }
+.bar { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 16px 0 20px; flex: none; }
+.bar .brand { font-size: 22px; }
+.bar .fname { flex: 1; min-width: 0; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wrap { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 0 16px 16px; }
+.stage { flex: 1; min-width: 0; display: grid; place-items: center; background: var(--stage); border-radius: var(--radius); position: relative; overflow: hidden; }
+.stage.over { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--stage)); }
+.drop { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 24px; max-width: 420px; }
+.drop b { font-size: 16px; font-weight: 500; }
+.drop p { margin: 0; }
+.drop .btn.ghost { height: auto; padding: 0; vertical-align: baseline; font-weight: 400; }
+.drop .btn.ghost:hover { background: none; text-decoration: underline; }
+.drop-ico { color: var(--text-2); }
+.drop-ico svg.i { width: 40px; height: 40px; }
+video { width: 100%; height: 100%; max-height: 100%; background: #000; display: block; }
+video.audio { background: var(--stage); height: auto; width: calc(100% - 48px); }
+.side { width: 360px; flex: none; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; display: flex; }
+.side iframe { border: 0; width: 100%; flex: 1; background: transparent; }
+@media (max-width: 760px) { .wrap { flex-direction: column; } .side { width: auto; height: 480px; } }

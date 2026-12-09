@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlaySpeed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="ttl"><b id="title">PlaySpeed</b><small id="site"></small></div>
+    <button class="btn icon" id="menuBtn" title="More" aria-label="More" aria-haspopup="menu" data-icon="more"></button>
+    <button class="btn icon" id="closeBtn" title="Close" aria-label="Close" data-icon="x" hidden></button>
+  </header>
+
+  <div id="loading" class="empty"><p class="muted">Looking for video and audio…</p></div>
+
+  <div id="empty" class="empty" hidden>
+    <div class="empty-ico" data-icon="music"></div>
+    <b>No video or audio on this page</b>
+    <p class="muted" id="emptyHint">Start playing something, or open a file from your computer.</p>
+    <div class="empty-actions">
+      <button class="btn" id="openFile2" data-icon="file">Open a file</button>
+      <button class="btn" id="tabAudio2" data-icon="tab" hidden>Use tab audio</button>
+    </div>
+  </div>
+
+  <div id="off" class="empty" hidden>
+    <div class="empty-ico" data-icon="power"></div>
+    <b id="offTitle">PlaySpeed is off on this site</b>
+    <p class="muted">Videos here play at their normal speed and PlaySpeed’s keys are not used.</p>
+    <div class="empty-actions"><button class="btn primary" id="turnOn">Turn on</button></div>
+  </div>
+
+  <div id="main" hidden>
+    <div class="transport">
+      <button class="btn icon" id="playBtn" title="Play" aria-label="Play" data-icon="play"></button>
+      <div class="tl" id="tl" role="slider" aria-label="Position" tabindex="0">
+        <div class="track">
+          <div class="loopreg" id="loopReg" hidden></div>
+          <div class="prog" id="prog"></div>
+        </div>
+        <div class="marks" id="marks"></div>
+        <div class="handle a" id="hA" title="Loop start — drag to move" hidden>A</div>
+        <div class="handle b" id="hB" title="Loop end — drag to move" hidden>B</div>
+      </div>
+      <span class="time" id="time">0:00</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="play" aria-selected="true">Speed &amp; pitch</button>
+      <button role="tab" data-tab="loop">Loop</button>
+      <button role="tab" data-tab="sound">Sound</button>
+      <button role="tab" data-tab="notes">Notes</button>
+    </nav>
+
+    <section class="pane" data-pane="play">
+      <div class="ctl" id="speedCtl">
+        <div class="ctl-head"><span>Speed</span><output id="speedOut">1.00×</output></div>
+        <div class="ctl-row">
+          <button class="btn icon sm" data-step="speed:-1" title="Slower" aria-label="Slower" data-icon="minus"></button>
+          <input type="range" id="speed" min="0.25" max="4" step="0.05" aria-label="Speed">
+          <button class="btn icon sm" data-step="speed:1" title="Faster" aria-label="Faster" data-icon="plus"></button>
+        </div>
+        <div class="seg presets" id="presets">
+          <button data-v="0.5">0.5</button><button data-v="0.75">0.75</button><button data-v="1">1×</button><button data-v="1.25">1.25</button><button data-v="1.5">1.5</button><button data-v="2">2</button>
+        </div>
+      </div>
+      <label class="line"><span class="lbl">Keep pitch when changing speed<small>Off: speed and pitch change together, like a turntable</small></span><span class="switch"><input type="checkbox" id="keepPitch"><span></span></span></label>
+      <div class="ctl" id="pitchCtl">
+        <div class="ctl-head"><span>Pitch</span><output id="pitchOut">0 semitones</output></div>
+        <div class="ctl-row">
+          <button class="btn icon sm" data-step="semis:-1" title="Down a semitone" aria-label="Down a semitone" data-icon="minus"></button>
+          <input type="range" id="semis" min="-12" max="12" step="1" aria-label="Pitch in semitones">
+          <button class="btn icon sm" data-step="semis:1" title="Up a semitone" aria-label="Up a semitone" data-icon="plus"></button>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><span>Fine tune</span><output id="centsOut">0 cents</output></div>
+        <div class="ctl-row"><span class="pad"></span><input type="range" id="cents" min="-50" max="50" step="1" aria-label="Fine tune in cents"><span class="pad"></span></div>
+      </div>
+      <p class="note" id="fxNote" hidden></p>
+    </section>
+
+    <section class="pane" data-pane="loop" hidden>
+      <label class="line"><span class="lbl">Loop<small id="loopHint">Repeat the part between A and B</small></span><span class="switch"><input type="checkbox" id="loopOn"><span></span></span></label>
+      <div class="ab">
+        <div class="abrow"><span class="abl">A</span><button class="btn sm-btn" id="setA" title="Set A to the current position">Set A</button><output id="aOut">–</output><button class="btn icon sm" data-nudge="a:-0.1" title="0.1 s earlier" aria-label="A earlier" data-icon="minus"></button><button class="btn icon sm" data-nudge="a:0.1" title="0.1 s later" aria-label="A later" data-icon="plus"></button></div>
+        <div class="abrow"><span class="abl">B</span><button class="btn sm-btn" id="setB" title="Set B to the current position">Set B</button><output id="bOut">–</output><button class="btn icon sm" data-nudge="b:-0.1" title="0.1 s earlier" aria-label="B earlier" data-icon="minus"></button><button class="btn icon sm" data-nudge="b:0.1" title="0.1 s later" aria-label="B later" data-icon="plus"></button></div>
+      </div>
+      <label class="line"><span class="lbl">Practice ramp<small>Start slow and speed up a little every time the loop repeats</small></span><span class="switch"><input type="checkbox" id="rampOn"><span></span></span></label>
+      <div class="ramp" id="rampRow">
+        <label>Start<select class="input" id="rampStart"></select></label>
+        <label>Each repeat<select class="input" id="rampStep"></select></label>
+        <label>Up to<select class="input" id="rampTarget"></select></label>
+      </div>
+      <div class="list-head"><h3>Saved loops</h3><button class="btn sm-btn" id="saveClip" data-icon="save">Save loop</button></div>
+      <ul class="items" id="clips"></ul>
+      <p class="muted small empty-list" id="clipsEmpty">Saved loops keep their own speed and pitch.</p>
+      <div class="list-head"><h3>Markers</h3><button class="btn sm-btn" id="addMarker" data-icon="flag">Add marker</button></div>
+      <ul class="items" id="markers"></ul>
+      <p class="muted small empty-list" id="markersEmpty">Mark sections (verse, solo…) to jump back to them.</p>
+    </section>
+
+    <section class="pane" data-pane="sound" hidden>
+      <p class="note" id="fxNote2" hidden></p>
+      <div class="ctl"><div class="ctl-head"><span>Bass</span><output id="lowOut">0 dB</output></div><div class="ctl-row"><span class="pad"></span><input type="range" id="eqLow" min="-12" max="12" step="1" aria-label="Bass"><span class="pad"></span></div></div>
+      <div class="ctl"><div class="ctl-head"><span>Mid</span><output id="midOut">0 dB</output></div><div class="ctl-row"><span class="pad"></span><input type="range" id="eqMid" min="-12" max="12" step="1" aria-label="Mid"><span class="pad"></span></div></div>
+      <div class="ctl"><div class="ctl-head"><span>Treble</span><output id="highOut">0 dB</output></div><div class="ctl-row"><span class="pad"></span><input type="range" id="eqHigh" min="-12" max="12" step="1" aria-label="Treble"><span class="pad"></span></div></div>
+      <div class="ctl"><div class="ctl-head"><span>Vocal reducer</span><output id="vocalOut">Off</output></div><div class="ctl-row"><span class="pad"></span><input type="range" id="vocal" min="0" max="100" step="5" aria-label="Vocal reducer"><span class="pad"></span></div></div>
+      <div class="ctl"><div class="ctl-head"><span>Volume</span><output id="volOut">100%</output></div><div class="ctl-row"><span class="pad"></span><input type="range" id="volume" min="0" max="300" step="5" aria-label="Volume"><span class="pad"></span></div></div>
+      <label class="line"><span class="lbl">Recording’s tuning<small>For recordings not tuned to A = 440 Hz; PlaySpeed retunes them to 440</small></span><select class="input" id="tuning"></select></label>
+      <div class="foot-actions"><button class="btn" id="resetSound" data-icon="reset">Reset sound</button></div>
+    </section>
+
+    <section class="pane" data-pane="notes" hidden>
+      <textarea class="input notes" id="notes" placeholder="Notes for this video: chords, fingering, things to practise…" aria-label="Notes"></textarea>
+      <p class="muted small" id="notesHint">Saved on this device for this video.</p>
+    </section>
+  </div>
+
+  <div class="menu" id="menu" role="menu">
+    <button class="item" role="menuitem" id="mReset" data-icon="reset">Reset speed, pitch and sound</button>
+    <button class="item" role="menuitem" id="mTab" data-icon="tab" hidden>Use tab audio<small>For players whose sound PlaySpeed can’t change directly</small></button>
+    <button class="item" role="menuitem" id="mFile" data-icon="file">Open a file…</button>
+    <div class="sep"></div>
+    <button class="item" role="menuitem" id="mOff" data-icon="power">Turn off on this site</button>
+    <button class="item" role="menuitem" id="mKeys" data-icon="keyboard">Keyboard shortcuts</button>
+    <button class="item" role="menuitem" id="mSettings" data-icon="settings">Settings</button>
+  </div>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

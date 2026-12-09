@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReplayDocs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="replay.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="library.html" title="Documents you’ve replayed"><span class="logo" data-icon="logo"></span><span class="brand-name">ReplayDocs</span></a>
+    <div class="doc-title"><span id="kindIcon"></span><span id="docTitle">Reading the document…</span><a id="openDoc" class="btn icon" target="_blank" rel="noopener" title="Open the document" aria-label="Open the document" data-icon="external" hidden></a></div>
+    <div class="actions">
+      <button class="btn" id="updateBtn" data-icon="refresh" hidden>Update</button>
+      <button class="btn" id="reportBtn" data-icon="print" hidden>Report</button>
+      <div class="menu-wrap">
+        <button class="btn icon" id="moreBtn" title="Export" aria-label="Export" aria-haspopup="menu" aria-expanded="false" data-icon="more" hidden></button>
+        <div class="menu" id="moreMenu" role="menu">
+          <button class="item" role="menuitem" data-act="report" data-icon="print">Report<small>Print it or save it as PDF</small></button>
+          <div class="sep"></div>
+          <button class="item" role="menuitem" data-act="events" data-icon="table">Pastes and deletions (CSV)</button>
+          <button class="item" role="menuitem" data-act="sessions" data-icon="table">Writing sessions (CSV)</button>
+          <button class="item" role="menuitem" data-act="text" data-icon="text">Text at this moment (TXT)</button>
+          <div class="sep"></div>
+          <button class="item" role="menuitem" data-act="settings" data-icon="settings">Settings</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="loading" class="loading">
+    <div class="load-card">
+      <p id="loadMsg">Reading the document’s version history…</p>
+      <div class="progress"><i id="loadBar"></i></div>
+      <p class="muted small" id="loadSub"></p>
+    </div>
+  </div>
+
+  <div id="errorBox" class="error-box" hidden>
+    <div class="ill" data-icon="info"></div>
+    <p id="errTitle"></p>
+    <p class="muted" id="errText"></p>
+    <div class="err-actions"><button class="btn" id="errLibrary">Open library</button></div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <main class="stage">
+      <div class="tabs-bar" id="tabsBar" hidden><div class="seg" id="tabSeg" role="tablist" aria-label="Document tabs"></div></div>
+      <div class="paper-scroll" id="paperScroll">
+        <article class="paper" id="paper" aria-live="off"></article>
+      </div>
+
+      <section class="player" aria-label="Replay controls">
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Replay position" aria-valuemin="0">
+          <canvas id="chart" aria-hidden="true"></canvas>
+          <div class="sessions-marks" id="sessionMarks" aria-hidden="true"></div>
+          <div class="fill" id="fill"></div>
+          <div class="markers" id="markers"></div>
+          <div class="thumb" id="thumb"></div>
+        </div>
+        <div class="controls">
+          <button class="btn icon" id="startBtn" title="Go to the start (Home)" aria-label="Go to the start" data-icon="start"></button>
+          <button class="btn icon play" id="playBtn" title="Play (Space)" aria-label="Play" data-icon="play"></button>
+          <button class="btn icon" id="endBtn" title="Go to the end (End)" aria-label="Go to the end" data-icon="end"></button>
+          <div class="now">
+            <span class="who" id="nowWho"></span>
+            <span class="when" id="nowWhen"></span>
+          </div>
+          <label class="ctl-lbl">Speed
+            <select class="input" id="speed" aria-label="Playback speed">
+              <option value="1">1× (real time)</option>
+              <option value="2">2×</option>
+              <option value="5">5×</option>
+              <option value="10">10×</option>
+              <option value="30">30×</option>
+              <option value="100">100×</option>
+              <option value="500">500×</option>
+            </select>
+          </label>
+          <label class="ctl-lbl check"><input type="checkbox" id="skipIdle"> Skip pauses</label>
+          <div class="seg" id="colorSeg" role="radiogroup" aria-label="Colour the text by">
+            <button data-color="none" role="radio">Plain</button>
+            <button data-color="source" role="radio" title="Colour text by how it was added: typed, pasted or moved">Typed / pasted</button>
+            <button data-color="author" role="radio" title="Colour text by who wrote it">Authors</button>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Analysis">
+      <section class="card sec" id="summary">
+        <h2>Summary</h2>
+        <div class="stats" id="stats"></div>
+        <div class="origin">
+          <div class="origin-bar" id="originBar"></div>
+          <div class="origin-key" id="originKey"></div>
+        </div>
+      </section>
+
+      <section class="card sec" id="flagsSec">
+        <h2>Writing patterns <span class="count" id="flagCount"></span></h2>
+        <div id="flags"></div>
+        <p class="note">These patterns can have ordinary explanations (pasting your own notes, dictation, fast typing). Use them to start a conversation, not as proof.</p>
+      </section>
+
+      <section class="card sec" id="eventsSec">
+        <h2>Pastes and deletions <span class="count" id="eventCount"></span></h2>
+        <div class="chips" id="eventFilter" role="group" aria-label="Show">
+          <button class="chip-btn on" data-f="paste" aria-pressed="true">Pasted</button>
+          <button class="chip-btn on" data-f="move" aria-pressed="true">Moved</button>
+          <button class="chip-btn on" data-f="delete" aria-pressed="true">Deleted</button>
+        </div>
+        <div class="list" id="events"></div>
+      </section>
+
+      <section class="card sec" id="sessionsSec">
+        <h2>Writing sessions <span class="count" id="sessionCount"></span></h2>
+        <div class="list" id="sessions"></div>
+      </section>
+
+      <section class="card sec" id="peopleSec">
+        <h2>Contributors</h2>
+        <div class="list" id="people"></div>
+      </section>
+
+      <section class="card sec" id="tabsSec" hidden>
+        <h2>Tabs</h2>
+        <div class="list" id="tabList"></div>
+      </section>
+      <p class="muted small side-foot">Everything is analysed in your browser. Nothing is uploaded.</p>
+    </aside>
+  </div>
+
+  <div id="report" class="report" aria-hidden="true"></div>
+  <script type="module" src="replay.js"></script>
+</body>
+</html>

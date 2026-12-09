@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a play triangle with speed lines. -->
+  <path shape-rendering="geometricPrecision" d="M6 2.6v10.8a.6.6 0 0 0 .9.5l8-5.4a.6.6 0 0 0 0-1L6.9 2.1a.6.6 0 0 0-.9.5z"/>
+  <rect x="1" y="5" width="3" height="2"/>
+  <rect x="0" y="9" width="4" height="2"/>
+</svg>

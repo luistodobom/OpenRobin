@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReWord</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>ReWord</h1>
+    <div class="actions">
+      <button class="btn icon" id="docsBtn" title="Translate documents" aria-label="Translate documents" data-icon="doc"></button>
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <section id="setup" class="setup" hidden>
+    <div class="setup-text"><b id="setupTitle"></b><small id="setupMsg"></small></div>
+    <div class="bar" id="setupBar" hidden><i></i></div>
+    <button class="btn primary" id="setupBtn" hidden></button>
+  </section>
+
+  <main>
+    <div class="list">
+      <button class="row primary-row" id="translate">
+        <span class="ri" data-icon="translate"></span>
+        <span class="rt"><b id="translateLabel">Translate this page</b><small id="translateSub">Shows the translation under each paragraph</small></span>
+        <span class="kbd" id="shortcut"></span>
+      </button>
+      <div class="row sub">
+        <span class="rt"><small>Translate to</small></span>
+        <select class="input" id="targetLang" aria-label="Translate to"></select>
+      </div>
+      <button class="row" id="docs">
+        <span class="ri" data-icon="doc"></span>
+        <span class="rt"><b>Translate a document</b><small>PDF, Word, PowerPoint, Excel, EPUB, subtitles…</small></span>
+      </button>
+      <button class="row" id="cite" aria-expanded="false" aria-controls="citeBox">
+        <span class="ri" data-icon="book"></span>
+        <span class="rt"><b>Cite this page</b><small id="citeSub">APA, MLA or Chicago, from the page’s details</small></span>
+      </button>
+      <div class="cite" id="citeBox" hidden>
+        <div class="seg" role="radiogroup" aria-label="Citation style">
+          <button role="radio" data-style="apa" aria-checked="true">APA</button>
+          <button role="radio" data-style="mla" aria-checked="false">MLA</button>
+          <button role="radio" data-style="chicago" aria-checked="false">Chicago</button>
+        </div>
+        <p class="citation" id="citation" tabindex="0"></p>
+        <div class="cite-actions"><small id="citeHint">Check the author and date before you use it.</small><button class="btn" id="citeCopy">Copy</button></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <section class="list opts" aria-label="Writing">
+      <label class="row" id="siteRow">
+        <span class="ri" data-icon="spell"></span>
+        <span class="rt"><b id="siteLabel">Check writing on this site</b><small>Underlines mistakes as you type, with fixes and rewrites</small></span>
+        <span class="switch"><input type="checkbox" id="siteOn"><span></span></span>
+      </label>
+    </section>
+  </main>
+  <footer><span data-icon="lock"></span><span id="engineNote"></span></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · PlaySpeed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <span class="brand"><span class="logo" data-icon="logo"></span>PlaySpeed</span>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false"></div></div>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="PlaySpeed" id="nav">
+      <a class="nav-item on" href="#overlay" data-icon="speed">Overlay</a>
+      <a class="nav-item" href="#speed" data-icon="sliders">Speed &amp; sound</a>
+      <a class="nav-item" href="#keys" data-icon="keyboard">Keyboard</a>
+      <a class="nav-item" href="#sites" data-icon="power">Sites</a>
+      <a class="nav-item" href="#data" data-icon="history">Your data</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="player.html" data-icon="file">Play a file</a>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/playspeed" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <div id="sections"></div>
+      <p class="no-match muted" id="noMatch" hidden>No matching settings.</p>
+      <p class="muted foot">Changes are saved automatically and synced with your browser profile. PlaySpeed is free and open source — there is no premium tier.</p>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

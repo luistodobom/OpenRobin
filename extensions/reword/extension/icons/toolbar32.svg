@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="COLOR">
+  <!-- Toolbar glyph for 2x screens: two lines of text, a wavy underline and a spark. -->
+  <rect x="3" y="9" width="12" height="3.5" rx="1.75"/>
+  <rect x="3" y="16.5" width="18" height="3.5" rx="1.75"/>
+  <path d="M4.5 26.5q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0" fill="none" stroke="COLOR" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.5 1.5c.6 3.6 1.9 4.9 5.5 5.5-3.6.6-4.9 1.9-5.5 5.5-.6-3.6-1.9-4.9-5.5-5.5 3.6-.6 4.9-1.9 5.5-5.5z"/>
+</svg>

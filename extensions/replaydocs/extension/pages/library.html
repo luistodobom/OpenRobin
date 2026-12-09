@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library · ReplayDocs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="chrome.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="library.html"><span class="logo" data-icon="logo"></span>ReplayDocs</a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search documents" aria-label="Search documents" autocomplete="off" spellcheck="false"></div></div>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="ReplayDocs">
+      <a class="nav-item on" href="library.html" aria-current="page" data-icon="history">Documents</a>
+      <a class="nav-item" href="options.html" data-icon="settings">Settings</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/replaydocs" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <div class="howto card" id="howto">
+        <span class="howto-ic" data-icon="logo"></span>
+        <div><b>Replay any Google Doc or Slides deck</b>
+          <p>Open a document you can edit, then click the ReplayDocs button in the toolbar<span id="kbd"></span>. You’ll see how it was written, edit by edit.</p></div>
+      </div>
+      <div id="list"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="ill" data-icon="history"></div>
+        <p>No documents yet</p>
+        <p class="small">Documents you replay are kept here, on this device only.</p>
+      </div>
+      <p class="no-match muted" id="noMatch" hidden>No matching documents.</p>
+      <p class="muted foot" id="foot"></p>
+    </main>
+  </div>
+  <script type="module" src="library.js"></script>
+</body>
+</html>

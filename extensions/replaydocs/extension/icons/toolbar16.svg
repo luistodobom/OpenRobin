@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a page with a folded corner and a play
+       triangle cut out of it. -->
+  <path fill-rule="evenodd" d="M3 1h7v4h4v10H3z M6 6.5v6.5l5.5-3.25z"/>
+  <path d="M11 1l3 3h-3z"/>
+</svg>

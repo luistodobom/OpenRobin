@@ -22,6 +22,9 @@ Many popular extensions do something small and useful, such as capturing a full 
 | **SaveVideo** | Video DownloadHelper, Video Downloader Professional | Save the video a page plays as one MP4: unlimited HLS and DASH streams merged in the browser, quality choice, subtitles, audio only, live recording, save for later | [`extensions/savevideo`](extensions/savevideo) |
 | **RecordScreen** | Screencastify | Record a tab, screen or webcam with mic, draw on the page, then trim, cut, caption and blur and export MP4, GIF or audio; no time limit, no watermark, nothing uploaded | [`extensions/recordscreen`](extensions/recordscreen) |
 | **MobilePreview** | Phone Simulator – Free Mobile View | See any site on phones, tablets and laptops side by side in one tab, with touch, the device's user agent, synced scrolling, a resizable Responsive device, and unlimited framed screenshots and videos | [`extensions/mobilepreview`](extensions/mobilepreview) |
+| **ReplayDocs** | Revision History (Writing Process Visibility for Google Docs & Slides) | Replay how a Google Doc or Slides deck was written: editing time, sessions, pasted vs typed text, authors, unusual writing patterns and a printable report; no document limit, no account | [`extensions/replaydocs`](extensions/replaydocs) |
+| **ReWord** | Grammarly, AnyDoc Translator | Grammar and style checks as you type, rewrites, AI writing, tone, definitions and citations, plus translation of selections, whole pages, subtitles and documents (PDF, Office, EPUB) with the layout kept; runs on an AI model on your own computer, offline and unlimited | [`extensions/reword`](extensions/reword) |
+| **PlaySpeed** | Transpose ▸ pitch ▸ speed ▸ loop, YouTube Playback Speed Control | A speed control and shortcuts on every video; click it for pitch shift, A–B loops with a practice ramp, markers, notes, EQ and vocal reducer; no song limit, no account | [`extensions/playspeed`](extensions/playspeed) |
 
 ## Repository layout
 

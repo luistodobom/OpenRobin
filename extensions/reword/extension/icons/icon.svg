@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- App icon (chrome://extensions, Web Store): lines of text, one with a wavy "fix me"
+       underline, and a spark for the on-device AI, on a teal tile with transparent padding. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b6e63"/>
+  <rect x="28" y="38" width="44" height="10" rx="5" fill="#fff"/>
+  <rect x="28" y="60" width="64" height="10" rx="5" fill="#fff"/>
+  <path d="M30 88q6-8 12 0t12 0 12 0 12 0 12 0" fill="none" stroke="#ffd25e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#ffd25e" d="M91 22c1.6 8.4 4.6 11.4 13 13-8.4 1.6-11.4 4.6-13 13-1.6-8.4-4.6-11.4-13-13 8.4-1.6 11.4-4.6 13-13z"/>
+</svg>
