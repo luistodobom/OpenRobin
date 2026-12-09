@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WatchSync</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>WatchSync</h1>
+    <div class="actions">
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <main id="idle">
+    <div class="list">
+      <button class="row primary-row" id="start">
+        <span class="ri" data-icon="play"></span>
+        <span class="rt"><b id="startLabel">Start a watch party</b><small id="startNote">Copies an invite link to send to friends</small></span>
+      </button>
+      <button class="row" id="joinToggle" aria-expanded="false">
+        <span class="ri" data-icon="link"></span>
+        <span class="rt"><b>Join with a link</b></span>
+      </button>
+      <form class="join" id="joinForm" hidden>
+        <input class="input" id="joinLink" placeholder="Paste the invite link" aria-label="Invite link" spellcheck="false" autocomplete="off">
+        <button class="btn primary" type="submit">Join</button>
+      </form>
+    </div>
+    <section id="recentWrap" hidden>
+      <div class="sep"></div>
+      <h4>Recent rooms</h4>
+      <div class="list" id="recent"></div>
+    </section>
+  </main>
+
+  <main id="inParty" hidden>
+    <div class="party-head">
+      <div class="who" id="who"></div>
+      <div><b id="partyTitle">In a watch party</b><small id="partyNote" class="muted"></small></div>
+    </div>
+    <div class="list">
+      <button class="row primary-row" id="copy">
+        <span class="ri" data-icon="copy"></span>
+        <span class="rt"><b>Copy invite link</b><small>Friends open it and click the WatchSync button</small></span>
+      </button>
+      <button class="row" id="show"><span class="ri" data-icon="chat"></span><span class="rt"><b>Show chat</b></span></button>
+      <button class="row" id="rejoin" hidden><span class="ri" data-icon="history"></span><span class="rt"><b>Reconnect on this page</b><small>The page reloaded and WatchSync wasn’t allowed to come back</small></span></button>
+      <div class="sep"></div>
+      <button class="row danger" id="leave"><span class="ri" data-icon="leave"></span><span class="rt"><b>Leave party</b></span></button>
+    </div>
+  </main>
+
+  <main id="msg" hidden>
+    <div class="err-icon" data-icon="info"></div>
+    <p id="msgText"></p>
+    <button class="btn" id="msgBack">Back</button>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

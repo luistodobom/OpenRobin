@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recording · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn icon" href="library.html" id="backLink" title="All recordings" aria-label="All recordings" data-icon="library"></a>
+    <input class="title" id="title" aria-label="Recording name" spellcheck="false" autocomplete="off">
+    <span class="meta muted" id="meta"></span>
+    <span class="spacer"></span>
+    <button class="btn icon" id="undo" title="Undo (⌘Z)" aria-label="Undo" data-icon="undo" disabled></button>
+    <button class="btn icon" id="redo" title="Redo (⇧⌘Z)" aria-label="Redo" data-icon="redo" disabled></button>
+    <button class="btn icon" id="del" title="Delete recording" aria-label="Delete recording" data-icon="trash"></button>
+    <div class="dl">
+      <button class="btn primary" id="dlBtn" aria-haspopup="menu" aria-expanded="false" data-icon="download"> Download</button>
+      <div class="menu" id="dlMenu" role="menu">
+        <button class="item" role="menuitem" data-fmt="mp4" id="fmtMp4"><svg class="i" viewBox="0 0 24 24"></svg><span>MP4 video<small>Plays everywhere</small></span></button>
+        <button class="item" role="menuitem" data-fmt="webm"><svg class="i" viewBox="0 0 24 24"></svg><span>WebM video<small>Smaller file</small></span></button>
+        <button class="item" role="menuitem" data-fmt="gif"><svg class="i" viewBox="0 0 24 24"></svg><span>GIF animation<small>No sound, up to 640 px wide</small></span></button>
+        <button class="item" role="menuitem" data-fmt="wav"><svg class="i" viewBox="0 0 24 24"></svg><span>Audio only<small>WAV</small></span></button>
+        <div class="sep"></div>
+        <button class="item" role="menuitem" data-fmt="png"><svg class="i" viewBox="0 0 24 24"></svg><span>Current frame<small>PNG image</small></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <main class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="view"></canvas>
+        <div class="overlay" id="overlay"></div>
+        <p class="stage-msg" id="stageMsg" hidden></p>
+      </div>
+      <div class="transport">
+        <button class="btn icon" id="play" title="Play (Space)" aria-label="Play" data-icon="play"></button>
+        <span class="clock"><span id="cur">0:00</span> / <span id="len">0:00</span></span>
+        <span class="spacer"></span>
+        <span class="muted small" id="editedNote"></span>
+      </div>
+    </main>
+
+    <aside class="panel" aria-label="Edit">
+      <div class="tools" role="tablist" aria-label="Tools">
+        <button role="tab" data-tool="trim" data-icon="trim">Trim</button>
+        <button role="tab" data-tool="cut" data-icon="scissors">Cut</button>
+        <button role="tab" data-tool="crop" data-icon="crop">Crop</button>
+        <button role="tab" data-tool="text" data-icon="text">Text</button>
+        <button role="tab" data-tool="blur" data-icon="blur">Blur</button>
+      </div>
+      <div class="pane" data-pane="none">
+        <h3>Edit your recording</h3>
+        <p class="muted">Choose a tool above. Edits don’t change the original: you can undo them or reset at any time, and they’re applied when you download.</p>
+      </div>
+      <div class="pane" data-pane="trim" hidden>
+        <h3>Trim</h3>
+        <p class="muted">Drag the handles at the ends of the timeline, or set them at the playhead.</p>
+        <div class="kv"><span>Start</span><b id="trimStart">0:00.0</b><button class="btn" id="setStart">Set to playhead</button></div>
+        <div class="kv"><span>End</span><b id="trimEnd">0:00.0</b><button class="btn" id="setEnd">Set to playhead</button></div>
+        <button class="btn ghost" id="resetTrim">Reset trim</button>
+      </div>
+      <div class="pane" data-pane="cut" hidden>
+        <h3>Cut out a section</h3>
+        <p class="muted">Drag across the timeline to remove that part. Click × on a section to put it back.</p>
+        <div class="kv"><button class="btn" id="markIn">Mark start</button><button class="btn" id="markOut" disabled>Cut to playhead</button></div>
+        <ul class="items" id="cutList"></ul>
+      </div>
+      <div class="pane" data-pane="crop" hidden>
+        <h3>Crop</h3>
+        <p class="muted">Drag the frame on the video to keep only part of it.</p>
+        <div class="kv"><span>Shape</span><select class="input" id="cropRatio">
+          <option value="free">Free</option><option value="1.7778">16:9</option><option value="1.3333">4:3</option><option value="1">Square</option><option value="0.5625">9:16 (vertical)</option>
+        </select></div>
+        <button class="btn ghost" id="resetCrop">Remove crop</button>
+      </div>
+      <div class="pane" data-pane="text" hidden>
+        <h3>Text</h3>
+        <p class="muted">Adds a caption from the playhead. Drag it on the video to move it; drag its bar on the timeline to change when it shows.</p>
+        <button class="btn tonal" id="addText" data-icon="text"> Add text</button>
+        <div class="editor-box" id="textEdit" hidden>
+          <textarea class="input" id="textValue" rows="3" aria-label="Text"></textarea>
+          <div class="kv"><span>Size</span><input type="range" id="textSize" min="0.02" max="0.15" step="0.005"></div>
+          <div class="kv"><span>Colour</span><span class="swatches" id="textColors"></span></div>
+          <label class="kv"><span>Background</span><span class="switch"><input type="checkbox" id="textBg"><span></span></span></label>
+          <div class="kv"><button class="btn" id="textFrom">Start at playhead</button><button class="btn" id="textTo">End at playhead</button></div>
+          <button class="btn danger" id="textDel" data-icon="trash"> Remove</button>
+        </div>
+      </div>
+      <div class="pane" data-pane="blur" hidden>
+        <h3>Blur</h3>
+        <p class="muted">Drag a box on the video to blur that area. It covers the whole recording; drag its bar on the timeline to limit it.</p>
+        <ul class="items" id="blurList"></ul>
+      </div>
+      <div class="pane-foot"><button class="btn ghost" id="resetAll">Reset all edits</button></div>
+    </aside>
+  </div>
+
+  <section class="timeline" aria-label="Timeline">
+    <div class="track" id="trackWrap">
+      <div class="inner" id="track">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="playhead" id="playhead"><i></i></div>
+      </div>
+    </div>
+  </section>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a screen with a play cutout in front of a
+       second screen (watching together). -->
+  <rect x="5" y="1" width="10" height="2"/><rect x="13" y="1" width="2" height="9"/>
+  <path fill-rule="evenodd" d="M1 5h11v9H1z M5 7v5l4-2.5z"/>
+</svg>

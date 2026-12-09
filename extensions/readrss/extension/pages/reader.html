@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReadRSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="reader.html"><span class="logo" data-icon="logo"></span>ReadRSS</a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false"></div></div>
+      <div class="tb-actions">
+        <button class="btn icon" id="refresh" title="Check feeds now (R)" aria-label="Check feeds now" data-icon="refresh"></button>
+        <button class="btn tonal" id="addBtn" data-icon="add">Follow a site</button>
+      </div>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="Feeds">
+      <button class="nav-item on" data-nav="all" data-icon="inbox">All feeds<span class="cnt" id="cntAll"></span></button>
+      <button class="nav-item" data-nav="starred" data-icon="star">Starred<span class="cnt" id="cntStar"></span></button>
+      <button class="nav-item" data-nav="highlighted" data-icon="highlight" id="navHl" hidden>Highlighted</button>
+      <div class="nav-head"><span>Feeds</span><button class="btn icon" id="newFolder" title="New folder" aria-label="New folder" data-icon="folderAdd"></button></div>
+      <div id="feedNav" class="feed-nav"></div>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="options.html" data-icon="settings">Settings</a>
+      <button class="nav-item" id="navKeys" data-icon="keyboard">Keyboard shortcuts</button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/readrss" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="panes" id="panes">
+      <section class="listpane" aria-label="Posts">
+        <div class="lhead">
+          <div class="ltitle"><h2 class="sec-title" id="viewTitle">All feeds</h2><span class="muted small" id="viewCount"></span></div>
+          <div class="lacts">
+            <div class="seg" id="filter" role="group" aria-label="Show">
+              <button data-v="unread">Unread</button><button data-v="all">All</button>
+            </div>
+            <button class="btn icon" id="markAll" title="Mark all as read (Shift+A)" aria-label="Mark all as read" data-icon="doneAll"></button>
+            <button class="btn icon" id="scopeMenuBtn" title="Feed options" aria-label="Feed options" data-icon="edit" hidden></button>
+            <button class="btn icon" id="listMenuBtn" title="More" aria-label="More actions" data-icon="more"></button>
+          </div>
+        </div>
+        <div class="banner" id="feedBanner" hidden></div>
+        <div class="items" id="items" role="list"></div>
+        <div class="empty" id="empty" hidden></div>
+        <div class="loading muted small" id="loadingMore" hidden>Loading…</div>
+      </section>
+      <section class="article" id="article" aria-label="Post" hidden>
+        <div class="atools">
+          <button class="btn icon back" id="back" title="Back to the list (Esc)" aria-label="Back to the list" data-icon="back"></button>
+          <span class="spacer"></span>
+          <button class="btn icon" id="aStar" title="Star (S)" aria-label="Star" data-icon="star"></button>
+          <button class="btn icon" id="aRead" title="Mark as unread (M)" aria-label="Mark as unread" data-icon="dot"></button>
+          <button class="btn icon" id="aNote" title="Add a note (N)" aria-label="Add a note" data-icon="note"></button>
+          <button class="btn icon" id="aListen" title="Listen" aria-label="Listen" data-icon="speaker"></button>
+          <button class="btn icon" id="aFull" title="Load full article (F)" aria-label="Load full article" data-icon="article"></button>
+          <a class="btn" id="aOpen" target="_blank" rel="noopener noreferrer" title="Open the original page (O)" data-icon="open">Open</a>
+        </div>
+        <article class="post" id="post"></article>
+      </section>
+      <section class="article placeholder" id="placeholder">
+        <div class="ph"><div class="ill" data-icon="article"></div><p class="muted">Select a post to read it here</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="menu" id="listMenu" role="menu">
+    <button class="item" data-m="markOlder" role="menuitem" data-icon="doneAll">Mark posts older than a day as read</button>
+    <button class="item" data-m="density" role="menuitem" data-icon="compact"><span id="densityLabel">Compact list</span></button>
+    <button class="item" data-m="sort" role="menuitem" data-icon="filter"><span id="sortLabel">Oldest first</span></button>
+    <div class="sep"></div>
+    <button class="item" data-m="csv" role="menuitem" data-icon="download">Export these posts (CSV)</button>
+    <button class="item" data-m="manage" role="menuitem" data-icon="settings">Manage feeds, rules &amp; import</button>
+  </div>
+  <div class="menu" id="feedMenu" role="menu"></div>
+
+  <dialog id="addDlg" class="dlg" aria-labelledby="addTitle">
+    <form method="dialog" id="addForm">
+      <h2 id="addTitle">Follow a site</h2>
+      <p class="muted small">Paste a site or feed address. Also works with YouTube channels, subreddits (<code>r/name</code>), GitHub repositories, Mastodon (<code>@user@server</code>) and Bluesky profiles, or type keywords to follow Google News.</p>
+      <div class="addrow">
+        <input class="input" id="addInput" type="text" placeholder="example.com" aria-label="Site, feed or keywords" spellcheck="false" autocomplete="off" required>
+        <button class="btn primary" id="addFind" type="submit" value="find">Find feeds</button>
+      </div>
+      <label class="frow"><span>Folder</span><select class="input" id="addFolder"></select></label>
+      <div id="addResults" class="cands"></div>
+      <p class="err small" id="addErr" hidden></p>
+      <div class="dlg-actions"><button class="btn" type="button" id="addClose">Done</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="keysDlg" class="dlg" aria-labelledby="keysTitle">
+    <h2 id="keysTitle">Keyboard shortcuts</h2>
+    <table class="keys">
+      <tr><td><kbd>J</kbd> / <kbd>K</kbd></td><td>Next / previous post</td></tr>
+      <tr><td><kbd>O</kbd> or <kbd>Enter</kbd></td><td>Open the original page</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Open the original in a background tab</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Star or unstar</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Mark read or unread</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Load the full article</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Add a note</td></tr>
+      <tr><td><kbd>Shift</kbd> + <kbd>A</kbd></td><td>Mark all as read</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Check feeds now</td></tr>
+      <tr><td><kbd>U</kbd></td><td>Switch between unread and all</td></tr>
+      <tr><td><kbd>/</kbd></td><td>Search</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close the post</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Show this list</td></tr>
+    </table>
+    <p class="muted small" id="keysBrowser"></p>
+    <div class="dlg-actions"><button class="btn" id="keysClose">Close</button></div>
+  </dialog>
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

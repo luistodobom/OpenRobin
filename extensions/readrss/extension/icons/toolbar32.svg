@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Toolbar glyph for 2x screens: the feed symbol. -->
+  <circle cx="7.5" cy="24.5" r="3.5" fill="COLOR"/>
+  <path d="M4.75 14.25A13 13 0 0 1 17.75 27.25M4.75 4.75a22.5 22.5 0 0 1 22.5 22.5" fill="none" stroke="COLOR" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

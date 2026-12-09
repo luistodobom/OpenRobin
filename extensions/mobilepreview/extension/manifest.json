@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "MobilePreview — Mobile & Responsive Simulator",
+  "short_name": "MobilePreview",
+  "version": "1.0.0",
+  "description": "See any website on iPhone, Android, iPad and laptop frames side by side, with touch, screenshots and video. Free & open source.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Preview this page on devices",
+    "default_icon": {
+      "16": "icons/toolbar-light-16.png",
+      "32": "icons/toolbar-light-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "pages/options.html",
+  "incognito": "split",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "open-preview": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Preview the current page on devices"
+    }
+  }
+}

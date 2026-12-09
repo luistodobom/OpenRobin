@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allow access · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { background: var(--bg); min-height: 100vh; display: grid; place-items: center; }
+  .card { width: min(480px, calc(100vw - 32px)); padding: 28px 28px 20px; }
+  .ill { display: flex; gap: 12px; color: var(--accent); margin-bottom: 16px; }
+  .ill svg.i { width: 32px; height: 32px; }
+  h1 { font-size: 20px; font-weight: 400; margin: 0 0 8px; }
+  p { color: var(--text-2); margin: 0 0 12px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  #err { color: var(--danger); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="ill" id="ill"></div>
+    <h1 id="title">Allow RecordScreen to use your microphone</h1>
+    <p id="why">Your recording will start as soon as you allow it. You only need to do this once; the permission stays with RecordScreen, not with any website.</p>
+    <p id="err" hidden></p>
+    <div class="actions">
+      <button class="btn" id="skip">Record without it</button>
+      <button class="btn primary" id="allow">Allow</button>
+    </div>
+  </div>
+  <script type="module" src="permission.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teleprompter · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .bar label { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12px; }
+  .bar input[type=range] { width: 90px; }
+  .spacer { flex: 1; }
+  #script { flex: 1; width: 100%; border: 0; resize: none; padding: 16px 20px; background: transparent; color: var(--text); font: 16px/1.6 var(--font); outline: none; }
+  #read { flex: 1; overflow: hidden; position: relative; background: #121212; color: #f2f2f2; }
+  #read .text { padding: 45vh 24px 60vh; white-space: pre-wrap; font-weight: 500; line-height: 1.45; text-align: center; }
+  #read::before { content: ""; position: absolute; left: 0; right: 0; top: 38%; height: 18%; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); pointer-events: none; z-index: 1; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button class="btn primary" id="toggle" data-icon="play"> Start</button>
+    <button class="btn" id="edit">Edit script</button>
+    <span class="spacer"></span>
+    <label>Speed <input type="range" id="speed" min="1" max="10" step="1"></label>
+    <label>Size <input type="range" id="size" min="18" max="56" step="2"></label>
+  </div>
+  <textarea id="script" aria-label="Script" placeholder="Paste or type what you want to say. Only you can see this window; it isn’t recorded unless you share your whole screen or this window."></textarea>
+  <div id="read" hidden><div class="text" id="text"></div></div>
+  <script type="module" src="prompter.js"></script>
+</body>
+</html>

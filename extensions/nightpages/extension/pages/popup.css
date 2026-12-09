@@ -1,0 +1,41 @@
+/* Toolbar popup — laid out like Chrome's own bubbles: a title row, a menu-style main row with an
+   icon, then compact controls. */
+body { width: 340px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 16px; min-height: 48px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 500; }
+header .actions { display: flex; align-items: center; gap: 8px; }
+
+.row {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 40px; padding: 8px 16px;
+  border: 0; background: transparent; color: var(--text); font: 13px var(--font); text-align: left;
+}
+label.row { cursor: pointer; }
+label.row:hover { background: var(--hover); }
+.row:has(.switch input:focus-visible) { background: var(--hover); }
+.row .ri { display: grid; place-items: center; color: var(--text-2); }
+.row .rt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.row b { font-weight: 400; font-size: 13px; }
+.row small { color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.primary-row { min-height: 56px; }
+.primary-row .ri { color: var(--accent); }
+.primary-row b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.disabled { opacity: .5; pointer-events: none; }
+.row.note { padding-top: 0; min-height: 0; gap: 12px; }
+.row.note .btn { height: 32px; padding: 0 12px; }
+.ctl-row { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+.ctl-row select.input { width: 160px; height: 32px; }
+.seg button { gap: 6px; }
+.seg button svg.i { width: 16px; height: 16px; }
+.seg [data-icon], .seg span { display: inline-grid; }
+.sep { height: 1px; background: var(--border); margin: 4px 0; }
+.banner { margin: 0 16px 8px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); color: var(--text-2); display: flex; justify-content: space-between; gap: 8px; }
+
+.sliders { padding: 2px 16px 6px; display: grid; grid-template-columns: 84px 1fr 40px; align-items: center; column-gap: 12px; row-gap: 2px; }
+.sliders label { color: var(--text); }
+.sliders output { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; font-size: 12px; }
+input[type=range] { width: 100%; margin: 0; height: 28px; background: transparent; cursor: pointer; }
+.sliders .reset { grid-column: 1 / -1; justify-self: end; }
+
+#themeBox.off { opacity: .5; pointer-events: none; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px 12px; border-top: 1px solid var(--border); font-size: 12px; min-height: 20px; }
+footer:has(#autoNote:empty):has(#siteKey:empty) { display: none; }

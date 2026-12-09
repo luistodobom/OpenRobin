@@ -1,0 +1,33 @@
+{
+  "name": "savevideo",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs chrome firefox --zip",
+    "safari": "node scripts/build.mjs safari && xcodebuild -project safari/SaveVideo/SaveVideo.xcodeproj -scheme SaveVideo -configuration Release -derivedDataPath dist/safari-build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build && open dist/safari-build/Build/Products/Release/SaveVideo.app",
+    "icons": "node scripts/icons.mjs",
+    "test": "node test/media.mjs && node test/run.mjs",
+    "test:media": "node test/media.mjs",
+    "test:firefox": "node test/firefox.mjs",
+    "screenshots": "node scripts/store-screenshots.mjs",
+    "video": "node scripts/demo-video/assets.mjs && node scripts/demo-video/render.mjs",
+    "icon-preview": "node scripts/icon-preview.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luistodobom/OpenRobin.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/luistodobom/OpenRobin/issues"
+  },
+  "homepage": "https://github.com/luistodobom/OpenRobin/tree/main/extensions/savevideo#readme",
+  "description": "Open-source video downloader (MP4, HLS, DASH) for Chrome, Firefox and Safari",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "type": "module",
+  "private": true
+}

@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "NightPages — Dark Mode for Every Website",
+  "short_name": "NightPages",
+  "version": "1.0.0",
+  "description": "Dark mode for every website: readable colours, your own schedule and per-site control. Free, open source, private.",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "NightPages",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-light-16.png",
+      "32": "icons/toolbar-light-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "pages/options.html",
+  "incognito": "spanning",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "fontSettings"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/color.js", "lib/sites.js", "content/engine.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Turn NightPages on or off"
+    },
+    "toggle-site": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Turn the dark theme on or off for the current site"
+    },
+    "switch-engine": {
+      "description": "Switch to the next theme engine"
+    }
+  }
+}

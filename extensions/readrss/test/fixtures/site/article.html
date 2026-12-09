@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Full article</title></head><body>
+<header><nav><a href="/">Home</a><a href="/about">About</a></nav></header>
+<div class="layout"><aside><p>Sidebar link list with some text that is not the article at all, really.</p></aside>
+<article><h1>Full article title</h1>
+<p>The full article has several paragraphs of real text so the extractor can find it among the boilerplate on the page.</p>
+<p>Second paragraph, with more words: extraction should pick the article element because it has the most paragraph text by far.</p>
+<p>Third paragraph. FULLTEXTMARKER appears only here, in the body of the article, not in the feed summary.</p>
+<p>Fourth paragraph to push the length well over the threshold used by the heuristic, so it is clearly the main content.</p>
+</article></div><footer><p>Copyright footer text.</p></footer></body></html>

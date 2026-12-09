@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Demo video composition. render.mjs calls render(t) for every frame and screenshots it. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
+  .abs { position: absolute; }
+  img { display: block; }
+  #bg { inset: 0; background: linear-gradient(125deg, #d4e3ff 0%, #eaf0fc 42%, #f8ece4 70%, #fbd9c2 100%); }
+  #cam { left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #win { width: 1280px; height: 884px; transform-origin: 0 0; border-radius: 12px; overflow: hidden; background: #fff;
+         box-shadow: 0 40px 90px rgba(20, 40, 90, .28), 0 0 0 1px rgba(0, 0, 0, .08); }
+  /* Browser chrome */
+  #tabs { left: 0; top: 0; width: 1280px; height: 40px; background: #dee3ea; }
+  .lights { left: 16px; top: 14px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  #tab { left: 86px; top: 7px; width: 250px; height: 33px; background: #fff; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 9px; padding: 0 14px; font-size: 12.5px; color: #1f1f1f; }
+  #tab .fav { width: 16px; height: 16px; flex: none; }
+  #tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bar { left: 0; top: 40px; width: 1280px; height: 44px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+  .nav { left: 14px; top: 11px; display: flex; gap: 14px; }
+  #omni { left: 118px; top: 6px; width: 1010px; height: 32px; border-radius: 16px; background: #eef1f5; display: flex; align-items: center; padding: 0 16px; gap: 10px; font-size: 14px; color: #1f1f1f; }
+  #omni .host { color: #5f6368; }
+  #extIcon { left: 1150px; top: 10px; width: 24px; height: 24px; border-radius: 6px; }
+  #extIcon img { position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; }
+  #content { left: 0; top: 84px; width: 1280px; height: 800px; overflow: hidden; background: #fff; }
+  #content img { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; }
+  /* Popup */
+  #popup { left: 932px; top: 80px; width: 340px; transform-origin: 300px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.12); background: #292a2d; }
+  #popup img { width: 340px; }
+  #popup img + img { position: absolute; left: 0; top: 0; }
+  /* Cursor and click ripple */
+  #cursor { left: 0; top: 0; width: 26px; transform-origin: 0 0; z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  #ripple { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(11, 87, 208, .35); z-index: 9; }
+  /* Full-screen cards */
+  #cardBg { inset: 0; overflow: hidden; }
+  #cardBg img { position: absolute; left: -5%; top: -5%; width: 110%; filter: blur(22px) saturate(1.2); }
+  #cardBg::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.62); }
+  .kin { left: 210px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+  .kin div { font-size: 128px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; color: #121212; }
+  .kin div.dim { color: #9aa0a8; font-size: 76px; margin-top: 22px; letter-spacing: -.025em; }
+  .logo { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo .ic { width: 170px; height: 170px; }
+  .logo h1 { font-size: 132px; font-weight: 800; letter-spacing: -.04em; color: #121212; margin-top: 6px; }
+  .logo p { font-size: 40px; color: #4a4f57; font-weight: 500; letter-spacing: -.01em; margin-top: 4px; }
+  .store { margin-top: 34px; background: #0b57d0; color: #fff; font-size: 40px; font-weight: 700; padding: 20px 44px; border-radius: 20px; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(11,87,208,.35); }
+  .gh { margin-top: 30px; font-size: 30px; color: #5f6368; font-weight: 500; }
+  /* Captions */
+  .cap { left: 960px; top: 900px; transform-origin: 50% 50%; white-space: nowrap; background: #121212; color: #fff; font-size: 58px; font-weight: 800; letter-spacing: -.025em; padding: 14px 32px 17px; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,.28); z-index: 20; }
+  .cap b { color: #5b9bff; font-weight: 800; }
+</style></head>
+<body>
+<div id="bg" class="abs"></div>
+
+<div id="cam" class="abs">
+  <div id="win" class="abs">
+    <div id="tabs" class="abs">
+      <div class="lights abs"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div id="tab" class="abs"><img class="fav" id="fav"><span id="tabTitle"></span></div>
+    </div>
+    <div id="bar" class="abs">
+      <div class="nav abs">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="#5f6368"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z" fill="#b5b9be"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 19.7 14h-2.1a6 6 0 1 1-1.4-6.2L13 11h7V4z" fill="#5f6368"/></svg>
+      </div>
+      <div id="omni" class="abs">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zm0-12v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z" fill="#5f6368"/></svg>
+        <span id="omniText"></span>
+      </div>
+      <div id="extIcon" class="abs"><img id="icOff" src="assets/toolbar-off.png"><img id="icOn" src="assets/toolbar.png"></div>
+      <svg class="abs" style="left:1190px;top:12px" width="20" height="20" viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" fill="#5f6368"/></svg>
+      <div class="abs" style="left:1228px;top:10px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#8ab4f8,#1a73e8)"></div>
+    </div>
+    <div id="content" class="abs"></div>
+    <div id="popup" class="abs"><img id="popOff" src="assets/popup-off.png"><img id="popOn" src="assets/popup-on.png"><img id="popBook" src="assets/popup-book.png"></div>
+    <div id="ripple" class="abs"></div>
+    <svg id="cursor" class="abs" viewBox="0 0 26 38"><path d="M2 2v29l7.2-6.6 4.6 10.6 4.6-2-4.5-10.4H23z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<div id="cardBg" class="abs"><img src="assets/card-bg.png"></div>
+<div id="intro" class="kin abs"><div>It's late.</div><div>The page is white.</div><div>Your eyes notice.</div><div class="dim">There's a gentler way to read.</div></div>
+<div id="logo" class="logo abs"><img class="ic" src="assets/icon.svg"><h1>NightPages</h1><p>Dark mode for every website.</p></div>
+<div id="feat" class="kin abs"><div>Free.</div><div>Open source.</div><div>Private.</div><div class="dim">No account. No tracking. No upsells.</div></div>
+<div id="end" class="logo abs"><img class="ic" src="assets/icon.svg"><h1>NightPages</h1><div class="store">Free on the Chrome Web Store</div><div class="gh">github.com/luistodobom/OpenRobin</div></div>
+
+<div id="caps"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const vis = (t, a, b, f = .3) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+
+let meta;
+const K = 1.12, WIN_X = (1920 - 1280 * K) / 2, WIN_Y = (1080 - 884 * K) / 2;
+const toCanvas = ([x, y]) => [WIN_X + x * K, WIN_Y + y * K]; // window coords → canvas
+const C = (x, y) => [x, y + 84];                                // content coords → window coords
+
+// Content layers in order; each fades in over the ones before it at [start, length].
+const LAYERS = [
+  ['article-light', 0, 0], ['article-dark', 10.05, .55],
+  ['news-light', 13.2, .25], ['news-dark', 15.4, .55],
+  ['code-light', 18.9, .25], ['code-dark', 19.9, .55],
+  ['book-dark', 23.5, .25], ['settings', 28.0, .25],
+];
+const CAPS = [
+  [10.4, 12.9, 'One click. <b>Every site, dark.</b>'],
+  [15.75, 18.1, 'Faint text? <b>Made readable.</b>'],
+  [19.9, 23.2, 'Has its own dark mode? <b>Used.</b>'],
+  [24.3, 27.7, 'Warm sepia <b>for reading.</b>'],
+  [28.8, 31.8, 'Dark <b>on your schedule.</b>'],
+];
+const DURATION = 39;
+const fav = (letter, bg, fg = '#fff') => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="${bg}" stroke="#ccc" stroke-width=".5"/><text x="8" y="12.3" font-family="Georgia" font-size="11.5" font-weight="bold" text-anchor="middle" fill="${fg}">${letter}</text></svg>`);
+let TABS, camKeys, cursorKeys, clicks;
+
+function setup(m) {
+  meta = m;
+  for (const [name] of LAYERS) { const im = new Image(); im.src = `assets/${name}.png`; im.style.opacity = 0; $('content').appendChild(im); }
+  for (const [, , html] of CAPS) { const d = document.createElement('div'); d.className = 'cap abs'; d.innerHTML = html; $('caps').appendChild(d); }
+  const P = meta.pages, omni = p => `<span>${p.host}</span><span class="host">${p.rest}</span>`;
+  TABS = [
+    [0, fav('W', '#fff', '#111'), P.article.title, omni(P.article)],
+    [13.2, fav('Y', '#ff6600'), P.news.title, omni(P.news)],
+    [18.9, fav('G', '#1f2328'), P.code.title, omni(P.code)],
+    [23.5, fav('P', '#5a4632'), P.book.title, omni(P.book)],
+    [28.0, 'assets/icon.svg', 'NightPages settings', 'NightPages <span class="host">· Settings</span>'],
+  ];
+  const mid = [640, 442];
+  const nf = meta.newsFocus, news = C(nf.x + 260, nf.y + 40);
+  const sf = meta.settingsFocus, sched = C(sf.x + 320, sf.y + 120);
+  camKeys = [
+    [0, 1, mid], [8.6, 1, mid], [9.3, 1.35, [1000, 330]], [11.9, 1.35, [1000, 330]], [12.6, 1, mid],
+    [13.9, 1, mid], [14.7, 1.6, news], [17.9, 1.6, news], [18.6, 1, mid],
+    [28.4, 1, mid], [29.2, 1.4, sched], [31.7, 1.4, sched], [32.2, 1, mid],
+  ];
+  const ext = [1162, 22 + 40], sw = [932 + meta.popupOff.enabled.x + 14, 80 + meta.popupOff.enabled.y + 9];
+  cursorKeys = [[7.6, [1150, 760]], [8.8, ext], [9.1, ext], [9.85, sw], [10.4, sw], [11.2, [1060, 560]]];
+  clicks = [[8.9, ext], [10.0, sw]];
+}
+function interp(keys, t, f) {
+  if (t <= keys[0][0]) return f(keys[0], keys[0], 0);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) return f(keys[i - 1], keys[i], easeIO(seg(t, keys[i - 1][0], keys[i][0])));
+  const l = keys[keys.length - 1]; return f(l, l, 0);
+}
+
+function render(t) {
+  // Camera
+  const [z, fx, fy] = interp(camKeys, t, (a, b, p) => {
+    const fa = toCanvas(a[2]), fb = toCanvas(b[2]);
+    return [lerp(a[1], b[1], p), lerp(fa[0], fb[0], p), lerp(fa[1], fb[1], p)];
+  });
+  const cz = Math.max(z, 1);
+  const cx = lerp(960, fx, clamp((cz - 1) * 3)), cy = lerp(540, fy, clamp((cz - 1) * 3));
+  $('cam').style.transform = `translate(${960 - cz * cx}px, ${540 - cz * cy}px) scale(${cz})`;
+
+  // Window entrance
+  const wIn = easeOut(seg(t, 7.1, 7.9));
+  $('win').style.transform = `translate(${WIN_X}px, ${WIN_Y + (1 - wIn) * 70}px) scale(${K * lerp(.96, 1, wIn)})`;
+  $('win').style.opacity = wIn;
+
+  // Content layers and the tab
+  [...$('content').children].forEach((im, i) => { const [, a, d] = LAYERS[i]; im.style.opacity = d ? seg(t, a, a + d) : 1; });
+  const tab = TABS.filter(x => t >= x[0]).pop();
+  if ($('tabTitle').textContent !== tab[2]) { $('fav').src = tab[1]; $('tabTitle').textContent = tab[2]; $('omniText').innerHTML = tab[3]; }
+  const on = seg(t, 10.0, 10.1);
+  $('icOn').style.opacity = on; $('icOff').style.opacity = 1 - on;
+
+  // Popup: off → switched on (first scene), then the reading theme
+  const pop1 = easeOut(seg(t, 9.0, 9.2)) * (1 - seg(t, 12.6, 12.85));
+  const pop2 = easeOut(seg(t, 24.0, 24.2)) * (1 - seg(t, 27.5, 27.75));
+  const popOpen = Math.max(pop1, pop2);
+  $('popup').style.opacity = popOpen;
+  $('popup').style.transform = `scale(${lerp(.94, 1, popOpen)})`;
+  $('popOff').style.visibility = pop2 > 0 ? 'hidden' : 'visible';
+  $('popOn').style.opacity = pop2 > 0 ? 0 : seg(t, 10.0, 10.15);
+  $('popBook').style.opacity = pop2 > 0 ? 1 : 0;
+  $('popup').style.height = (pop2 > 0 ? meta.popupBook.h : t >= 10.0 ? meta.popupOn.h : meta.popupOff.h) + 'px';
+  $('extIcon').style.background = popOpen > 0 ? '#e8eaed' : 'transparent';
+
+  // Cursor
+  const cur = interp(cursorKeys, t, (a, b, p) => [lerp(a[1][0], b[1][0], p), lerp(a[1][1], b[1][1], p)]);
+  const press = clicks.some(([ct]) => t >= ct && t < ct + .12);
+  $('cursor').style.opacity = clamp(vis(t, 7.6, 11.3, .25));
+  $('cursor').style.transform = `translate(${cur[0] - 2}px, ${cur[1] - 2}px) scale(${(press ? .86 : 1) / cz})`;
+  const ck = clicks.find(([ct]) => t >= ct && t < ct + .45);
+  if (ck) { const p = seg(t, ck[0], ck[0] + .45); $('ripple').style.opacity = 1 - p; $('ripple').style.transform = `translate(${ck[1][0]}px, ${ck[1][1]}px) scale(${(.4 + p) / cz})`; }
+  else $('ripple').style.opacity = 0;
+
+  // Full-screen cards
+  $('cardBg').style.opacity = Math.max(1 - seg(t, 7.0, 7.5), seg(t, 32.1, 32.5));
+  kinetic($('intro'), t, [.25, .7, 1.15, 1.9], 4.0, 4.35);
+  const lg = seg(t, 4.35, 4.75), lgOut = seg(t, 7.0, 7.4);
+  const [ic, h1, p] = $('logo').children;
+  ic.style.transform = `scale(${lerp(.5, 1, back(lg))})`; ic.style.opacity = lg;
+  h1.style.opacity = seg(t, 4.55, 4.9); h1.style.transform = `translateY(${(1 - easeOut(seg(t, 4.55, 4.9))) * 30}px)`;
+  p.style.opacity = seg(t, 4.85, 5.2); p.style.transform = `translateY(${(1 - easeOut(seg(t, 4.85, 5.2))) * 24}px)`;
+  $('logo').style.opacity = 1 - lgOut; $('logo').style.transform = `scale(${1 + lgOut * .06})`;
+  kinetic($('feat'), t, [32.5, 32.9, 33.3, 33.8], 35.1, 35.45);
+  const e = seg(t, 35.45, 35.85);
+  const [eic, eh1, est, egh] = $('end').children;
+  eic.style.opacity = e; eic.style.transform = `scale(${lerp(.5, 1, back(e))})`;
+  eh1.style.opacity = seg(t, 35.65, 36.0); eh1.style.transform = `translateY(${(1 - easeOut(seg(t, 35.65, 36.0))) * 30}px)`;
+  const s2 = seg(t, 36.0, 36.4); est.style.opacity = s2; est.style.transform = `scale(${lerp(.8, 1, back(s2))})`;
+  egh.style.opacity = seg(t, 36.4, 36.8);
+
+  // Captions
+  [...$('caps').children].forEach((d, i) => {
+    const [a, b] = CAPS[i];
+    const pin = seg(t, a, a + .22), pout = seg(t, b - .18, b);
+    d.style.opacity = Math.min(pin, 1 - pout);
+    d.style.transform = `translate(-50%, -50%) scale(${lerp(.82, 1, back(pin)) * lerp(1, .92, pout)})`;
+  });
+}
+function kinetic(el, t, starts, outA, outB) {
+  const out = seg(t, outA, outB);
+  [...el.children].forEach((d, i) => {
+    const p = easeOut(seg(t, starts[i], starts[i] + .35));
+    d.style.opacity = p * (1 - out);
+    d.style.transform = `translateY(${(1 - p) * 40 - out * 20}px)`;
+  });
+}
+window.setup = setup; window.render = render; window.DURATION = DURATION;
+</script>
+</body></html>

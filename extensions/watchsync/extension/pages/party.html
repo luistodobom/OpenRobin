@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WatchSync party</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="party.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="who" id="who" title="People in this party"></div>
+    <div class="title"><b id="title">Watch party</b><small id="subtitle">Connecting…</small></div>
+    <button class="btn icon" id="invite" title="Copy invite link" aria-label="Copy invite link" data-icon="link"></button>
+    <button class="btn icon" id="call" title="Start video chat" aria-label="Start video chat" data-icon="video"></button>
+    <button class="btn icon" id="moreBtn" title="More" aria-label="More" aria-haspopup="menu" data-icon="more"></button>
+    <button class="btn icon" id="hide" title="Hide chat" aria-label="Hide chat" data-icon="chevronRight"></button>
+    <div class="menu" id="menu" role="menu">
+      <button class="item" role="menuitem" id="mFullscreen" data-icon="fullscreen">Fullscreen with chat</button>
+      <button class="item" role="menuitem" id="mProfile" data-icon="person">Change name &amp; avatar</button>
+      <div id="hostOpts">
+        <div class="sep"></div>
+        <div class="menu-label">Host settings</div>
+        <label class="item check"><span>Only I control playback</span><span class="switch"><input type="checkbox" id="hostOnly"><span></span></span></label>
+        <label class="item check"><span>Wait for everyone when buffering</span><span class="switch"><input type="checkbox" id="waitForAll"><span></span></span></label>
+        <label class="item check"><span>Allow reactions</span><span class="switch"><input type="checkbox" id="allowReactions"><span></span></span></label>
+      </div>
+      <div class="sep"></div>
+      <button class="item" role="menuitem" id="mSettings" data-icon="settings">Settings</button>
+      <button class="item danger" role="menuitem" id="mLeave" data-icon="leave">Leave party</button>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden><span id="bannerText"></span><button class="btn tonal sm" id="bannerBtn"></button></div>
+
+  <section class="call" id="callArea" hidden>
+    <div class="tiles" id="tiles"></div>
+    <div class="call-ctl">
+      <button class="btn icon round" id="micBtn" title="Mute microphone" aria-label="Mute microphone" data-icon="mic"></button>
+      <button class="btn icon round" id="camBtn" title="Turn off camera" aria-label="Turn off camera" data-icon="video"></button>
+      <button class="btn icon round hang" id="hangBtn" title="Leave video chat" aria-label="Leave video chat" data-icon="hangup"></button>
+      <button class="btn tonal sm" id="hearBtn" hidden data-icon="volume">Click to hear</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="on" data-tab="chat" aria-selected="true">Chat</button>
+    <button role="tab" data-tab="queue" aria-selected="false">Up next<span class="count" id="queueCount"></span></button>
+    <button role="tab" data-tab="people" aria-selected="false">People<span class="count" id="peopleCount"></span></button>
+  </nav>
+
+  <main id="chatPane" class="pane">
+    <div class="alone" id="alone" hidden>
+      <div class="alone-ill" data-icon="group"></div>
+      <p><b>You’re the only one here</b></p>
+      <p class="muted">Send friends the invite link. They open it and click the WatchSync button to join.</p>
+      <button class="btn primary" id="aloneCopy" data-icon="copy">Copy invite link</button>
+    </div>
+    <ol class="msgs" id="msgs" aria-live="polite"></ol>
+    <div class="typing" id="typing"></div>
+    <div class="reacts" id="reacts" role="group" aria-label="Reactions"></div>
+    <form class="composer" id="composer">
+      <button type="button" class="btn icon" id="attach" title="Send an image or GIF" aria-label="Send an image or GIF" data-icon="image"></button>
+      <input type="file" id="file" accept="image/*" hidden>
+      <textarea id="text" rows="1" placeholder="Message" aria-label="Message" maxlength="2000"></textarea>
+      <button type="submit" class="btn icon send" id="send" title="Send" aria-label="Send" data-icon="send"></button>
+    </form>
+  </main>
+
+  <main id="queuePane" class="pane" hidden>
+    <div class="q-add">
+      <button class="btn tonal" id="qThis" data-icon="plus">Add this page</button>
+      <form id="qForm" class="q-link"><input class="input" id="qUrl" placeholder="Paste a link" aria-label="Link to add" spellcheck="false"><button class="btn" type="submit">Add</button></form>
+    </div>
+    <ol class="list" id="queue"></ol>
+    <p class="empty muted" id="queueEmpty">Nothing queued. Add this page or paste a link to a video; right-click any link to add it too.</p>
+  </main>
+
+  <main id="peoplePane" class="pane" hidden>
+    <ol class="list" id="people"></ol>
+    <p class="muted foot" id="netInfo"></p>
+  </main>
+
+  <dialog id="profileDlg">
+    <form method="dialog" id="profileForm">
+      <h2>Your name &amp; avatar</h2>
+      <input class="input" id="pName" maxlength="24" aria-label="Your name" required>
+      <div class="avatars" id="pAvatars" role="radiogroup" aria-label="Avatar"></div>
+      <div class="colors" id="pColors" role="radiogroup" aria-label="Colour"></div>
+      <div class="dlg-actions"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="party.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fixture page</title>
+<style>body{font:18px system-ui;margin:0;padding:40px;background:#fff}#box{width:200px;height:120px;background:#4285f4;animation:m 2s linear infinite alternate}@keyframes m{to{transform:translateX(600px)}}</style></head>
+<body><h1>Recording fixture</h1><div id="box"></div><p>A moving box makes every frame different.</p>
+<script>/* a tone so tab audio has something in it */
+window.tone=async()=>{const c=new AudioContext();const o=c.createOscillator();const g=c.createGain();g.gain.value=.02;o.frequency.value=440;o.connect(g).connect(c.destination);o.start();await c.resume();return c.state;};</script>
+</body></html>

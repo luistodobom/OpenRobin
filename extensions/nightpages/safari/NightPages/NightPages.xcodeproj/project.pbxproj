@@ -1,0 +1,617 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		939B40FA30C8E5AE00869296 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939B40F930C8E5AE00869296 /* AppDelegate.swift */; };
+		939B40FE30C8E5AE00869296 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 939B40FC30C8E5AE00869296 /* Main.html */; };
+		939B410030C8E5AE00869296 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 939B40FF30C8E5AE00869296 /* Icon.png */; };
+		939B410230C8E5AE00869296 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 939B410130C8E5AE00869296 /* Style.css */; };
+		939B410430C8E5AE00869296 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 939B410330C8E5AE00869296 /* Script.js */; };
+		939B410630C8E5AE00869296 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939B410530C8E5AE00869296 /* ViewController.swift */; };
+		939B410930C8E5AE00869296 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 939B410730C8E5AE00869296 /* Main.storyboard */; };
+		939B410B30C8E5B000869296 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 939B410A30C8E5B000869296 /* Assets.xcassets */; };
+		939B411230C8E5B000869296 /* NightPages Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 939B411130C8E5B000869296 /* NightPages Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		939B411730C8E5B000869296 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939B411630C8E5B000869296 /* SafariWebExtensionHandler.swift */; };
+		939B412930C8E5B000869296 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 939B412330C8E5B000869296 /* background.js */; };
+		939B412A30C8E5B000869296 /* content in Resources */ = {isa = PBXBuildFile; fileRef = 939B412430C8E5B000869296 /* content */; };
+		939B412B30C8E5B000869296 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 939B412530C8E5B000869296 /* icons */; };
+		939B412C30C8E5B000869296 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 939B412630C8E5B000869296 /* manifest.json */; };
+		939B412D30C8E5B000869296 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 939B412730C8E5B000869296 /* lib */; };
+		939B412E30C8E5B000869296 /* pages in Resources */ = {isa = PBXBuildFile; fileRef = 939B412830C8E5B000869296 /* pages */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		939B411330C8E5B000869296 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 939B40EE30C8E5AE00869296 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 939B411030C8E5B000869296;
+			remoteInfo = "NightPages Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		939B411E30C8E5B000869296 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				939B411230C8E5B000869296 /* NightPages Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		939B40F630C8E5AE00869296 /* NightPages.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightPages.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		939B40F930C8E5AE00869296 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		939B40FD30C8E5AE00869296 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		939B40FF30C8E5AE00869296 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		939B410130C8E5AE00869296 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		939B410330C8E5AE00869296 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		939B410530C8E5AE00869296 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		939B410830C8E5AE00869296 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		939B410A30C8E5B000869296 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		939B410C30C8E5B000869296 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		939B411130C8E5B000869296 /* NightPages Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "NightPages Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		939B411630C8E5B000869296 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		939B411830C8E5B000869296 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		939B412330C8E5B000869296 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		939B412430C8E5B000869296 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../../../dist/safari/content; sourceTree = "<group>"; };
+		939B412530C8E5B000869296 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../dist/safari/icons; sourceTree = "<group>"; };
+		939B412630C8E5B000869296 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		939B412730C8E5B000869296 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		939B412830C8E5B000869296 /* pages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = pages; path = ../../../dist/safari/pages; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		939B40F330C8E5AE00869296 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939B410E30C8E5B000869296 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		939B40ED30C8E5AE00869296 = {
+			isa = PBXGroup;
+			children = (
+				939B40F830C8E5AE00869296 /* NightPages */,
+				939B411530C8E5B000869296 /* NightPages Extension */,
+				939B40F730C8E5AE00869296 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		939B40F730C8E5AE00869296 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				939B40F630C8E5AE00869296 /* NightPages.app */,
+				939B411130C8E5B000869296 /* NightPages Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		939B40F830C8E5AE00869296 /* NightPages */ = {
+			isa = PBXGroup;
+			children = (
+				939B40F930C8E5AE00869296 /* AppDelegate.swift */,
+				939B410530C8E5AE00869296 /* ViewController.swift */,
+				939B410730C8E5AE00869296 /* Main.storyboard */,
+				939B410A30C8E5B000869296 /* Assets.xcassets */,
+				939B410C30C8E5B000869296 /* Info.plist */,
+				939B40FB30C8E5AE00869296 /* Resources */,
+			);
+			path = NightPages;
+			sourceTree = "<group>";
+		};
+		939B40FB30C8E5AE00869296 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				939B40FC30C8E5AE00869296 /* Main.html */,
+				939B40FF30C8E5AE00869296 /* Icon.png */,
+				939B410130C8E5AE00869296 /* Style.css */,
+				939B410330C8E5AE00869296 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		939B411530C8E5B000869296 /* NightPages Extension */ = {
+			isa = PBXGroup;
+			children = (
+				939B412230C8E5B000869296 /* Resources */,
+				939B411630C8E5B000869296 /* SafariWebExtensionHandler.swift */,
+				939B411830C8E5B000869296 /* Info.plist */,
+			);
+			path = "NightPages Extension";
+			sourceTree = "<group>";
+		};
+		939B412230C8E5B000869296 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				939B412330C8E5B000869296 /* background.js */,
+				939B412430C8E5B000869296 /* content */,
+				939B412530C8E5B000869296 /* icons */,
+				939B412630C8E5B000869296 /* manifest.json */,
+				939B412730C8E5B000869296 /* lib */,
+				939B412830C8E5B000869296 /* pages */,
+			);
+			name = Resources;
+			path = "NightPages Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		939B40F530C8E5AE00869296 /* NightPages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939B411F30C8E5B000869296 /* Build configuration list for PBXNativeTarget "NightPages" */;
+			buildPhases = (
+				939B40F230C8E5AE00869296 /* Sources */,
+				939B40F330C8E5AE00869296 /* Frameworks */,
+				939B40F430C8E5AE00869296 /* Resources */,
+				939B411E30C8E5B000869296 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				939B411430C8E5B000869296 /* PBXTargetDependency */,
+			);
+			name = NightPages;
+			packageProductDependencies = (
+			);
+			productName = NightPages;
+			productReference = 939B40F630C8E5AE00869296 /* NightPages.app */;
+			productType = "com.apple.product-type.application";
+		};
+		939B411030C8E5B000869296 /* NightPages Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 939B411B30C8E5B000869296 /* Build configuration list for PBXNativeTarget "NightPages Extension" */;
+			buildPhases = (
+				939B410D30C8E5B000869296 /* Sources */,
+				939B410E30C8E5B000869296 /* Frameworks */,
+				939B410F30C8E5B000869296 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "NightPages Extension";
+			packageProductDependencies = (
+			);
+			productName = "NightPages Extension";
+			productReference = 939B411130C8E5B000869296 /* NightPages Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		939B40EE30C8E5AE00869296 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					939B40F530C8E5AE00869296 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					939B411030C8E5B000869296 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = 939B40F130C8E5AE00869296 /* Build configuration list for PBXProject "NightPages" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 939B40ED30C8E5AE00869296;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 939B40F730C8E5AE00869296 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				939B40F530C8E5AE00869296 /* NightPages */,
+				939B411030C8E5B000869296 /* NightPages Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		939B40F430C8E5AE00869296 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939B410030C8E5AE00869296 /* Icon.png in Resources */,
+				939B410930C8E5AE00869296 /* Main.storyboard in Resources */,
+				939B410430C8E5AE00869296 /* Script.js in Resources */,
+				939B40FE30C8E5AE00869296 /* Main.html in Resources */,
+				939B410B30C8E5B000869296 /* Assets.xcassets in Resources */,
+				939B410230C8E5AE00869296 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939B410F30C8E5B000869296 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939B412C30C8E5B000869296 /* manifest.json in Resources */,
+				939B412D30C8E5B000869296 /* lib in Resources */,
+				939B412B30C8E5B000869296 /* icons in Resources */,
+				939B412E30C8E5B000869296 /* pages in Resources */,
+				939B412A30C8E5B000869296 /* content in Resources */,
+				939B412930C8E5B000869296 /* background.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		939B40F230C8E5AE00869296 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939B410630C8E5AE00869296 /* ViewController.swift in Sources */,
+				939B40FA30C8E5AE00869296 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		939B410D30C8E5B000869296 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				939B411730C8E5B000869296 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		939B411430C8E5B000869296 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 939B411030C8E5B000869296 /* NightPages Extension */;
+			targetProxy = 939B411330C8E5B000869296 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		939B40FC30C8E5AE00869296 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				939B40FD30C8E5AE00869296 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		939B410730C8E5AE00869296 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				939B410830C8E5AE00869296 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		939B411930C8E5B000869296 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		939B411A30C8E5B000869296 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		939B411C30C8E5B000869296 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "NightPages Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "NightPages Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.NightPages.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		939B411D30C8E5B000869296 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "NightPages Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "NightPages Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.NightPages.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		939B412030C8E5B000869296 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightPages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NightPages;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.NightPages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		939B412130C8E5B000869296 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NightPages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NightPages;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.NightPages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		939B40F130C8E5AE00869296 /* Build configuration list for PBXProject "NightPages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939B411930C8E5B000869296 /* Debug */,
+				939B411A30C8E5B000869296 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		939B411B30C8E5B000869296 /* Build configuration list for PBXNativeTarget "NightPages Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939B411C30C8E5B000869296 /* Debug */,
+				939B411D30C8E5B000869296 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		939B411F30C8E5B000869296 /* Build configuration list for PBXNativeTarget "NightPages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				939B412030C8E5B000869296 /* Debug */,
+				939B412130C8E5B000869296 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 939B40EE30C8E5AE00869296 /* Project object */;
+}

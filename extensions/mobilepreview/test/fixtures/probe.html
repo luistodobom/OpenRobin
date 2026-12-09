@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a73e8">
+<title>Probe</title>
+<link rel="stylesheet" href="probe.css">
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 0; }
+  header { background: #1a73e8; color: #fff; padding: 16px; }
+  .wide { display: none; } .narrow { display: block; }
+  @media (min-width: 700px) { .wide { display: block; } .narrow { display: none; } }
+  #hov { padding: 8px; } @media (hover: hover) { #hov::after { content: ' HOVER-STYLE'; } }
+  @media (pointer: coarse) { #coarse::after { content: 'COARSE-STYLE'; } }
+  section { padding: 16px; }
+  .tall { height: 3000px; background: linear-gradient(#fff, #fce8b2); }
+  .inner { height: 200px; overflow: auto; border: 1px solid #ccc; } .inner div { height: 1000px; }
+</style>
+</head>
+<body>
+<header><h1>Probe page</h1><p class="narrow" id="narrow">NARROW LAYOUT</p><p class="wide" id="wide">WIDE LAYOUT</p></header>
+<section>
+  <pre id="out"></pre>
+  <p id="hov">hover</p><p id="coarse"></p>
+  <input id="field" type="text" placeholder="Type here">
+  <form id="f" action="probe.html"><input id="q" name="q"><button>Go</button></form>
+  <p><a id="blank" href="page2.html" target="_blank">Open page 2 in new tab</a> · <a id="next" href="page2.html">page 2</a></p>
+  <div class="inner" id="inner"><div>inner scroller</div></div>
+  <p id="touchlog">no touch</p>
+</section>
+<div class="tall"></div>
+<script>
+  const o = {
+    ua: navigator.userAgent, platform: navigator.platform, mtp: navigator.maxTouchPoints, dpr: devicePixelRatio,
+    coarse: matchMedia('(pointer: coarse)').matches, hoverNone: matchMedia('(hover: none)').matches,
+    touchIn: 'ontouchstart' in window, sw: screen.width, sh: screen.height, iw: innerWidth, ih: innerHeight,
+    uad: navigator.userAgentData ? navigator.userAgentData.mobile + '/' + navigator.userAgentData.platform : 'none',
+  };
+  window.probe = o;
+  document.getElementById('out').textContent = JSON.stringify(o, null, 1);
+  let n = 0;
+  addEventListener('touchstart', () => { n++; document.getElementById('touchlog').textContent = 'touches: ' + n; });
+</script>
+</body>
+</html>

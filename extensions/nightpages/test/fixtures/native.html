@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Native dark fixture</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1f1f1f; --accent: #c2185b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1b2a; --fg: #e0e1dd; --accent: #ff8fab; } }
+  body { background: var(--bg); color: var(--fg); font: 16px system-ui; margin: 0; padding: 24px; }
+  .a { color: var(--accent); }
+  .ld { background: light-dark(#fafafa, #1b263b); padding: 12px; }
+</style></head><body><h1>Has its own dark theme</h1><p class="a" id="a">Accent colour chosen by the designer.</p><div class="ld" id="ld">light-dark() box</div></body></html>

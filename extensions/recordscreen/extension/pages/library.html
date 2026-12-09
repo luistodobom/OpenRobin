@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recordings · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="files.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="library.html"><span class="logo" data-icon="logo"></span>Recordings</a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search recordings" aria-label="Search recordings" autocomplete="off" spellcheck="false"></div></div>
+    </div>
+    <div class="selbar" id="selbar" hidden>
+      <button class="btn icon" id="selCancel" title="Clear selection" aria-label="Clear selection" data-icon="x"></button>
+      <span id="selCount">0 selected</span>
+      <span class="spacer"></span>
+      <button class="btn" id="selAll">Select all</button>
+      <button class="btn" id="join" data-icon="join" title="Join the selected recordings into one video, in the order you selected them"> Join</button>
+      <button class="btn primary" id="delSel" data-icon="trash"> Delete</button>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="RecordScreen">
+      <a class="nav-item on" href="library.html" aria-current="page" data-icon="library">Recordings</a>
+      <a class="nav-item" href="options.html" data-icon="settings">Settings</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/recordscreen" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content wide">
+      <div class="sec-head"><h2 class="sec-title" id="summary">Stored privately in this browser</h2></div>
+      <div class="grid" id="grid"></div>
+      <p class="no-match muted" id="noMatch" hidden>No recordings match your search.</p>
+      <div class="empty" id="empty" hidden>
+        <div class="ill" data-icon="library"></div>
+        <p>Your recordings appear here</p>
+        <p class="muted small" id="emptyHint">Click the RecordScreen button in the toolbar to record a tab, your screen or your camera.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="library.js"></script>
+</body>
+</html>

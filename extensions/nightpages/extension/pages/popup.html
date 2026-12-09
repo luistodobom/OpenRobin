@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NightPages</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>NightPages</h1>
+    <div class="actions">
+      <label class="switch" title="Turn NightPages on or off everywhere"><input type="checkbox" id="enabled" aria-label="NightPages on everywhere"><span></span></label>
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <div id="offAll" class="banner" hidden>
+    <span>NightPages is off everywhere.</span>
+    <span class="kbd" id="toggleKey"></span>
+  </div>
+
+  <label class="row primary-row" id="siteRow">
+    <span class="ri" data-icon="moon"></span>
+    <span class="rt"><b id="siteTitle">Dark theme on this site</b><small id="siteNote"></small></span>
+    <span class="switch"><input type="checkbox" id="siteOn"><span></span></span>
+  </label>
+  <div class="row note" id="darkNote" hidden>
+    <span class="rt"><small>This site already has a dark look, so NightPages leaves it as is.</small></span>
+    <button class="btn" id="darkenAnyway">Darken anyway</button>
+  </div>
+  <div class="row note" id="forcedNote" hidden>
+    <span class="rt"><small>Darkened even though the site looks dark on its own.</small></span>
+    <button class="btn ghost" id="undoForce">Undo</button>
+  </div>
+
+  <div class="sep"></div>
+
+  <section id="themeBox" aria-label="Theme">
+    <div class="row ctl-row">
+      <span class="rt"><b>Theme</b></span>
+      <div class="seg" id="scheme" role="group" aria-label="Theme">
+        <button data-v="dark"><span data-icon="moon"></span>Dark</button><button data-v="light"><span data-icon="sun"></span>Light</button>
+      </div>
+    </div>
+    <div class="row ctl-row">
+      <span class="rt"><b>Engine</b></span>
+      <select class="input" id="engine" aria-label="Engine">
+        <option value="dynamic">Dynamic (best)</option>
+        <option value="filter">Filter</option>
+        <option value="filterPlus">Filter+</option>
+        <option value="static">Static (fastest)</option>
+      </select>
+    </div>
+    <div class="sliders" id="sliders"></div>
+    <label class="row">
+      <span class="rt"><b id="onlySiteLabel">Only for this site</b><small>Keep these adjustments for this site; other sites use your defaults</small></span>
+      <span class="switch"><input type="checkbox" id="onlySite"><span></span></span>
+    </label>
+  </section>
+
+  <footer>
+    <span class="muted" id="autoNote"></span>
+    <span class="kbd" id="siteKey"></span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9302DE7930C8EC2500EB505E /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9302DE7830C8EC2500EB505E /* AppDelegate.swift */; };
+		9302DE7D30C8EC2500EB505E /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE7B30C8EC2500EB505E /* Main.html */; };
+		9302DE7F30C8EC2500EB505E /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE7E30C8EC2500EB505E /* Icon.png */; };
+		9302DE8130C8EC2500EB505E /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE8030C8EC2500EB505E /* Style.css */; };
+		9302DE8330C8EC2500EB505E /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE8230C8EC2500EB505E /* Script.js */; };
+		9302DE8530C8EC2500EB505E /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9302DE8430C8EC2500EB505E /* ViewController.swift */; };
+		9302DE8830C8EC2500EB505E /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE8630C8EC2500EB505E /* Main.storyboard */; };
+		9302DE8A30C8EC2700EB505E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9302DE8930C8EC2700EB505E /* Assets.xcassets */; };
+		9302DE9130C8EC2700EB505E /* SaveVideo Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9302DE9030C8EC2700EB505E /* SaveVideo Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9302DE9630C8EC2700EB505E /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9302DE9530C8EC2700EB505E /* SafariWebExtensionHandler.swift */; };
+		9302DEA730C8EC2800EB505E /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 9302DEA230C8EC2700EB505E /* background.js */; };
+		9302DEA830C8EC2800EB505E /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 9302DEA330C8EC2700EB505E /* icons */; };
+		9302DEA930C8EC2800EB505E /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9302DEA430C8EC2700EB505E /* manifest.json */; };
+		9302DEAA30C8EC2800EB505E /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 9302DEA530C8EC2700EB505E /* lib */; };
+		9302DEAB30C8EC2800EB505E /* pages in Resources */ = {isa = PBXBuildFile; fileRef = 9302DEA630C8EC2700EB505E /* pages */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9302DE9230C8EC2700EB505E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9302DE6D30C8EC2500EB505E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9302DE8F30C8EC2700EB505E;
+			remoteInfo = "SaveVideo Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9302DE9D30C8EC2700EB505E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9302DE9130C8EC2700EB505E /* SaveVideo Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9302DE7530C8EC2500EB505E /* SaveVideo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SaveVideo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9302DE7830C8EC2500EB505E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9302DE7C30C8EC2500EB505E /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		9302DE7E30C8EC2500EB505E /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		9302DE8030C8EC2500EB505E /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		9302DE8230C8EC2500EB505E /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		9302DE8430C8EC2500EB505E /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		9302DE8730C8EC2500EB505E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		9302DE8930C8EC2700EB505E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9302DE8B30C8EC2700EB505E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9302DE9030C8EC2700EB505E /* SaveVideo Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "SaveVideo Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9302DE9530C8EC2700EB505E /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		9302DE9730C8EC2700EB505E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9302DEA230C8EC2700EB505E /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		9302DEA330C8EC2700EB505E /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../dist/safari/icons; sourceTree = "<group>"; };
+		9302DEA430C8EC2700EB505E /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		9302DEA530C8EC2700EB505E /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		9302DEA630C8EC2700EB505E /* pages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = pages; path = ../../../dist/safari/pages; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9302DE7230C8EC2500EB505E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9302DE8D30C8EC2700EB505E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9302DE6C30C8EC2500EB505E = {
+			isa = PBXGroup;
+			children = (
+				9302DE7730C8EC2500EB505E /* SaveVideo */,
+				9302DE9430C8EC2700EB505E /* SaveVideo Extension */,
+				9302DE7630C8EC2500EB505E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9302DE7630C8EC2500EB505E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9302DE7530C8EC2500EB505E /* SaveVideo.app */,
+				9302DE9030C8EC2700EB505E /* SaveVideo Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9302DE7730C8EC2500EB505E /* SaveVideo */ = {
+			isa = PBXGroup;
+			children = (
+				9302DE7830C8EC2500EB505E /* AppDelegate.swift */,
+				9302DE8430C8EC2500EB505E /* ViewController.swift */,
+				9302DE8630C8EC2500EB505E /* Main.storyboard */,
+				9302DE8930C8EC2700EB505E /* Assets.xcassets */,
+				9302DE8B30C8EC2700EB505E /* Info.plist */,
+				9302DE7A30C8EC2500EB505E /* Resources */,
+			);
+			path = SaveVideo;
+			sourceTree = "<group>";
+		};
+		9302DE7A30C8EC2500EB505E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9302DE7B30C8EC2500EB505E /* Main.html */,
+				9302DE7E30C8EC2500EB505E /* Icon.png */,
+				9302DE8030C8EC2500EB505E /* Style.css */,
+				9302DE8230C8EC2500EB505E /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9302DE9430C8EC2700EB505E /* SaveVideo Extension */ = {
+			isa = PBXGroup;
+			children = (
+				9302DEA130C8EC2700EB505E /* Resources */,
+				9302DE9530C8EC2700EB505E /* SafariWebExtensionHandler.swift */,
+				9302DE9730C8EC2700EB505E /* Info.plist */,
+			);
+			path = "SaveVideo Extension";
+			sourceTree = "<group>";
+		};
+		9302DEA130C8EC2700EB505E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9302DEA230C8EC2700EB505E /* background.js */,
+				9302DEA330C8EC2700EB505E /* icons */,
+				9302DEA430C8EC2700EB505E /* manifest.json */,
+				9302DEA530C8EC2700EB505E /* lib */,
+				9302DEA630C8EC2700EB505E /* pages */,
+			);
+			name = Resources;
+			path = "SaveVideo Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9302DE7430C8EC2500EB505E /* SaveVideo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9302DE9E30C8EC2700EB505E /* Build configuration list for PBXNativeTarget "SaveVideo" */;
+			buildPhases = (
+				9302DE7130C8EC2500EB505E /* Sources */,
+				9302DE7230C8EC2500EB505E /* Frameworks */,
+				9302DE7330C8EC2500EB505E /* Resources */,
+				9302DE9D30C8EC2700EB505E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9302DE9330C8EC2700EB505E /* PBXTargetDependency */,
+			);
+			name = SaveVideo;
+			packageProductDependencies = (
+			);
+			productName = SaveVideo;
+			productReference = 9302DE7530C8EC2500EB505E /* SaveVideo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9302DE8F30C8EC2700EB505E /* SaveVideo Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9302DE9A30C8EC2700EB505E /* Build configuration list for PBXNativeTarget "SaveVideo Extension" */;
+			buildPhases = (
+				9302DE8C30C8EC2700EB505E /* Sources */,
+				9302DE8D30C8EC2700EB505E /* Frameworks */,
+				9302DE8E30C8EC2700EB505E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SaveVideo Extension";
+			packageProductDependencies = (
+			);
+			productName = "SaveVideo Extension";
+			productReference = 9302DE9030C8EC2700EB505E /* SaveVideo Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9302DE6D30C8EC2500EB505E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					9302DE7430C8EC2500EB505E = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					9302DE8F30C8EC2700EB505E = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = 9302DE7030C8EC2500EB505E /* Build configuration list for PBXProject "SaveVideo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9302DE6C30C8EC2500EB505E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9302DE7630C8EC2500EB505E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9302DE7430C8EC2500EB505E /* SaveVideo */,
+				9302DE8F30C8EC2700EB505E /* SaveVideo Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9302DE7330C8EC2500EB505E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9302DE7F30C8EC2500EB505E /* Icon.png in Resources */,
+				9302DE8830C8EC2500EB505E /* Main.storyboard in Resources */,
+				9302DE8330C8EC2500EB505E /* Script.js in Resources */,
+				9302DE7D30C8EC2500EB505E /* Main.html in Resources */,
+				9302DE8A30C8EC2700EB505E /* Assets.xcassets in Resources */,
+				9302DE8130C8EC2500EB505E /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9302DE8E30C8EC2700EB505E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9302DEA730C8EC2800EB505E /* background.js in Resources */,
+				9302DEAB30C8EC2800EB505E /* pages in Resources */,
+				9302DEA930C8EC2800EB505E /* manifest.json in Resources */,
+				9302DEAA30C8EC2800EB505E /* lib in Resources */,
+				9302DEA830C8EC2800EB505E /* icons in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9302DE7130C8EC2500EB505E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9302DE8530C8EC2500EB505E /* ViewController.swift in Sources */,
+				9302DE7930C8EC2500EB505E /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9302DE8C30C8EC2700EB505E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9302DE9630C8EC2700EB505E /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9302DE9330C8EC2700EB505E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9302DE8F30C8EC2700EB505E /* SaveVideo Extension */;
+			targetProxy = 9302DE9230C8EC2700EB505E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		9302DE7B30C8EC2500EB505E /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9302DE7C30C8EC2500EB505E /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		9302DE8630C8EC2500EB505E /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9302DE8730C8EC2500EB505E /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		9302DE9830C8EC2700EB505E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		9302DE9930C8EC2700EB505E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		9302DE9B30C8EC2700EB505E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SaveVideo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "SaveVideo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.SaveVideo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9302DE9C30C8EC2700EB505E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SaveVideo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "SaveVideo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.SaveVideo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9302DE9F30C8EC2700EB505E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SaveVideo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SaveVideo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.SaveVideo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9302DEA030C8EC2700EB505E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SaveVideo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SaveVideo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.SaveVideo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9302DE7030C8EC2500EB505E /* Build configuration list for PBXProject "SaveVideo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9302DE9830C8EC2700EB505E /* Debug */,
+				9302DE9930C8EC2700EB505E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9302DE9A30C8EC2700EB505E /* Build configuration list for PBXNativeTarget "SaveVideo Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9302DE9B30C8EC2700EB505E /* Debug */,
+				9302DE9C30C8EC2700EB505E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9302DE9E30C8EC2700EB505E /* Build configuration list for PBXNativeTarget "SaveVideo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9302DE9F30C8EC2700EB505E /* Debug */,
+				9302DEA030C8EC2700EB505E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9302DE6D30C8EC2500EB505E /* Project object */;
+}

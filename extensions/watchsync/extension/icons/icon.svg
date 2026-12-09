@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- App icon (chrome://extensions, Web Store): two screens, one with a play button, on a blue
+       tile. The tile leaves transparent padding, as the Web Store icon guidelines ask. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b57d0"/>
+  <rect x="44" y="26" width="58" height="44" rx="8" fill="#a8c7fa"/>
+  <rect x="26" y="46" width="64" height="50" rx="9" fill="#fff"/>
+  <path d="M50 58.5v25.5a2 2 0 0 0 3 1.7l20-12.7a2 2 0 0 0 0-3.4l-20-12.8a2 2 0 0 0-3 1.7z" fill="#0b57d0"/>
+</svg>

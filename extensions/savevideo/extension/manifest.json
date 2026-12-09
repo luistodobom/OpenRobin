@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "SaveVideo — Video Downloader for HLS, DASH & MP4",
+  "short_name": "SaveVideo",
+  "version": "1.0.0",
+  "description": "Download videos from web pages: MP4, HLS and DASH streams merged into one MP4, audio only, subtitles, live. Free & open source.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SaveVideo",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-light-16.png",
+      "32": "icons/toolbar-light-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "pages/options.html",
+  "incognito": "split",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "downloads",
+    "scripting",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      },
+      "description": "Show videos on this page"
+    }
+  }
+}

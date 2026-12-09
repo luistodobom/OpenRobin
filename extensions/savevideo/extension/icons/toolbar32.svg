@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="COLOR">
+  <!-- Toolbar glyph for 2x screens: a play button over a download tray. -->
+  <path d="M10.5 3.8v15.4a1 1 0 0 0 1.5.86l12.6-7.7a1 1 0 0 0 0-1.72L12 2.94a1 1 0 0 0-1.5.86z"/>
+  <path d="M4.5 21v4.5a2 2 0 0 0 2 2h19a2 2 0 0 0 2-2V21" fill="none" stroke="COLOR" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

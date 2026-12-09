@@ -1,0 +1,12 @@
+[
+  { "name": "wikipedia", "url": "https://en.wikipedia.org/wiki/Lighthouse" },
+  { "name": "flickr", "url": "https://www.flickr.com/explore" },
+  { "name": "nasa", "url": "https://www.nasa.gov/image-of-the-day/" },
+  { "name": "mdn", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img" },
+  { "name": "github", "url": "https://github.com/" },
+  { "name": "pinterest", "url": "https://www.pinterest.com/ideas/" },
+  { "name": "hackernews", "url": "https://news.ycombinator.com/" },
+  { "name": "bbc", "url": "https://www.bbc.com/news" },
+  { "name": "commons", "url": "https://commons.wikimedia.org/wiki/Main_Page" },
+  { "name": "apple", "url": "https://www.apple.com/" }
+]

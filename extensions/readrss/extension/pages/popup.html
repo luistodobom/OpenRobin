@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReadRSS</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1 id="heading">Unread</h1>
+    <div class="actions">
+      <button class="btn icon" id="refresh" title="Check feeds now" aria-label="Check feeds now" data-icon="refresh"></button>
+      <button class="btn icon" id="markAll" title="Mark all as read" aria-label="Mark all as read" data-icon="doneAll"></button>
+      <button class="btn icon" id="reader" title="Open reader" aria-label="Open reader" data-icon="inbox"></button>
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <section id="site" class="site" hidden aria-label="Feeds on this site"></section>
+
+  <main>
+    <div id="list" class="plist" role="list"></div>
+    <div class="pempty" id="caughtUp" hidden>
+      <div class="ill" data-icon="check"></div>
+      <p><b>You’re all caught up</b></p>
+      <p class="muted small" id="lastCheck"></p>
+    </div>
+    <div class="pempty" id="welcome" hidden>
+      <div class="ill" data-icon="rss"></div>
+      <p><b>Follow your favourite sites</b></p>
+      <p class="muted small">Open a site and click ReadRSS to follow it, or paste a site or feed address:</p>
+      <form id="addForm" class="addrow">
+        <input class="input" id="addInput" type="text" placeholder="example.com/feed" aria-label="Site or feed address" spellcheck="false" autocomplete="off">
+        <button class="btn primary" type="submit">Follow</button>
+      </form>
+      <p class="err small" id="addErr" hidden></p>
+    </div>
+  </main>
+
+  <footer id="foot" hidden>
+    <button class="btn ghost" id="more"></button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

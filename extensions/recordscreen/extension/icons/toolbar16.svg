@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a screen outline with a record dot. -->
+  <path fill-rule="evenodd" d="M1 2h14v10H1z M2.5 3.5v7h11v-7z"/>
+  <rect x="5" y="13" width="6" height="1.5"/>
+  <circle cx="8" cy="7" r="2.5" shape-rendering="geometricPrecision"/>
+</svg>

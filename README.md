@@ -15,6 +15,13 @@ Many popular extensions do something small and useful, such as capturing a full 
 | Extension | Replaces | What it does | Folder |
 |---|---|---|---|
 | **PageToPDF** | GoFullPage | Full-page screenshot to a searchable PDF or PNG, with smart page breaks, Draw/Crop/Redact and hi-res capture | [`extensions/pagetopdf`](extensions/pagetopdf) |
+| **WatchSync** | Teleparty, Watch2Gether | Watch videos in sync with friends on any site, with chat, reactions, a shared queue and video calls; peer-to-peer with no server | [`extensions/watchsync`](extensions/watchsync) |
+| **SaveImages** | Image downloader – Imageye, Image Downloader – Save pictures | Find, filter and save every image on a page: bulk download, ZIP, convert to JPG/PNG/WebP, image editor, side panel | [`extensions/saveimages`](extensions/saveimages) |
+| **ReadRSS** | RSS Feed Reader (Feeder) | Follow sites' RSS, Atom and JSON feeds and read new posts from the toolbar, with folders, rules, notifications and a full reader; no account | [`extensions/readrss`](extensions/readrss) |
+| **NightPages** | Dark Reader | Dark mode for every website, with guaranteed readable text, the site's own dark theme when it has one, four engines, schedules and per-site control | [`extensions/nightpages`](extensions/nightpages) |
+| **SaveVideo** | Video DownloadHelper, Video Downloader Professional | Save the video a page plays as one MP4: unlimited HLS and DASH streams merged in the browser, quality choice, subtitles, audio only, live recording, save for later | [`extensions/savevideo`](extensions/savevideo) |
+| **RecordScreen** | Screencastify | Record a tab, screen or webcam with mic, draw on the page, then trim, cut, caption and blur and export MP4, GIF or audio; no time limit, no watermark, nothing uploaded | [`extensions/recordscreen`](extensions/recordscreen) |
+| **MobilePreview** | Phone Simulator – Free Mobile View | See any site on phones, tablets and laptops side by side in one tab, with touch, the device's user agent, synced scrolling, a resizable Responsive device, and unlimited framed screenshots and videos | [`extensions/mobilepreview`](extensions/mobilepreview) |
 
 ## Repository layout
 
