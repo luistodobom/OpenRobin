@@ -36,17 +36,17 @@ Optional reply:
 >
 > **The basics you'd expect**
 >
-> - Four engines: Dynamic, Filter, Filter+, Static.
+> - Four engines: one that recolours the page properly, two that invert it, and a simple dark style.
 > - Dark or light theme, brightness, contrast, sepia, grayscale, custom colours, fonts and text stroke.
 > - Per-site on/off, per-site themes, site lists with wildcards, paths and regexes.
-> - Schedule by time, system dark mode, or sunset to sunrise (calculated on your device, no location service).
+> - Schedule: at night for your time zone (no location needed), set times, or system dark mode.
 > - Already-dark sites left alone, per-site CSS fixes, dark PDFs (Chrome), shortcuts, sync, import/export.
 >
 > **Privacy:** no account, no ads, no tracking. It's MIT licensed. To recolour cross-origin style sheets it re-downloads them without cookies; that's the only network request it makes, and the privacy policy explains it.
 >
 > **Known limitations**
 >
-> - Canvas-drawn apps (Google Docs, Figma, maps) can't be recoloured with CSS; use the Filter engine or turn it off for those sites.
+> - Canvas-drawn apps (Google Docs, Figma, maps) can't be recoloured with CSS; use an Invert colours engine or turn it off for those sites.
 > - Browser pages and extension stores can't be themed by any extension.
 > - Closed shadow roots in some web components keep their original colours.
 >
@@ -66,7 +66,7 @@ Optional reply:
 
 > Hi HN. NightPages is a browser extension (Chrome, Firefox, Safari) that gives every site a dark theme. I built it as a free, open-source alternative to Dark Reader, without the activation prompts.
 >
-> **How it recolours.** The default engine reads every style sheet (including adopted sheets, shadow roots, `@layer`/`@container`/nesting and CSS-in-JS added later) and writes an override sheet after each one. Colours are mapped by role: backgrounds get dark, text gets light, borders get mid-tone. This happens in HSL, keeping the original chroma, so brand colours survive. CSS variables are hard because one variable can be used as a background in one place and as text in another. So each colour variable gets three role-specific copies, and every `var()` is rewritten to point at the right one.
+> **How it recolours.** The default engine reads every style sheet (including adopted sheets, shadow roots, `@layer`/`@container`/nesting and CSS-in-JS added later) and writes an override sheet after each one. Colours are mapped by role: backgrounds get dark, text gets light, borders get mid-tone. This happens in HSL, keeping the original chroma, so brand colours survive. CSS variables are hard because one variable can be used as a background in one place and as text in another. So each colour variable gets one copy per role, and every `var()` is rewritten to point at the right one.
 >
 > **Readable text.** Each mapped text colour is pushed until it reaches 4.5:1 contrast against the theme background. The test suite measures the share of visible text at ≥4.5:1 on real sites; transformed pages score 98–100%.
 >

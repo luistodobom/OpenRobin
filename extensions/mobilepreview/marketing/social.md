@@ -35,7 +35,7 @@ Optional reply:
 >
 > - **Synced scrolling.** Scroll one device and the others follow.
 > - **Responsive mode.** Drag the edge to any width, with a live width × height readout.
-> - **Nothing collected.** No account, no analytics, and the extension makes no network requests of its own.
+> - **Nothing collected.** No account, no analytics, and the extension talks to no server except the site you're previewing.
 >
 > **The basics you'd expect**
 >

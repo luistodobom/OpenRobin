@@ -29,6 +29,19 @@
       <p class="muted foot">Changes are saved automatically and synced with your browser profile. RecordScreen is free and open source: no limits, no watermark, no account.</p>
     </main>
   </div>
+  <dialog id="hideDialog" aria-labelledby="hideTitle">
+    <form method="dialog">
+      <h2 id="hideTitle">Hide the teleprompter from screen recordings?</h2>
+      <p>Browsers can’t leave a window out of a screen recording, so RecordScreen covers the teleprompter with the last image it saw behind it.</p>
+      <ul>
+        <li><b>That area is frozen in the video.</b> If something changes behind the teleprompter, such as a video playing or a page scrolling, the recording keeps showing the old image there.</li>
+        <li><b>Anything in front of it disappears too,</b> including your pointer and other windows.</li>
+        <li><b>Open the teleprompter before you start recording if you can.</b> It flashes and moves aside for a moment, before the countdown. If you open it while recording, the video stands still for about a second.</li>
+      </ul>
+      <p>Keep it over something that doesn’t change, like an empty part of your desktop. The teleprompter tells you whether it’s hidden, and shows two small colour marks that RecordScreen uses to follow it when you move it. Tab recordings never include it, with this on or off.</p>
+      <div class="actions"><button class="btn" value="" autofocus>Cancel</button><button class="btn primary" value="on">Turn on</button></div>
+    </form>
+  </dialog>
   <script type="module" src="options.js"></script>
 </body>
 </html>

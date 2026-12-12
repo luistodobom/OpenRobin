@@ -35,7 +35,8 @@ M = must-have, L = later.
 
 ### Parity
 - M Global on/off, per-site toggle (popup, shortcut, right-click menu).
-- M Engines: Dynamic (default), Filter, Filter+, Static.
+- M Engines: Dynamic (default), Invert colours (`filter`), Invert colours with truer hues (`filterPlus`), Simple dark (`static`).
+- M Neighbouring areas that differ on the light page still differ in the dark one (≥ 1.05:1), measured in `test/run.mjs`.
 - M Dark and light scheme.
 - M Brightness, contrast, sepia, grayscale.
 - M Font family (system font list in Chrome via `fontSettings`; a text field elsewhere) and text stroke.
@@ -43,7 +44,7 @@ M = must-have, L = later.
 - M Site list with both modes and all four pattern kinds.
 - M Per-site themes ("Customize for this site").
 - M Already-dark site detection (on by default).
-- M Automation: off, time range, system dark mode, sunset to sunrise from coordinates (computed locally, no network).
+- M Automation: off, night by the computer's time zone, time range, system dark mode, sunset to sunrise from coordinates (computed locally, no network).
 - M Shortcuts: Alt+Shift+D toggle everywhere, Alt+Shift+A toggle current site, switch engine (unset).
 - M Site fixes: per-site CSS and "invert these elements" selectors.
 - M Sync on/off, import/export JSON, reset.

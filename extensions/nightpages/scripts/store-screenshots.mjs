@@ -35,6 +35,8 @@ const setEnabled = on => sw.evaluate(on => chrome.storage.sync.set({ enabled: on
 async function open(url, scrollY = 0) {
   const pg = await ctx.newPage();
   await pg.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+  // Wikipedia shows a fundraising banner to some visitors.
+  await pg.addStyleTag({ content: '#centralNotice,#siteNotice,.cn-fundraising,[id^=frb],[class*=frb-]{display:none!important}' }).catch(() => {});
   await pg.waitForTimeout(1500);
   if (typeof scrollY === 'string') { await pg.evaluate(t => { const p = [...document.querySelectorAll('p')].find(p => p.textContent.includes(t)); scrollTo(0, p.getBoundingClientRect().top + scrollY - 140); }, scrollY); await pg.waitForTimeout(500); }
   else if (scrollY) { await pg.evaluate(y => scrollTo(0, y), scrollY); await pg.waitForTimeout(500); }
@@ -50,6 +52,7 @@ async function popupShot(tabId) {
   await pop.waitForTimeout(800);
   const h = await pop.evaluate(() => Math.ceil(Math.max(...[...document.body.children].filter(e => !e.hidden && e.offsetParent).map(e => e.getBoundingClientRect().bottom))));
   await pop.setViewportSize({ width: 340, height: Math.min(h, 700) });
+  await pop.waitForTimeout(400);
   const buf = await pop.screenshot({ type: 'png' });
   await pop.close();
   return buf;
@@ -91,7 +94,7 @@ await compose('3-reading.png', popupOver(await book.pg.screenshot(), await popup
 await setTheme({ sepia: 0, brightness: 100, dimImages: 0 });
 
 // 4. Settings: theme, schedule and per-site rules, in Chrome's own dark style.
-await sw.evaluate(() => chrome.storage.sync.set({ automation: 'time', siteList: ['figma.com', 'docs.google.com'] }));
+await sw.evaluate(() => chrome.storage.sync.set({ automation: 'night', siteList: ['figma.com', 'docs.google.com'] }));
 const opt = await ctx.newPage();
 await opt.emulateMedia({ colorScheme: 'dark' });
 await opt.goto(E('options.html#schedule'));

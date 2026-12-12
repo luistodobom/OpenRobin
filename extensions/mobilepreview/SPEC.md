@@ -71,6 +71,7 @@ M = must-have, L = later, X = out of scope (needs a server, see below).
 | `scripting` | Register the device script (touch, user agent, keyboard, sync) into pages shown inside the preview, only while a preview tab is open. | all |
 | `declarativeNetRequestWithHostAccess` | Session rules scoped to the preview tab only: send the device's User-Agent, and drop `X-Frame-Options` / `Content-Security-Policy` from pages framed in the preview so they can be displayed. | all (Safari: feature-detected) |
 | `storage` | Settings, custom devices, last used devices. | all |
+| `cookies` | `document.cookie` in device pages, so signed-in sites work (never HttpOnly cookies). | all |
 | `contextMenus` | "Open page / link in MobilePreview". | all |
 | optional host `<all_urls>` | Needed to show any site in a frame and to screenshot the preview tab. Asked once, from the preview tab, with a one-paragraph explanation. | all |
 

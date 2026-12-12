@@ -226,7 +226,7 @@
   }
 
   // ---------------------------------------------------------------- the transform
-  // Roles: 'bg' backgrounds (and shadows, gradient stops), 'text' foreground (text, icons),
+  // Roles: 'bg' backgrounds (and gradient stops), 'shadow' shadows, 'text' foreground (text, icons),
   // 'border' lines. A theme gives target colours for the page background and body text; every
   // page colour is mapped by flipping its lightness into a range anchored at those targets.
   // Neutral greys take on the target colour's tint; coloured hues keep their hue.
@@ -246,16 +246,48 @@
     // Everything below is written for the dark scheme; the light scheme mirrors lightness.
     const Lb = light ? 1 - bgH.l : bgH.l;   // "darkest" background lightness
     const Lt = light ? 1 - txH.l : txH.l;   // text lightness
-    const mapL = {
-      bg: L => L > 0.4 ? Lb + (1 - L) / 0.6 * (Math.max(Lb, 0.3) - Lb) : Math.min(L * 0.75, Math.max(Lb, 0.3)),
-      text: L => L < 0.6 ? Lt - L / 0.6 * Math.max(0, Lt - 0.7) : Math.max(0.7, Math.min(1, 0.7 + (L - 0.6) / 0.4 * 0.3)),
-      border: L => 0.18 + (1 - L) * 0.3,
+    // Backgrounds: white becomes the theme background, and greys climb away from it quickly, so
+    // the small steps pages are built from (#fff / #f5f5f5 / #eee / #ddd) keep about the same
+    // contrast between them as on the light page. Areas that were already dark keep their order
+    // but step around the theme background, so a dark footer doesn't melt into the page.
+    const TOP = Math.max(Lb + 0.22, 0.3), GAP = 0.06;
+    const bgL = L => {
+      if (L >= 0.4) return Lb + (TOP - Lb) * Math.pow((1 - L) / 0.6, 0.6);
+      if (light) return L;
+      if (L < Lb) return L / Lb * Math.max(0, Lb - GAP);
+      return Lb + GAP + (L - Lb) / Math.max(0.05, 0.4 - Lb) * (TOP - Lb - GAP);
     };
-    const tint = { bg: bgH, text: txH, border: bgH };
+    const mapL = {
+      bg: bgL,
+      text: L => L < 0.6 ? Lt - L / 0.6 * Math.max(0, Lt - 0.7) : Math.max(0.7, Math.min(1, 0.7 + (L - 0.6) / 0.4 * 0.3)),
+      // White lines stay invisible on the page, pale grey ones stay visible on cards too.
+      border: L => Lb + 0.38 * Math.sqrt(Math.max(0, 1 - L)),
+      shadow: L => L * 0.1,
+    };
+    const tint = { bg: bgH, text: txH, border: bgH, shadow: { h: 0, s: 0 } };
     const cache = new Map();
-    const bgRgb = { r: bgC.r, g: bgC.g, b: bgC.b };
+    // Generated text must be readable on the page and on its pale grey cards, so it is checked
+    // against what #e0e0e0 (dark scheme) becomes, not only against the page background.
+    const guardL = light ? 1 - Lb : bgL(0.88);
+    const guard = hslToRgb({ h: bgH.h, s: bgH.s, l: guardL });
+    const guardBg = adj ? adj(guard) : guard;
 
     return function map(c, role) {
+      // Shadows stay shadows: in the light scheme, and for dark ones, nothing needs to change.
+      if (role === 'shadow' && light) return c;
+      // A faint dark wash (rgba(0,0,0,.05) for hovers, stripes, cards) darkens a light page. On a
+      // dark page it has to lighten instead: find the solid colour it made and the wash that
+      // makes that colour's counterpart.
+      if (role === 'bg' && c.a > 0 && c.a <= 0.2) {
+        const base = light ? 0 : 255, mix = v => base + (v - base) * c.a;
+        const own = rgbToHsl(c).l;
+        if ((light ? 1 - own : own) < 0.4) {
+          const h = rgbToHsl({ r: mix(c.r), g: mix(c.g), b: mix(c.b) });
+          const target = bgL(light ? 1 - h.l : h.l);
+          const t = adj ? adj(txC) : txC;
+          return { r: t.r, g: t.g, b: t.b, a: clamp((target - Lb) / Math.max(0.1, Lt - Lb), 0, 1) };
+        }
+      }
       const key = role + c.r + ',' + c.g + ',' + c.b;
       let out = cache.get(key);
       if (!out) {
@@ -271,12 +303,17 @@
         if (chroma < 0.06) { hh = tint[role].h; ss = tint[role].s * (role === 'border' ? 0.5 : 1); }
         else ss = Math.min(1, chroma * (role === 'bg' ? 0.9 : 1) / room);
         let res = hslToRgb({ h: hh, s: ss, l: outL });
+        // Yellows and greens look much brighter than a grey of the same lightness; keep tinted
+        // areas about as dark as that grey so the text on them stays readable.
+        if (role === 'bg' && !light && L > Lb) {
+          const cap = luminance(hslToRgb({ h: 0, s: 0, l: L })) * 1.25;
+          for (let l = outL; luminance(res) > cap && l > 0.02;) { l -= 0.01; res = hslToRgb({ h: hh, s: ss, l }); }
+        }
         if (adj) res = adj(res);
-        // Readable text guarantee: text colours reach 4.5:1 against the theme background.
+        // Readable text guarantee: text colours reach 4.5:1.
         if (role === 'text') {
-          const bgAdj = adj ? adj(bgRgb) : bgRgb;
           let l = light ? 1 - L : L, i = 0;
-          while (contrast(res, bgAdj) < 4.5 && i++ < 20) {
+          while (contrast(res, guardBg) < 4.5 && i++ < 20) {
             l = light ? Math.max(0, l - 0.03) : Math.min(1, l + 0.03);
             res = hslToRgb({ h: hh, s: ss, l });
             if (adj) res = adj(res);

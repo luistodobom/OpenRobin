@@ -3,6 +3,8 @@
 // websites, and measures what the reader would see:
 //   • text contrast: every visible text node's colour against the background it sits on
 //     (share of text at WCAG ≥ 4.5:1, and the worst ratios);
+//   • surface separation: areas (cards, sidebars, stripes) whose background visibly differs from
+//     the one behind them on the original page must still differ after recolouring;
 //   • page darkness: mean luminance of a screenshot (works for the Filter engines too);
 //   • the page state NightPages chose (transform / native / dark = left alone).
 // Writes test/out/<case>.png and test/out/results.json.
@@ -45,6 +47,8 @@ A.setOther(B.base.replace('127.0.0.1', 'localhost'));
 
 const FIX = [
   { name: 'light-dynamic', url: `${A.base}/light.html` },
+  { name: 'greys', url: `${A.base}/greys.html`, minSurfaces: 100, bodyBg: 'rgb(24, 26, 27)' },
+  { name: 'native-link', url: `${A.base}/native-link.html`, expectState: 'native', bodyBg: 'rgb(17, 34, 51)' },
   { name: 'light-filter', url: `${A.base}/light.html`, theme: { engine: 'filter' } },
   { name: 'light-filterplus', url: `${A.base}/light.html`, theme: { engine: 'filterPlus' } },
   { name: 'light-static', url: `${A.base}/light.html`, theme: { engine: 'static' } },
@@ -136,6 +140,18 @@ function measure() {
   res.ourStyles = document.querySelectorAll('style.nightpages').length;
   return res;
 }
+// Runs in the page, first with NightPages on and then (same elements) with it off: how much each
+// area's background differs from what is behind it.
+function surfaces(first) {
+  const parse = s => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return { r: 0, g: 0, b: 0, a: 0 }; const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
+  const lum = ({ r, g, b }) => { const c = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b); };
+  const blend = (t, b) => ({ r: t.r * t.a + b.r * (1 - t.a), g: t.g * t.a + b.g * (1 - t.a), b: t.b * t.a + b.b * (1 - t.a), a: 1 });
+  const canvas = /dark/.test(getComputedStyle(document.documentElement).colorScheme) ? { r: 18, g: 18, b: 18, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+  const eff = el => { const l = []; for (; el; el = el.parentElement) { const cs = getComputedStyle(el); if (cs.backgroundImage !== 'none') return null; const c = parse(cs.backgroundColor); if (c.a) l.push(c); if (c.a >= 0.99) break; } return l.reverse().reduce((b, t) => blend(t, b), canvas); };
+  const ratio = el => { const a = eff(el), b = eff(el.parentElement); if (!a || !b) return null; const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  if (first) window.__npEls = [...document.body.querySelectorAll('*')].filter(el => { const r = el.getBoundingClientRect(); return r.width >= 40 && r.height >= 16 && r.top < innerHeight * 3 && getComputedStyle(el).visibility !== 'hidden'; });
+  return window.__npEls.map(el => [el.isConnected ? ratio(el) : null, el.tagName.toLowerCase() + '.' + String(el.className?.baseVal ?? el.className).slice(0, 40)]);
+}
 // Mean luminance of a screenshot, decoded in a blank page.
 const lumPage = await ctx.newPage();
 async function shotLum(buf) {
@@ -168,11 +184,16 @@ for (const c of cases) {
     const dcl = Date.now() - tLoad;
     await page.waitForTimeout(c.url.startsWith('http://127') ? 1200 : 4000);
     const after = await page.evaluate(measure);
+    const bodyBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const surfOn = await page.evaluate(surfaces, true);
     const shot = await page.screenshot({ path: path.join(out, `${c.name}.png`) });
     fs.writeFileSync(path.join(out, `${c.name}-off.png`), beforeShot);
     // Turning it off must put the page back.
     await setSettings({ enabled: false });
     await page.waitForTimeout(500);
+    const surfOff = await page.evaluate(surfaces, false);
+    const pairs = surfOff.map(([k, n], i) => ({ n, off: k, on: surfOn[i][0] })).filter(p => p.off >= 1.05 && p.on != null);
+    const lost = pairs.filter(p => p.on < 1.05);
     const restored = await page.evaluate(() => ({ ours: document.querySelectorAll('.nightpages,[data-np-ic],[data-np-ibc]').length, attrs: document.documentElement.dataset.nightpages || null, npProps: [...document.querySelectorAll('[style]')].filter(e => /--np/.test(e.getAttribute('style'))).length }));
     const r = {
       url: c.url, ms: Date.now() - t0, dcl,
@@ -180,14 +201,17 @@ for (const c of cases) {
       state: after.state, engine: after.engine,
       contrastOff: before.texts ? Math.round(before.ok / before.texts * 1000) / 10 : null,
       contrastOn: after.texts ? Math.round(after.ok / after.texts * 1000) / 10 : null,
-      texts: after.texts, worst: after.worst, restored, htmlOff,
+      surfaces: pairs.length, surfacesKept: pairs.length ? Math.round((1 - lost.length / pairs.length) * 1000) / 10 : null,
+      lost: lost.slice(0, 8), texts: after.texts, worst: after.worst, restored, htmlOff,
     };
     if (c.expectState && r.state !== c.expectState) r.fail = `expected state ${c.expectState}, got ${r.state}`;
     else if (!c.expectState && !r.state) r.fail = 'NightPages did not apply';
     else if (!c.expectState && !c.light && r.state === 'transform' && r.lumOn > 0.3 && r.lumOn > r.lumOff * 0.5) r.fail = `page still bright (${r.lumOn})`;
     else if (restored.ours || restored.attrs || restored.npProps) r.fail = 'not fully restored after turning off';
+    else if (c.bodyBg && bodyBg !== c.bodyBg) r.fail = `page background is ${bodyBg}`;
+    else if (c.minSurfaces && !(r.surfacesKept >= c.minSurfaces)) r.fail = `only ${r.surfacesKept}% of areas still distinct`;
     results[c.name] = r;
-    console.log(`${r.fail ? '✗' : '✓'} ${c.name.padEnd(22)} state=${String(r.state).padEnd(9)} lum ${r.lumOff}→${r.lumOn}  contrast ${r.contrastOff}%→${r.contrastOn}% (${r.texts} texts)  ${r.fail || ''}`);
+    console.log(`${r.fail ? '✗' : '✓'} ${c.name.padEnd(22)} state=${String(r.state).padEnd(9)} lum ${r.lumOff}→${r.lumOn}  contrast ${r.contrastOff}%→${r.contrastOn}% (${r.texts} texts)  areas kept ${r.surfacesKept ?? '–'}% of ${r.surfaces}  ${r.fail || ''}`);
     if (after.worst.length && r.contrastOn < 97) console.log('    worst:', JSON.stringify(after.worst.slice(0, 3)));
   } catch (e) {
     results[c.name] = { url: c.url, error: String(e.message || e).slice(0, 200) };

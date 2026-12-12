@@ -45,6 +45,10 @@ Open a preview with the toolbar button, the right-click menu (**Preview page on 
 - The camera button in the toolbar saves or copies one image of all devices. **⋮** has presentation mode (Esc to leave), full screen, "Open page in a normal tab" and Settings.
 - **Settings** also has screenshot format, video format, microphone and camera, your own devices, and site access.
 
+### Signed-in sites
+
+Devices use the browser's own session: if you're signed in to a site in a normal tab of the same profile, you're signed in on the devices too. What you do there is real (it's your account). If you're signed out, sign in in a normal tab first, then reload the preview: some sign-in pages refuse to work inside a frame.
+
 ### Browser differences
 
 Chrome, Firefox and Safari share one code base. `scripts/build.mjs` writes a manifest for each browser, and `extension/lib/platform.js` detects which features are available:
@@ -69,9 +73,11 @@ MobilePreview stores no browsing data in any window: it keeps only your settings
 - **`extension/pages/preview.js`** is the preview tab. Each device is an `<iframe>` sized to the device's CSS viewport, with a vector frame from `lib/frames.js` around it, scaled down with a CSS transform. It draws the status bar, mobile browser bars and on-screen keyboard, and keeps devices in sync over `postMessage`.
 - **`extension/background.js`** opens the preview and, while a preview tab is open:
   - registers the two device scripts below with `scripting.registerContentScripts` (all frames, `document_start`), and unregisters them when the last preview closes;
-  - adds `declarativeNetRequest` session rules limited to that tab: the device's `User-Agent` and `Sec-CH-UA-*` headers on requests, and no `X-Frame-Options` / `Content-Security-Policy` on the pages framed in it. The rules are removed when the tab closes.
+  - answers `document.cookie` for device pages (browsers hide a site's cookies from scripts in frames). Only a device's own page can ask, only for its own address, and `HttpOnly` cookies are never given out or replaced;
+  - adds `declarativeNetRequest` session rules limited to that tab: the device's `User-Agent` and `Sec-CH-UA-*` headers on requests, `Sec-Fetch-*` headers of an ordinary visit on the pages the preview opens, and no `X-Frame-Options` / `Content-Security-Policy` on the pages framed in it. The rules are removed when the tab closes.
 - **`extension/content/frame-main.js`** runs in the page's own JavaScript world (`world: 'MAIN'`). It reports the device's `navigator.userAgent`, `userAgentData`, `platform`, `devicePixelRatio`, `screen` size and `maxTouchPoints`, and makes `matchMedia('(pointer: coarse)')` and `(hover: none)` match.
 - **`extension/content/frame.js`** turns mouse drags into touch scrolling (with momentum, touch events and no click after a drag), rewrites hover and pointer media queries in the page's own stylesheets, types from the on-screen keyboard, and reports the URL, title, theme colour and scroll position to the preview. Both scripts check that they're inside a MobilePreview device frame and do nothing anywhere else.
+- **Sites with a service worker** can answer page loads themselves, so the header rules never apply and the page is refused. The preview then opens a small file of the same site (`/robots.txt` or `/favicon.ico`) in the frame and puts the page there in an `<object>`, which browsers load without the service worker. If that page then moves to another site, the preview starts over on the new site, so it isn't a third party there (the device's Back doesn't cross that point). The site's worker itself isn't touched.
 - **`extension/pages/capture.js`** takes screenshots with `tabs.captureVisibleTab` after laying the devices out at 1:1 for a moment. It then cuts the image to the device's silhouette, so the PNG is transparent around the frame.
 - **`extension/pages/recorder.js`** records with `getDisplayMedia` and `MediaRecorder`, cropped to the device with Region Capture in Chrome. `lib/gif.js` is a small GIF encoder (median-cut palette, LZW).
 - **`extension/lib/devices.js`** is the device catalogue: CSS size, pixel ratio, frame style and user agent.
@@ -83,6 +89,7 @@ npm install
 npx playwright install chromium firefox
 node test/run.mjs           # local fixtures: emulation, framing, touch, keyboard, sync, devices, display, screenshots, recording, permission
 node test/web.mjs           # 10 real sites on iPhone, Pixel and iPad: loads, framing, drag-scroll → test/out/web/
+node test/session.mjs       # signed-in sites: cookies, CSRF token in scripts, service workers, redirects (local HTTPS site, needs openssl)
 node test/ui.mjs            # UI screenshots (light/dark) → test/out/ui/, plus menus, toolbar icon and context menu
 node test/incognito.mjs     # preview in an incognito window, header rules scoped and removed
 node test/firefox.mjs       # Firefox: emulation, framing, header rules, sync, screenshots (WebDriver BiDi)
@@ -100,7 +107,7 @@ Everything for store listings and launch posts lives in [`marketing/`](marketing
 - It's emulation in your desktop browser, not a real phone. Layout, user agent, touch and pixel ratio match the device, but the rendering engine is your browser's, so Safari-only or Android-only bugs won't show up.
 - The user agent sent to the server is one per preview tab: with several devices open, the server sees the first device's. Each page still sees its own device's user agent in JavaScript.
 - Hover rules in stylesheets loaded from another domain can't be rewritten, so a few sites still show hover effects on touch devices.
-- Pages that need a sign-in blocked inside frames (some banks, Google account pages), and the browser's own pages, can't be shown. The device then offers **Open in a tab**.
+- Some sign-in pages (Google's, for example) and banks refuse to work inside a frame even as an ordinary visit, and the browser's own pages can't be shown. Sign in in a normal tab, or use the device's **Open in a tab**.
 - Cloud share links and remote real devices aren't included: they need a server.
 
 ## License

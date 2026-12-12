@@ -3,13 +3,48 @@
 // JavaScript see the device: user agent, platform, pixel ratio, screen size, touch support
 // and touch-only media queries. Nothing here runs in pages outside the preview.
 (() => {
-  if (window.top === window || window.parent !== window.top) return;
+  if (window.top === window) return;
+  // The device page is the preview's child, or the <object> in our boot page there.
+  if (window.parent !== window.top && window.parent.parent !== window.top) return;
   const NAME = 'mobilepreview:';
   if (!window.name.startsWith(NAME)) return;
   const ao = location.ancestorOrigins;
-  if (ao?.length && !/^(chrome|moz|safari-web)-extension:/.test(ao[0])) return;
+  if (ao?.length && !/^(chrome|moz|safari-web)-extension:/.test(ao[ao.length - 1])) return;
   let c;
   try { c = JSON.parse(window.name.slice(NAME.length)); } catch { return; }
+  if (c.boot) return;
+
+  // document.cookie: browsers hide a site's cookies from scripts in frames, though requests
+  // carry them. frame.js supplies them (never HttpOnly ones); a copy in sessionStorage has them
+  // ready before the page's first script.
+  const jar = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie');
+  if (jar?.get) {
+    let known = null;
+    const parse = s => new Map(String(s || '').split('; ').filter(Boolean).map(p => { const i = p.indexOf('='); return i < 0 ? ['', p] : [p.slice(0, i), p.slice(i + 1)]; }));
+    try { const s = sessionStorage.getItem('__mobilepreview_cookies'); if (s != null) known = parse(s); } catch {}
+    addEventListener('mobilepreview-cookies', e => { if (typeof e.detail === 'string') known = parse(e.detail); });
+    Object.defineProperty(Document.prototype, 'cookie', {
+      configurable: true, enumerable: true,
+      get() {
+        const own = jar.get.call(this);
+        if (!known || this !== document) return own;
+        return [...new Map([...parse(own), ...known])].map(([k, v]) => (k ? `${k}=${v}` : v)).join('; ');
+      },
+      set(v) {
+        v = String(v);
+        jar.set.call(this, v);
+        if (this !== document) return;
+        const [pair, ...attrs] = v.split(';'), i = pair.indexOf('=');
+        if (i < 1) return;
+        const attr = n => attrs.map(a => a.trim().match(new RegExp(`^${n}=(.*)$`, 'i'))?.[1]).findLast(x => x != null);
+        const age = attr('max-age'), exp = attr('expires');
+        const gone = age != null ? +age <= 0 : exp != null && Date.parse(exp) <= Date.now();
+        known ??= parse(jar.get.call(this));
+        if (gone) known.delete(pair.slice(0, i).trim()); else known.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
+        dispatchEvent(new CustomEvent('mobilepreview-cookie-set', { detail: v }));
+      },
+    });
+  }
 
   const getter = (obj, key, value) => {
     try { Object.defineProperty(obj, key, { get: () => value, configurable: true, enumerable: true }); } catch {}

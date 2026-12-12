@@ -23,7 +23,7 @@ label.row:hover { background: var(--hover); }
 .row.note { padding-top: 0; min-height: 0; gap: 12px; }
 .row.note .btn { height: 32px; padding: 0 12px; }
 .ctl-row { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
-.ctl-row select.input { width: 160px; height: 32px; }
+.ctl-row select.input { width: 196px; height: 32px; }
 .seg button { gap: 6px; }
 .seg button svg.i { width: 16px; height: 16px; }
 .seg [data-icon], .seg span { display: inline-grid; }
@@ -37,5 +37,11 @@ input[type=range] { width: 100%; margin: 0; height: 28px; background: transparen
 .sliders .reset { grid-column: 1 / -1; justify-self: end; }
 
 #themeBox.off { opacity: .5; pointer-events: none; }
-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px 12px; border-top: 1px solid var(--border); font-size: 12px; min-height: 20px; }
-footer:has(#autoNote:empty):has(#siteKey:empty) { display: none; }
+#timesNote { justify-content: flex-end; padding-bottom: 8px; }
+#timesNote label { display: flex; align-items: center; gap: 8px; color: var(--text-2); }
+#timesNote input { width: 104px; height: 32px; }
+footer { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 8px 16px 12px; border-top: 1px solid var(--border); font-size: 12px; min-height: 20px; }
+footer:has(#siteKey:empty) { display: none; }
+#scheduleRow { gap: 8px; }
+#scheduleRow select.input { width: 172px; }
+#scheduleInfo { white-space: nowrap; }

@@ -70,13 +70,20 @@ for (const scheme of ['light', 'dark']) {
   pg = await open('options.html', { width: 1100, height: 1000 });
   await pg.screenshot({ path: `${dir}/options-${scheme}.png` });
   await pg.evaluate(() => scrollTo(0, 1200)); await pg.waitForTimeout(150);
-  await pg.screenshot({ path: `${dir}/options-scrolled-${scheme}.png` }); await pg.close();
+  await pg.screenshot({ path: `${dir}/options-scrolled-${scheme}.png` });
+  await pg.click('[data-row="hidePrompter"] .switch'); await pg.waitForTimeout(200);
+  await pg.screenshot({ path: `${dir}/options-hide-prompter-${scheme}.png` }); await pg.close();
 
   pg = await open('prompter.html', { width: 520, height: 360 });
-  await pg.fill('#script', 'Hi! Today I’ll show you how to export a recording as a GIF.\n\nFirst, open the recording in the editor…');
+  await pg.fill('#script', 'Hi! Today I’ll show you how to export a recording as a GIF.\n\nFirst, open the recording in the editor. You’ll find everything you recorded in the library.\n\nThen choose Export and pick GIF.');
   await pg.screenshot({ path: `${dir}/prompter-${scheme}.png` });
-  await pg.click('#toggle'); await pg.waitForTimeout(600);
-  await pg.screenshot({ path: `${dir}/prompter-reading-${scheme}.png` }); await pg.close();
+  await pg.click('#toggle'); await pg.mouse.move(250, 250); await pg.mouse.wheel(0, 150); await pg.waitForTimeout(300);
+  await pg.click('#toggle');
+  await pg.evaluate(() => new BroadcastChannel('recordscreen-prompter').postMessage({ to: 'prompter', cmd: 'status', text: 'Hidden from this recording', ok: true, marks: true }));
+  await pg.waitForTimeout(200);
+  await pg.screenshot({ path: `${dir}/prompter-reading-${scheme}.png` });
+  await pg.mouse.move(250, 250); await pg.mouse.wheel(0, 9999); await pg.waitForTimeout(300);
+  await pg.screenshot({ path: `${dir}/prompter-end-${scheme}.png` }); await pg.close();
 
   pg = await open('permission.html?need=microphone', { width: 900, height: 600 });
   await pg.screenshot({ path: `${dir}/permission-${scheme}.png` }); await pg.close();

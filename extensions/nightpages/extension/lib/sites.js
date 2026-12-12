@@ -27,7 +27,7 @@
 
   NP.DEFAULTS = {
     enabled: true,
-    automation: 'off',      // off | time | system | location
+    automation: 'off',      // off | night (by the computer's time zone) | time | system | location
     timeStart: '19:00',
     timeEnd: '07:00',
     latitude: null,
@@ -114,10 +114,22 @@
     const norm = m => ((Math.round(m) % 1440) + 1440) % 1440;
     return { sunrise: norm(720 - 4 * (lon + ha) - eqtime + tz), sunset: norm(720 - 4 * (lon - ha) - eqtime + tz) };
   };
+  // Tonight's hours where the computer's time zone is (lib/timezones.js): { zone, city, sunset,
+  // sunrise } or { zone, city, polar }. Zones without a place (UTC) count 19:00–07:00 as night.
+  NP.nightTimes = function nightTimes(now = new Date(), zone) {
+    const z = NP.timeZonePlace(zone);
+    const base = { zone: z.name, city: z.lat == null ? '' : z.name.split('/').pop().replace(/_/g, ' ') };
+    if (z.lat == null) return { ...base, sunset: 19 * 60, sunrise: 7 * 60 };
+    return { ...base, ...NP.sunTimes(now, z.lat, z.lon) };
+  };
   // Is automation asking for the dark theme right now? (true when automation is off)
   NP.automationActive = function automationActive(s, now = new Date(), systemDark = false) {
     if (s.automation === 'time') return inRange(now, minutes(s.timeStart), minutes(s.timeEnd));
     if (s.automation === 'system') return !!systemDark;
+    if (s.automation === 'night') {
+      const t = NP.nightTimes(now);
+      return t.polar ? t.polar === 'night' : inRange(now, t.sunset, t.sunrise);
+    }
     if (s.automation === 'location') {
       if (s.latitude == null || s.longitude == null || s.latitude === '' || s.longitude === '') return true;
       const t = NP.sunTimes(now, Number(s.latitude), Number(s.longitude));
@@ -128,7 +140,7 @@
   };
   // Milliseconds until automation may change its mind (for timers), or 0 if it never does.
   NP.automationNextCheck = function (s, now = new Date()) {
-    if (s.automation !== 'time' && s.automation !== 'location') return 0;
+    if (!['night', 'time', 'location'].includes(s.automation)) return 0;
     return (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
   };
 

@@ -1,6 +1,7 @@
 // Device script, isolated world. Runs in every frame while a preview tab is open, but only
-// does something in a page shown as a device inside MobilePreview: the direct child of the
-// preview page, whose window name carries the device settings ("mobilepreview:{json}").
+// does something in a page shown as a device inside MobilePreview: the child of the
+// preview page (or the <object> in our boot page there, see below), whose window name carries
+// the device settings ("mobilepreview:{json}").
 //
 //  • touch emulation: drag to scroll with inertia, touch events, no click after a drag,
 //    a round touch cursor, (pointer: coarse) / (hover: none) style rules;
@@ -8,19 +9,46 @@
 //  • tells the preview page the URL, title and colours, scroll position and text focus;
 //  • follows the preview's commands: back, forward, reload, go to URL, scroll, type a key.
 (() => {
-  if (window.top === window || window.parent !== window.top) return;
+  if (window.top === window) return;
+  // The device page is the preview's child, or the <object> in our boot page there.
+  if (window.parent !== window.top && window.parent.parent !== window.top) return;
   const NAME = 'mobilepreview:';
   if (!window.name.startsWith(NAME)) return;
   let cfg;
   try { cfg = JSON.parse(window.name.slice(NAME.length)); } catch { return; }
   const EXT = chrome.runtime.getURL('').replace(/\/$/, '');
   // Chrome and Safari can confirm who the parent is; Firefox has no ancestorOrigins.
-  if (location.ancestorOrigins?.length && location.ancestorOrigins[0] !== EXT) return;
+  const ao = location.ancestorOrigins;
+  if (ao?.length && ao[ao.length - 1] !== EXT) return;
   if (window.__mobilePreview) return;
   window.__mobilePreview = true;
 
-  const post = msg => { try { parent.postMessage({ mobilepreview: 1, id: cfg.id, ...msg }, EXT); } catch {} };
+  const post = msg => { try { top.postMessage({ mobilepreview: 1, id: cfg.id, ...msg }, EXT); } catch {} };
   const root = document.documentElement;
+
+  // ---------------------------------------------------------------- boot page
+  // A site's service worker can answer page loads itself, and then the header rules that let the
+  // page be framed and send the device's user agent never apply. Browsers don't use service
+  // workers for <object>, so for those sites the preview opens a small file of the same site
+  // here and the device page goes in an <object> in its place.
+  if (cfg.boot) {
+    if (window.parent !== window.top) return;
+    window.stop();
+    const o = document.createElement('object');
+    o.type = 'text/html';
+    o.name = cfg.boot.name;
+    o.data = cfg.boot.url;
+    o.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;display:block';
+    o.addEventListener('load', () => post({ type: 'boot-load' }));
+    o.addEventListener('error', () => post({ type: 'boot-load', error: true }));
+    const body = document.createElement('body');
+    body.style.cssText = 'margin:0;overflow:hidden;background:#fff';
+    body.append(o);
+    root.replaceChildren(document.createElement('head'), body);
+    post({ type: 'boot' });
+    return;
+  }
+
   const now = () => performance.now();
   let lastGesture = -1e9;
   const gesture = e => { if (e.isTrusted) lastGesture = now(); };
@@ -215,14 +243,45 @@ html.mp-dragging, html.mp-dragging * { user-select: none !important; -webkit-use
   function report(extra = {}) {
     post({ type: 'state', url: location.href, title: document.title, ...pageColor(), ...extra });
   }
-  post({ type: 'hello', url: location.href });
+  // Answered by the site's service worker, so without the device's user agent.
+  const viaWorker = (performance.getEntriesByType('navigation')[0]?.workerStart || 0) > 0;
+  const page = Math.random();
+  post({ type: 'hello', url: location.href, viaWorker, page });
+
+  // Cookies for frame-main.js's document.cookie.
+  const JAR = '__mobilepreview_cookies';
+  let jar = null, writes = 0;
+  try { jar = sessionStorage.getItem(JAR); } catch {}
+  const ask = msg => chrome.runtime.sendMessage(msg).catch(() => null);
+  const setJar = (text, first) => {
+    if (text == null || writes || text === jar) return;
+    jar = text;
+    let kept = false;
+    try { sessionStorage.setItem(JAR, text); kept = true; } catch {}
+    dispatchEvent(new CustomEvent('mobilepreview-cookies', { detail: text }));
+    // Scripts that already ran saw no cookies: the preview reloads the page it just opened.
+    if (first && kept) post({ type: 'cookies-late' });
+  };
+  const hadJar = jar != null;
+  if (/^https?:/.test(location.protocol)) {
+    ask({ type: 'mp-cookies' }).then(t => setJar(t, !hadJar && !!t));
+    addEventListener('mobilepreview-cookie-set', async e => {
+      writes++;
+      const t = await ask({ type: 'mp-cookie-set', cookie: e.detail });
+      writes--;
+      setJar(t);
+    });
+    chrome.runtime.onMessage.addListener(m => { if (m?.type === 'mp-cookies-changed') ask({ type: 'mp-cookies' }).then(t => setJar(t)); });
+  }
   document.addEventListener('DOMContentLoaded', () => report());
   // Single-page apps change the URL without loading: poll for it.
   setInterval(() => {
     if (location.href !== lastHref) { lastHref = location.href; report({ gesture: recentGesture() }); }
   }, 300);
   new MutationObserver(() => report()).observe(document.querySelector('title') || root, { childList: true, subtree: true, characterData: true });
-  addEventListener('pagehide', () => post({ type: 'leaving', gesture: recentGesture() }));
+  let goingTo = '';
+  window.navigation?.addEventListener('navigate', e => { if (!e.hashChange && !e.downloadRequest) goingTo = e.destination.url; });
+  addEventListener('pagehide', () => post({ type: 'leaving', gesture: recentGesture(), to: goingTo, page }));
 
   // Scroll position as a fraction, for synced scrolling.
   let applying = 0, scrollQueued = false;
@@ -276,7 +335,7 @@ html.mp-dragging, html.mp-dragging * { user-select: none !important; -webkit-use
   }
 
   addEventListener('message', e => {
-    if (e.source !== parent || e.origin !== EXT) return;
+    if (e.source !== top || e.origin !== EXT) return;
     const m = e.data;
     if (!m || m.mobilepreviewCmd !== 1) return;
     switch (m.type) {

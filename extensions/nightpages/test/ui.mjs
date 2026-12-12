@@ -85,6 +85,21 @@ check(!Object.keys((await settings()).siteThemes).length, 'turning “Only for t
 await pg.locator('#sl-brightness').dblclick(); await wait(400);
 await pg.reload(); await pg.waitForTimeout(500);
 await pg.screenshot({ path: `${out}/popup-light.png` });
+// Schedule, straight from the popup
+await pg.selectOption('#automation', 'night'); await wait(900);
+const nightNow = await sw.evaluate(() => globalThis.NP.automationActive({ automation: 'night' }));
+check((await settings()).automation === 'night' && !!(await state()).engine === nightNow, `popup: “At night” saves and applies (night now: ${nightNow})`);
+check(/\d.*–.*\d/.test(await pg.locator('#scheduleInfo').innerText()), `popup: shows tonight’s hours (${await pg.locator('#scheduleInfo').innerText()})`);
+for (const scheme of ['light', 'dark']) { await pg.emulateMedia({ colorScheme: scheme }); await pg.screenshot({ path: `${out}/popup-night-${scheme}.png` }); }
+await pg.emulateMedia({ colorScheme: 'light' });
+await pg.selectOption('#automation', 'time'); await wait(500);
+await pg.fill('#timeStart', '00:00'); await pg.locator('#timeStart').dispatchEvent('change');
+await pg.fill('#timeEnd', '23:59'); await pg.locator('#timeEnd').dispatchEvent('change'); await wait(800);
+check((await settings()).timeEnd === '23:59' && (await state()).engine === 'dynamic', 'popup: set times can be edited and apply');
+await pg.screenshot({ path: `${out}/popup-times-light.png` });
+await pg.selectOption('#automation', 'off'); await wait(600);
+check((await state()).engine === 'dynamic' && await pg.locator('#timesNote').isHidden(), 'popup: back to always on');
+await sw.evaluate(() => chrome.storage.sync.remove(['timeStart', 'timeEnd'])); await wait(300);
 // Global switch
 await pg.click('#enabled'); await wait(700);
 check(!(await state()).engine && (await settings()).enabled === false, 'global switch turns everything off');
@@ -126,6 +141,17 @@ await sw.evaluate(() => chrome.storage.sync.set({ automation: 'time', timeStart:
 const now = new Date();
 const inWindow = now.getHours() === 0 && now.getMinutes() < 1;
 check(!!(await state()).engine === inWindow, 'schedule: off outside the set hours');
+// Night by time zone: the real page must match the sun in the zone the browser runs in, and the
+// times must be right for known places and dates.
+const night = await sw.evaluate(async () => {
+  const NP = globalThis.NP, on = (zone, iso) => { const t = NP.nightTimes(new Date(iso), zone); return t; };
+  await chrome.storage.sync.set({ automation: 'night' });
+  return { now: NP.automationActive({ automation: 'night' }), here: NP.nightTimes(), utc: on('UTC', '2026-06-21T12:00'), polar: on('Arctic/Longyearbyen', '2026-12-21T12:00').polar, sunny: on('Arctic/Longyearbyen', '2026-06-21T12:00').polar,
+    missing: Intl.supportedValuesOf('timeZone').filter(z => z !== 'UTC' && NP.timeZonePlace(z).lat == null) };
+}); await wait(800);
+check(!!(await state()).engine === night.now, `schedule: “at night” follows the time zone (${night.here.city || night.here.zone}, night now: ${night.now})`);
+check(night.utc.sunset === 1140 && night.polar === 'night' && night.sunny === 'day', 'schedule: zones without a place and polar zones');
+check(!night.missing.length, `schedule: every time zone has a place (${night.missing.join(' ') || 'all'})`);
 await sw.evaluate(() => chrome.storage.sync.set({ automation: 'system' })); await wait(500);
 check(!(await state()).engine, 'schedule: “system dark mode” is off while the system is light');
 await site.emulateMedia({ colorScheme: 'dark' }); await wait(700);
@@ -159,6 +185,9 @@ for (const scheme of ['light', 'dark']) {
     check(await op.locator('[data-row="timeStart"]').isVisible(), 'settings: schedule shows time fields');
     await op.goto(E('options.html#schedule')); await op.waitForTimeout(300);
     await op.screenshot({ path: `${out}/options-schedule-light.png` });
+    await op.selectOption('[data-k="automation"]', 'night'); await wait(400);
+    check(/Time zone|time zone/.test(await op.locator('[data-row="automation"] small').innerText()), `settings: night schedule shows its hours (${await op.locator('[data-row="automation"] small').innerText()})`);
+    await op.screenshot({ path: `${out}/options-night-light.png` });
     await op.selectOption('[data-k="automation"]', 'off'); await wait(300);
     // Font
     await op.click('[data-row="theme.useFont"]'); await wait(300);

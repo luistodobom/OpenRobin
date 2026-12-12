@@ -27,14 +27,14 @@ export async function serve() {
  * fakeDevices: use Chrome's fake camera/microphone and auto-pick "Entire screen" in the share
  * picker. Chrome's tab capture doesn't work with fake devices on, so tab tests run without.
  */
-export async function launch({ fakeDevices = false, unmute = false, headless = true, dpr = 1, ext = path.join(root, '..', 'extension'), profile, downloads } = {}) {
+export async function launch({ fakeDevices = false, unmute = false, headless = true, dpr = 1, flags = [], viewport = { width: 1280, height: 800 }, ext = path.join(root, '..', 'extension'), profile, downloads } = {}) {
   const prof = profile || path.join(root, `.profile-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
   if (!profile) fs.rmSync(prof, { recursive: true, force: true });
   const dl = downloads || path.join(out, 'downloads');
   fs.mkdirSync(dl, { recursive: true });
-  const args = [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--autoplay-policy=no-user-gesture-required', '--window-size=1280,800'];
+  const args = [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--autoplay-policy=no-user-gesture-required', '--window-size=1280,800', ...flags];
   if (fakeDevices) args.push('--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--auto-select-desktop-capture-source=Entire screen');
-  const ctx = await chromium.launchPersistentContext(prof, { channel: 'chromium', headless, viewport: { width: 1280, height: 800 }, deviceScaleFactor: dpr, args, acceptDownloads: true, ...(unmute ? { ignoreDefaultArgs: ['--mute-audio'] } : {}), downloadsPath: dl });
+  const ctx = await chromium.launchPersistentContext(prof, { channel: 'chromium', headless, viewport, ...(viewport ? { deviceScaleFactor: dpr } : {}), args, acceptDownloads: true, ...(unmute ? { ignoreDefaultArgs: ['--mute-audio'] } : {}), downloadsPath: dl });
   let [sw] = ctx.serviceWorkers();
   if (!sw) sw = await ctx.waitForEvent('serviceworker');
   const extId = sw.url().split('/')[2];

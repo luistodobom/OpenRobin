@@ -9,7 +9,8 @@
 // assembled into one Blob when the recording stops.
 import { putChunk, takeChunks, putRecording, deleteRecording } from './db.js';
 import { fixWebmDuration } from './webm-duration.js';
-import { MP4_TYPE, WEBM_TYPE } from './platform.js';
+import { MP4_TYPE, WEBM_TYPE, IS_CHROME } from './platform.js';
+import { PrompterMask } from './prompter-mask.js';
 import { QUALITY } from './settings.js';
 import { sleep } from './util.js';
 
@@ -97,9 +98,14 @@ export class Recorder {
       // Video: the camera is composited into screen recordings (in tab recordings the camera
       // bubble is part of the page itself).
       let outVideo = video;
-      if (opts.mode === 'screen' && opts.camera) {
-        try { outVideo = await this.composite(video, s); }
-        catch (e) { this.warning = 'cameraBlocked'; }
+      if (opts.mode === 'screen') {
+        let cam = null;
+        if (opts.camera) {
+          try { cam = await navigator.mediaDevices.getUserMedia({ video: cameraConstraints(s, 640, 480) }); this.streams.push(cam); }
+          catch { this.warning = 'cameraBlocked'; }
+        }
+        const mask = await this.prompterMask(video, s);
+        if (cam || mask) outVideo = await this.composite(video, cam, mask, s);
       }
       const vs = outVideo.getSettings();
       this.width = vs.width || video.getSettings().width || 1280;
@@ -116,10 +122,18 @@ export class Recorder {
     }
   }
 
-  async composite(screen, s) {
-    const cam = await navigator.mediaDevices.getUserMedia({ video: cameraConstraints(s, 640, 480) });
-    this.streams.push(cam);
-    const sv = await playing(screen), cv = await playing(cam.getVideoTracks()[0]);
+  /** The teleprompter's mask, when hiding it is on and a whole screen is being recorded. */
+  async prompterMask(video, s) {
+    if (!IS_CHROME) return null;
+    const m = this.mask = new PrompterMask();
+    if (video.getSettings().displaySurface !== 'monitor') { m.setStatus('Not part of this recording'); return null; }
+    if (s.hidePrompter) return m;
+    m.setStatus('Visible in this recording. You can hide it in Settings', false);
+    return null;
+  }
+
+  async composite(screen, cam, mask, s) {
+    const sv = await playing(screen), cv = cam && await playing(cam.getVideoTracks()[0]);
     const { width: w, height: h } = screen.getSettings();
     const canvas = document.createElement('canvas');
     canvas.width = w || 1920; canvas.height = h || 1080;
@@ -128,6 +142,8 @@ export class Recorder {
       const W = canvas.width, H = canvas.height;
       if (sv.videoWidth && (sv.videoWidth !== W || sv.videoHeight !== H)) { canvas.width = sv.videoWidth; canvas.height = sv.videoHeight; return; }
       g.drawImage(sv, 0, 0, W, H);
+      mask?.apply(g, canvas);
+      if (!cv) return;
       const d = Math.round(H * (CAMERA_SIZE[s.cameraSize] || 0.22));
       const m = Math.round(H * 0.03);
       const [vert, horiz] = (s.cameraCorner || 'bottom-left').split('-');
@@ -144,7 +160,8 @@ export class Recorder {
     draw();
     // Offscreen documents never paint, so requestAnimationFrame doesn't run there; a timer does.
     this.timers.push(setInterval(draw, 1000 / (s.fps || 30)));
-    this.compositeVideos = [sv, cv];
+    this.compositeVideos = [sv, cv].filter(Boolean);
+    if (mask) await mask.start(sv);
     return canvas.captureStream(s.fps || 30).getVideoTracks()[0];
   }
 
@@ -235,6 +252,7 @@ export class Recorder {
     this.streams = [];
     this.stream?.getTracks().forEach(t => t.stop());
     this.compositeVideos?.forEach(v => { v.srcObject = null; });
+    this.mask?.close(); this.mask = null;
     this.ctx?.close().catch(() => {});
     this.ctx = null;
   }

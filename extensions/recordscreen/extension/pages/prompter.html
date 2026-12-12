@@ -7,27 +7,45 @@
 <link rel="stylesheet" href="ui.css">
 <style>
   html, body { height: 100%; }
-  body { display: flex; flex-direction: column; background: var(--surface); }
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); }
   .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
   .bar label { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12px; }
   .bar input[type=range] { width: 90px; }
+  @media (max-width: 600px) { .bar { gap: 6px; } .bar .btn { padding-inline: 12px; } .bar input[type=range] { width: 52px; } }
   .spacer { flex: 1; }
   #script { flex: 1; width: 100%; border: 0; resize: none; padding: 16px 20px; background: transparent; color: var(--text); font: 16px/1.6 var(--font); outline: none; }
-  #read { flex: 1; overflow: hidden; position: relative; background: #121212; color: #f2f2f2; }
-  #read .text { padding: 45vh 24px 60vh; white-space: pre-wrap; font-weight: 500; line-height: 1.45; text-align: center; }
-  #read::before { content: ""; position: absolute; left: 0; right: 0; top: 38%; height: 18%; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); pointer-events: none; z-index: 1; }
+  /* The script scrolls past a fixed arrow: the line next to it is the one to read. The first
+     line starts there and the last one ends there, whatever the window and text size. */
+  #stage { flex: 1; min-height: 0; position: relative; container-type: size; background: #121212; color: #f2f2f2; line-height: 1.45; --line: 28cqh; }
+  #read { position: absolute; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: default;
+    -webkit-mask-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.4) calc(var(--line) - 1.2em), #000 var(--line), #000 75%, rgba(0,0,0,.3));
+    mask-image: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.4) calc(var(--line) - 1.2em), #000 var(--line), #000 75%, rgba(0,0,0,.3)); }
+  #read .text { padding: var(--line) 24px calc(100cqh - var(--line)) 44px; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: pretty; font-weight: 500; }
+  #marker { position: absolute; left: 18px; top: calc(var(--line) + .725em); margin-top: -8px; border: 8px solid transparent; border-left: 11px solid #a8c7fa; border-right: 0; pointer-events: none; }
+  #statusRow { display: flex; align-items: center; gap: 10px; padding: 6px 16px; border-bottom: 1px solid var(--border); }
+  #status { margin: 0; font-size: 12px; color: var(--text-2); }
+  /* The recorder finds the window in the video by these two (lib/prompter-mask.js). --z undoes page zoom. */
+  .mark { --c: calc(8px / var(--z, 1)); flex: none; width: calc(6 * var(--c)); height: var(--c); }
+  #markA { background: repeating-linear-gradient(90deg, #f0f 0 var(--c), #0f0 var(--c) calc(2 * var(--c))); }
+  #markB { position: fixed; right: 28px; bottom: 10px; z-index: 5; background: linear-gradient(90deg, #f0f calc(2 * var(--c)), #0f0 calc(2 * var(--c)) calc(4 * var(--c)), #f0f calc(4 * var(--c))); }
+  #status.bad { color: var(--danger, #d93025); }
+  #flash { position: fixed; inset: 0; z-index: 10; background: #f0f; }
 </style>
 </head>
 <body>
   <div class="bar">
     <button class="btn primary" id="toggle" data-icon="play"> Start</button>
-    <button class="btn" id="edit">Edit script</button>
+    <button class="btn" id="restart" hidden>Start over</button>
+    <button class="btn" id="edit" hidden>Edit script</button>
     <span class="spacer"></span>
     <label>Speed <input type="range" id="speed" min="1" max="10" step="1"></label>
     <label>Size <input type="range" id="size" min="18" max="56" step="2"></label>
   </div>
-  <textarea id="script" aria-label="Script" placeholder="Paste or type what you want to say. Only you can see this window; it isn’t recorded unless you share your whole screen or this window."></textarea>
-  <div id="read" hidden><div class="text" id="text"></div></div>
+  <div id="statusRow" hidden><span class="mark" id="markA" hidden></span><p id="status" role="status"></p></div>
+  <textarea id="script" aria-label="Script" placeholder="Paste or type what you want to say."></textarea>
+  <div id="stage" hidden><div id="read" hidden><div class="text" id="text"></div></div><div id="marker" aria-hidden="true"></div></div>
+  <span class="mark" id="markB" hidden></span>
+  <div id="flash" hidden></div>
   <script type="module" src="prompter.js"></script>
 </body>
 </html>

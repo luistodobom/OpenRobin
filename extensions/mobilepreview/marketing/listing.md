@@ -30,6 +30,7 @@ Features
 • Screenshots of one or all devices: PNG with a transparent background around the frame, WebP or JPEG, or copied to the clipboard
 • Video of a device as WebM, MP4 or GIF, with optional microphone and camera bubble
 • Presentation mode and full screen
+• Uses your existing sign-ins, so you can preview the pages behind a login
 • Works on localhost, staging servers and any website
 • Light and dark mode
 
@@ -61,10 +62,13 @@ When the user clicks the toolbar button or presses the keyboard shortcut, this g
 Used with `scripting.registerContentScripts` to add the device script to pages shown inside the preview tab's device frames. The script makes each page behave like the device: it reports the device's user agent, screen size, pixel ratio and touch support to the page, turns mouse drags into touch scrolling, shows the on-screen keyboard, and keeps scrolling and navigation in sync between devices. It checks that it is running inside a MobilePreview device frame and does nothing anywhere else. The scripts are registered only while a preview tab is open and are removed when the last one closes. They don't collect or send any data.
 
 **declarativeNetRequestWithHostAccess:**
-Session rules (`declarativeNetRequest.updateSessionRules`) limited with `tabIds` to the preview tab, so no other tab is affected. They (1) set the `User-Agent` and `Sec-CH-UA-*` request headers to the selected device's values, so sites send their mobile version, and (2) remove the `X-Frame-Options` and `Content-Security-Policy` response headers from pages loaded in the preview's frames, because many sites forbid being shown in a frame and could otherwise not be previewed. The rules are deleted when the preview tab closes and are never persisted. The extension doesn't read request or response contents.
+Session rules (`declarativeNetRequest.updateSessionRules`) limited with `tabIds` to the preview tab, so no other tab is affected. They (1) set the `User-Agent` and `Sec-CH-UA-*` request headers to the selected device's values, so sites send their mobile version, (2) send the `Sec-Fetch-*` headers of an ordinary page visit for pages the user opens in the preview, so sites accept the user's existing session, and (3) remove the `X-Frame-Options` and `Content-Security-Policy` response headers from pages loaded in the preview's frames, because many sites forbid being shown in a frame and could otherwise not be previewed. The rules are deleted when the preview tab closes and are never persisted. The extension doesn't read request or response contents.
 
 **storage:**
 Saves the user's settings, their custom devices, and which devices were shown last.
+
+**cookies:**
+Makes sites the user is signed in to work inside the preview. Browsers hide a site's cookies from `document.cookie` when the page is in a frame, so sites that read a CSRF token from it appear signed out. While a preview tab is open, the device script asks for the cookies of the page it runs in (`cookies.getAll` with that page's own URL) and saves cookies that page sets (`cookies.set`), exactly as `document.cookie` does in a normal tab. HttpOnly cookies are never given to the page or overwritten, requests from any other tab or frame are refused, and cookies are never sent anywhere else.
 
 **contextMenus:**
 Adds "Preview page on devices" and "Preview link on devices" to the right-click menu.
@@ -126,7 +130,7 @@ How to use: click the toolbar button, right-click a page or link, or press Alt+S
 
 Source code: https://github.com/luistodobom/OpenRobin/tree/main/extensions/mobilepreview
 
-**Notes to reviewer:** The extension removes `X-Frame-Options` and `Content-Security-Policy` response headers and sets the User-Agent only for requests from its own preview tab (session DNR rules with `tabIds`), so pages can be shown in device frames. The content scripts are registered only while a preview tab is open and do nothing outside its frames. No remote code, no network requests of its own.
+**Notes to reviewer:** The extension removes `X-Frame-Options` and `Content-Security-Policy` response headers and sets the User-Agent only for requests from its own preview tab (session DNR rules with `tabIds`), so pages can be shown in device frames. The content scripts are registered only while a preview tab is open and do nothing outside its frames. No remote code, no requests to any server other than the site being previewed.
 
 ## Safari / App Store Connect
 

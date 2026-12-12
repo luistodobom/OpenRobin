@@ -56,6 +56,12 @@ let uid = 0;
 const instances = [];
 let active = null;
 
+// Small files nearly every site has. One of them only has to load in the frame.
+const BOOT_FILES = ['/robots.txt', '/favicon.ico'];
+// Addresses that may only work once (sign-in handovers): never loaded a second time.
+const ONE_TIME = /[?&#](code|state|tok|token|ticket|nonce|assertion|saml\w*|\w+_token)=/i;
+const originOf = u => { try { return new URL(u).origin; } catch { return ''; } };
+
 class Device {
   constructor(spec) {
     this.uid = ++uid;
@@ -131,7 +137,12 @@ class Device {
     this.tick();
   }
 
-  makeFrame(url = this.url || currentURL) {
+  /** boot: { url, n } opens the page through the site's n-th boot file (see content/frame.js). */
+  makeFrame(url = this.url || currentURL, boot = null, keep = false) {
+    clearTimeout(this.loadTimer);
+    if (!boot && !keep) { this.bootTried = ''; this.viaWorker = false; this.reloaded = new Set(); this.moved = new Map(); }
+    this.boot = boot;
+    this.fresh = true; // nothing clicked or typed in it yet: safe to load again
     this.slot.querySelector('iframe')?.remove();
     this.slot.querySelector('.msg')?.remove();
     this.loaded = false;
@@ -141,20 +152,54 @@ class Device {
     }
     const f = document.createElement('iframe');
     // The page's window name carries the device settings to the device script (content/).
-    f.name = 'mobilepreview:' + JSON.stringify(this.config());
+    const name = 'mobilepreview:' + JSON.stringify(this.config());
+    f.name = boot ? 'mobilepreview:' + JSON.stringify({ id: this.uid, boot: { url, name } }) : name;
     f.setAttribute('sandbox', 'allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads allow-pointer-lock allow-presentation allow-orientation-lock allow-storage-access-by-user-activation');
     f.setAttribute('allow', 'autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; web-share; accelerometer; gyroscope');
     f.title = this.dev.name;
-    f.src = url;
+    f.src = boot ? new URL(BOOT_FILES[boot.n], url).href : url;
     this.url = url;
     f.addEventListener('load', () => {
-      clearTimeout(this.loadTimer);
       // The device script says hello from every page it runs in. No hello: the browser showed
       // an error page (refused to frame it, no connection) or a page scripts can't run in.
-      this.loadTimer = setTimeout(() => { if (!this.loaded && this.iframe === f) this.failed(); }, 3000);
+      if (this.iframe === f) this.checkLoaded();
     });
     this.slot.appendChild(f);
     this.iframe = f;
+  }
+  checkLoaded() {
+    clearTimeout(this.loadTimer);
+    // The script runs before the page loads, so half a second without a hello is enough to try
+    // another way; the error message waits longer.
+    if (!this.loaded) this.loadTimer = setTimeout(() => this.retry(), 500);
+  }
+  /** The page didn't show. The usual reason is the site's service worker: go around it. */
+  async retry(url = this.url) {
+    const f = this.iframe;
+    const n = this.boot ? this.boot.n + 1 : 0;
+    if (this.boot?.ok) return this.failed();
+    if (n < BOOT_FILES.length && /^https?:/.test(url) && (this.boot || this.bootTried !== url)) {
+      // The boot file has to come from where the address ends up after redirects.
+      let end = url;
+      if (!this.boot) {
+        const stop = new AbortController(), t = setTimeout(() => stop.abort(), 8000);
+        end = await fetch(url, { credentials: 'include', signal: stop.signal }).then(r => r.url, () => url);
+        clearTimeout(t); stop.abort();
+        if (this.iframe !== f || this.loaded) return;
+      }
+      this.bootTried = url;
+      return this.makeFrame(end, { n });
+    }
+    // No boot file worked, but the page does show through the site's service worker: use that.
+    if (this.viaWorker && this.boot) return this.makeFrame(url, null, true);
+    this.loadTimer = setTimeout(() => { if (!this.loaded && this.iframe === f) this.failed(); }, 2500);
+  }
+  /** The window of the device's page: the frame, or the <object> inside its boot page. */
+  get win() {
+    const w = this.iframe?.contentWindow;
+    if (!this.boot) return w;
+    // Reading [0] of another site's window throws while it has no frames.
+    return w?.length ? w[0] : null;
   }
   message(html, buttons = []) {
     this.slot.querySelector('.msg')?.remove();
@@ -167,6 +212,7 @@ class Device {
   failed() {
     const url = this.url;
     let host = ''; try { host = new URL(url).host; } catch {}
+    for (const h of this.el.querySelectorAll('.host')) h.textContent = host;
     const why = headerRules
       ? `${esc(host || 'This page')} didn’t load here. It may be offline, need a sign-in that blocks embedding, or be a page ${BROWSER_NAME} doesn’t let extensions show.`
       : `${esc(host || 'This site')} doesn’t allow being shown inside another page, and ${BROWSER_NAME} doesn’t let MobilePreview lift that.`;
@@ -176,11 +222,13 @@ class Device {
     ]);
   }
   post(type, extra = {}) {
-    try { this.iframe?.contentWindow?.postMessage({ mobilepreviewCmd: 1, type, ...extra }, '*'); } catch {}
+    try { this.win?.postMessage({ mobilepreviewCmd: 1, type, ...extra }, '*'); } catch {}
   }
   go(url) {
     if (!url) return;
-    if (this.loaded && this.iframe) this.post('go', { url });
+    let sameSite = !this.boot;
+    try { sameSite ||= new URL(url).origin === new URL(this.url).origin; } catch {}
+    if (this.loaded && this.iframe && sameSite) this.post('go', { url });
     else this.makeFrame(url);
     this.url = url;
   }
@@ -414,11 +462,44 @@ window.addEventListener('message', e => {
   const m = e.data;
   if (!m || m.mobilepreview !== 1) return;
   // A page that is unloading may no longer be its frame's window: fall back to the device id.
-  const inst = instances.find(i => i.iframe && i.iframe.contentWindow === e.source)
+  const inst = instances.find(i => i.iframe && (i.win === e.source || i.iframe.contentWindow === e.source))
     || (m.type === 'leaving' ? instances.find(i => i.uid === m.id) : null);
   if (!inst) return;
   switch (m.type) {
+    case 'boot':
+      if (!inst.boot) break;
+      inst.boot.ok = true;
+      clearTimeout(inst.loadTimer);
+      inst.loadTimer = setTimeout(() => { if (!inst.loaded) inst.failed(); }, 20000);
+      break;
+    case 'boot-load':
+      if (!inst.loaded) { clearTimeout(inst.loadTimer); inst.loadTimer = setTimeout(() => { if (!inst.loaded) inst.failed(); }, m.error ? 500 : 2500); }
+      break;
+    case 'cookies-late': {
+      const o = new URL(inst.url).origin;
+      if (inst.fresh && !inst.reloaded.has(o) && !ONE_TIME.test(inst.url)) {
+        inst.reloaded.add(o);
+        // Opened again from here, not with the page's own reload, so it still is an ordinary visit.
+        if (inst.boot) inst.post('reload'); else inst.makeFrame(inst.url, null, true);
+      }
+      break;
+    }
     case 'hello': {
+      if (m.viaWorker && inst.fresh && !inst.boot && inst.bootTried !== m.url && !ONE_TIME.test(m.url)) {
+        inst.bootTried = m.url; inst.viaWorker = true;
+        inst.makeFrame(m.url, { n: 0 });
+        break;
+      }
+      // The page moved to another site than its boot page's (twitter.com to x.com, by script).
+      // In there it would be a third party without its session: start over on its own site.
+      const o = originOf(m.url);
+      if (inst.boot && /^http/.test(o) && o !== originOf(inst.iframe.src) && !ONE_TIME.test(m.url)
+        && performance.now() - (inst.moved.get(o) ?? -1e9) > 5000) { // two sites sending you back and forth
+        inst.moved.set(o, performance.now());
+        inst.makeFrame(m.url, { n: 0 });
+        break;
+      }
+      inst.page = m.page;
       inst.loaded = true;
       clearTimeout(inst.loadTimer);
       inst.slot.querySelector('.msg')?.remove();
@@ -441,6 +522,11 @@ window.addEventListener('message', e => {
       break;
     }
     case 'leaving':
+      if (m.page === inst.page) { // not a late message from the page before
+        inst.loaded = false;
+        if (m.to) inst.url = m.to;
+      }
+      if (m.gesture) inst.fresh = false;
       if (m.gesture) { leaders.set(inst, performance.now() + 15000); setActive(inst); }
       break;
     case 'scroll':

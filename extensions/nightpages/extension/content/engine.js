@@ -7,9 +7,9 @@
 //               colour attributes, open shadow roots and constructed sheets included). If the
 //               page ships its own dark theme (prefers-color-scheme: dark, light-dark()), that is
 //               used instead; if the page is already dark, it is left alone.
-//   filter      inverts the page with a CSS filter and inverts media back.
-//   filterPlus  the same with an SVG colour matrix (no hue drift on saturated colours).
-//   static      a quick generic stylesheet.
+//   filter      ("Invert colours") inverts the page with a CSS filter and inverts media back.
+//   filterPlus  ("…, truer hues") the same with an SVG colour matrix (no hue drift on saturated colours).
+//   static      ("Simple dark") a quick generic stylesheet.
 //
 // Everything NightPages adds carries the `nightpages` class / data-np-* attributes / --np*
 // properties and is removed exactly by stop().
@@ -72,6 +72,9 @@
     if (c.a === 0) return null;
     return C.toString(mapper(c, role));
   }
+  // Custom properties get one copy per role: --npb--x (background), --npt--x (text),
+  // --npr--x (border), --nps--x (shadow). The letters must be unique.
+  const VAR_ROLES = { bg: 'b', text: 't', border: 'r', shadow: 's' };
   // var(--x, fallback) → var(--npR--x, var(--x, mapped fallback))
   function mapVars(value, role) {
     let out = '', i = 0;
@@ -91,7 +94,7 @@
       const fb = comma < 0 ? null : inner.slice(comma + 1);
       if (name.startsWith('--')) {
         const fbOut = fb == null ? '' : ', ' + (mapValue(fb, role) ?? fb);
-        out += `var(--np${role[0]}${name}, var(${name}${fbOut}))`;
+        out += `var(--np${VAR_ROLES[role]}${name}, var(${name}${fbOut}))`;
       } else out += value.slice(j, k + 1);
       i = k + 1;
     }
@@ -157,8 +160,8 @@
 
   // ---------------------------------------------------------------- property roles
   const ROLE = {
-    'background-color': 'bg', 'background-image': 'bg', 'box-shadow': 'bg', 'text-shadow': 'bg',
-    'stop-color': 'bg', 'flood-color': 'bg', 'lighting-color': 'bg',
+    'background-color': 'bg', 'background-image': 'bg', 'box-shadow': 'shadow', 'text-shadow': 'shadow',
+    'stop-color': 'bg', 'flood-color': 'shadow', 'lighting-color': 'bg',
     color: 'text', '-webkit-text-fill-color': 'text', 'caret-color': 'text', 'text-decoration-color': 'text',
     'text-emphasis-color': 'text', fill: 'text', stroke: 'text', '-webkit-text-stroke-color': 'text',
     'outline-color': 'border', 'column-rule-color': 'border',
@@ -192,15 +195,17 @@
   function transformDecls(style, full, baseUrl, lost) {
     const out = [];
     const doneShort = new Set();
+    // Gradient-filled text (background-clip: text): the background *is* the text colour.
+    const clipText = /\btext\b/.test(style.getPropertyValue('background-clip') || style.getPropertyValue('-webkit-background-clip'));
     for (let i = 0; i < style.length; i++) {
       const prop = style[i];
       let value = style.getPropertyValue(prop);
       const imp = style.getPropertyPriority(prop) ? ' !important' : '';
       if (prop.startsWith('--')) {
         if (!looksColorish(value)) continue;
-        for (const role of ['bg', 'text', 'border']) {
+        for (const role in VAR_ROLES) {
           const m = mapCustomProp(value, role);
-          out.push(`--np${role[0]}${prop}: ${m ?? value}${imp}`);
+          out.push(`--np${VAR_ROLES[role]}${prop}: ${m ?? value}${imp}`);
         }
         continue;
       }
@@ -216,7 +221,7 @@
           if (!sv) continue;
           found = true;
           doneShort.add(sh);
-          const m = mapValue(sv, SHORTHAND[sh] || 'border');
+          const m = mapValue(sv, clipText && sh === 'background' ? 'text' : SHORTHAND[sh] || 'border');
           if (m) out.push(`${sh}: ${absUrls(m, baseUrl)}${style.getPropertyPriority(sh) ? ' !important' : ''}`);
           break;
         }
@@ -225,7 +230,7 @@
         if (!found && lost && !doneShort.has(shs[shs.length - 1])) { const sh = shs[shs.length - 1]; doneShort.add(sh); lost.push(sh); }
         continue;
       }
-      const role = ROLE[prop];
+      const role = clipText && prop.startsWith('background-') && ROLE[prop] ? 'text' : ROLE[prop];
       // `color: initial` is CanvasText, which our color-scheme:dark turns into system white and
       // so would skip the theme's text colour and sepia/brightness: map it as default text.
       if (prop === 'color' && /^(initial|revert|revert-layer)$/i.test(value)) value = 'canvastext';
@@ -365,7 +370,7 @@
     try {
       const r = sheet.cssRules;
       const n = r.length;
-      return n + ':' + (n ? r[0].cssText.length + ':' + r[n - 1].cssText.length : '');
+      return sheet.media.mediaText + '|' + n + ':' + (n ? r[0].cssText.length + ':' + r[n - 1].cssText.length : '');
     } catch { return 'x' + (sheet.href || ''); }
   }
   // Source text of a sheet: an inline <style>'s text, or the file (through the background).
@@ -413,6 +418,8 @@
     }
     return css;
   }
+  const DARK_MEDIA = /prefers-color-scheme\s*:\s*dark/i;
+  const always = media => media.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/ig, '(min-width: 0px)');
   function buildCSS(sheet, href, retry) {
     const ctx = { rules: 0, hasNative: false, retry };
     const got = sheetRules(sheet, href, ctx);
@@ -434,6 +441,19 @@
       if (src) css += recoverLost(src, ctx.lost, got.base);
     }
     debug.rules += ctx.rules;
+    // The sheet's own media (<link media="print">, "(max-width: 600px)", the site's dark sheet):
+    // our copies must apply under exactly the same condition.
+    const media = sheet && sheet.media ? sheet.media.mediaText : '';
+    if (DARK_MEDIA.test(media)) {
+      ctx.hasNative = true;
+      const raw = [...got.rules].filter(r => !(r instanceof CSSImportRule)).map(r => absUrls(r.cssText, got.base)).join('');
+      return { css: '', native: `@media ${always(media)}{${raw}}`, hasNative: true };
+    }
+    if (/prefers-color-scheme\s*:\s*light/i.test(media)) ctx.hasNative = true;
+    if (media && !/^(all|screen)$/i.test(media)) {
+      if (css) css = `@media ${media}{${css}}`;
+      if (native) native = `@media ${media}{${native}}`;
+    }
     return { css, native, hasNative: ctx.hasNative };
   }
   let anyNative = false;
@@ -539,7 +559,7 @@
   const INLINE = [
     ['background-color', 'bg', 'ibc'], ['background-image', 'bg', 'ibi'], ['color', 'text', 'ic'],
     ['border-top-color', 'border', 'ibt'], ['border-right-color', 'border', 'ibr'], ['border-bottom-color', 'border', 'ibb'], ['border-left-color', 'border', 'ibl'],
-    ['outline-color', 'border', 'io'], ['box-shadow', 'bg', 'ibs'], ['fill', 'text', 'if'], ['stroke', 'text', 'is'], ['text-shadow', 'bg', 'its'],
+    ['outline-color', 'border', 'io'], ['box-shadow', 'shadow', 'ibs'], ['fill', 'text', 'if'], ['stroke', 'text', 'is'], ['text-shadow', 'shadow', 'its'],
     ['-webkit-text-fill-color', 'text', 'itf'], ['text-decoration-color', 'text', 'itd'],
   ];
   function inlineRulesCSS() {
@@ -574,7 +594,7 @@
         if (!p.startsWith('--') || p.startsWith('--np')) continue;
         const v = s.getPropertyValue(p);
         if (!looksColorish(v)) continue;
-        for (const role of ['bg', 'text', 'border']) want.set(`--np${role[0]}${p}`, mapCustomProp(v, role) ?? v);
+        for (const role in VAR_ROLES) want.set(`--np${VAR_ROLES[role]}${p}`, mapCustomProp(v, role) ?? v);
       }
     }
     for (const a in ATTR_ROLE) {

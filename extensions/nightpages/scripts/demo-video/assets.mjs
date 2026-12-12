@@ -69,6 +69,7 @@ async function popup(tabId, name) {
   await pop.waitForTimeout(800);
   const h = await pop.evaluate(() => Math.ceil(Math.max(...[...document.body.children].filter(e => !e.hidden && e.offsetParent).map(e => e.getBoundingClientRect().bottom))));
   await pop.setViewportSize({ width: 340, height: h });
+  await pop.waitForTimeout(400);
   await shot(pop, name);
   const m = { h, enabled: await box(pop, '#enabled') };
   await pop.close();
@@ -102,7 +103,7 @@ meta.popupBook = await popup(book.tabId, 'popup-book.png');
 await setTheme({ sepia: 0, brightness: 100, dimImages: 0 });
 
 // 5. Settings: the schedule and the site list.
-await set({ automation: 'time', siteList: ['figma.com', 'docs.google.com'] });
+await set({ automation: 'night', siteList: ['figma.com', 'docs.google.com'] });
 const opt = await ctx.newPage();
 await opt.emulateMedia({ colorScheme: 'dark' });
 await opt.goto(E('options.html#schedule'));

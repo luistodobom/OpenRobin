@@ -15,7 +15,8 @@ body { display: flex; flex-direction: column; background: var(--bg); overflow: h
 
 .workspace { flex: 1; min-height: 0; display: flex; }
 .stage-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.stage { position: relative; flex: 1; min-height: 0; margin: 0 8px 0 16px; border-radius: var(--radius); background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+.stage { position: relative; flex: 1; min-height: 0; margin: 0 8px 0 16px; border-radius: var(--radius); background: var(--stage); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+/* (The sized grid cell above is what max-height refers to; an automatic one grows with the video.) */
 #view { display: block; max-width: 100%; max-height: 100%; background: #000; }
 .overlay { position: absolute; pointer-events: none; }
 .overlay.active { pointer-events: auto; cursor: crosshair; }

@@ -36,6 +36,23 @@
 
   <div class="sep"></div>
 
+  <div class="row ctl-row" id="scheduleRow">
+    <span class="rt"><b>Schedule</b><small id="scheduleInfo"></small></span>
+    <select class="input" id="automation" aria-label="Schedule" aria-describedby="scheduleInfo">
+      <option value="off">Always on</option>
+      <option value="night">At night</option>
+      <option value="system">System dark mode</option>
+      <option value="time">Between set times</option>
+      <option value="location">Sunset to sunrise</option>
+    </select>
+  </div>
+  <div class="row note" id="timesNote" hidden>
+    <label>From <input class="input" type="time" id="timeStart"></label>
+    <label>until <input class="input" type="time" id="timeEnd"></label>
+  </div>
+
+  <div class="sep"></div>
+
   <section id="themeBox" aria-label="Theme">
     <div class="row ctl-row">
       <span class="rt"><b>Theme</b></span>
@@ -47,9 +64,9 @@
       <span class="rt"><b>Engine</b></span>
       <select class="input" id="engine" aria-label="Engine">
         <option value="dynamic">Dynamic (best)</option>
-        <option value="filter">Filter</option>
-        <option value="filterPlus">Filter+</option>
-        <option value="static">Static (fastest)</option>
+        <option value="filter">Invert colours</option>
+        <option value="filterPlus">Invert colours, truer hues</option>
+        <option value="static">Simple dark (fastest)</option>
       </select>
     </div>
     <div class="sliders" id="sliders"></div>
@@ -60,7 +77,6 @@
   </section>
 
   <footer>
-    <span class="muted" id="autoNote"></span>
     <span class="kbd" id="siteKey"></span>
   </footer>
   <script type="module" src="popup.js"></script>

@@ -7,6 +7,7 @@
 import { getSettings } from './lib/settings.js';
 import { initThemeIcon } from './lib/theme-icon.js';
 import { serveDb, listRecordings, deleteRecording, chunkOwners, takeChunks, getRecording, putRecording } from './lib/db.js';
+import { CHANNEL } from './lib/prompter-mask.js';
 import { CAN_TAB_CAPTURE, HAS_OFFSCREEN, SPLIT_INCOGNITO } from './lib/platform.js';
 import { uid, sleep, formatDuration } from './lib/util.js';
 
@@ -293,6 +294,10 @@ async function openPrompter() {
     await chrome.windows.update(prompterWindowId, { focused: true });
     return { ok: true };
   }
+  // A recording that hides the teleprompter must know before the window is on screen.
+  const ch = new BroadcastChannel(CHANNEL);
+  ch.postMessage({ to: 'recorder', type: 'opening' });
+  ch.close();
   const w = await chrome.windows.create({ url: chrome.runtime.getURL('pages/prompter.html'), type: 'popup', width: 520, height: 360 });
   await chrome.storage.session.set({ prompterWindowId: w.id });
   return { ok: true };

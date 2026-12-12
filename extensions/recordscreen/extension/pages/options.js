@@ -1,6 +1,6 @@
 import { hydrateIcons, initPageChrome, toast } from './icons.js';
 import { getSettings, setSettings, QUALITY } from '../lib/settings.js';
-import { BROWSER, BROWSER_NAME, IS_CHROME, CAN_DOWNLOAD, CAN_MP4 } from '../lib/platform.js';
+import { BROWSER, BROWSER_NAME, IS_CHROME, CAN_DOWNLOAD, CAN_MP4, HAS_OFFSCREEN } from '../lib/platform.js';
 
 hydrateIcons();
 initPageChrome();
@@ -26,6 +26,9 @@ const SECTIONS = [
     { key: 'cameraCorner', type: 'select', label: 'Position', help: 'Where the camera starts. On a tab you can drag and resize it while recording.', options: { 'bottom-left': 'Bottom left', 'bottom-right': 'Bottom right', 'top-left': 'Top left', 'top-right': 'Top right' } },
     { key: 'mirrorCamera', type: 'bool', label: 'Mirror the camera', help: 'Like looking in a mirror. Text behind you will read backwards in the video.' },
   ]},
+  ...(HAS_OFFSCREEN ? [{ title: 'Teleprompter', rows: [
+    { key: 'hidePrompter', type: 'bool', label: 'Hide it from screen recordings', help: 'When you record your whole screen, cover the teleprompter in the video with a still image of what was behind it. That area doesn’t update while the teleprompter is over it.' },
+  ]}] : []),
   { title: 'Files', rows: [
     { key: 'saveAs', type: 'bool', label: 'Ask where to save', help: 'Show a “Save as” dialog for downloads.' },
     { key: 'filenameTemplate', type: 'text', label: 'File name', help: 'Placeholders: <code>{title}</code> <code>{domain}</code> <code>{date}</code> <code>{time}</code> <code>{timestamp}</code>' },
@@ -104,8 +107,16 @@ function paint() {
   }
 }
 paint();
+// Hiding the teleprompter changes what the video shows, so it is explained before it's on.
+const hideDialog = document.getElementById('hideDialog');
+function confirmHide() {
+  hideDialog.returnValue = '';
+  hideDialog.showModal();
+  return new Promise(r => hideDialog.addEventListener('close', () => r(hideDialog.returnValue === 'on'), { once: true }));
+}
 root.addEventListener('change', async e => {
   const k = e.target.dataset.k; if (!k) return;
+  if (k === 'hidePrompter' && e.target.checked && !await confirmHide()) return paint();
   const r = rows.find(x => x.key === k);
   const v = r.type === 'bool' ? e.target.checked : r.num ? Number(e.target.value) : e.target.value;
   s[k] = v; await setSettings({ [k]: v }); paint();

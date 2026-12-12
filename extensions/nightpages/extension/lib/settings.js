@@ -2,6 +2,7 @@
 // Settings live in storage.sync so they follow the browser profile; the user can turn that off
 // ("Sync settings"), and then storage.local is used. `useSync` itself is always local.
 import './color.js';
+import './timezones.js';
 import './sites.js';
 const NP = globalThis.NP;
 export { NP };

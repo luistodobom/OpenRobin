@@ -55,7 +55,7 @@ function paint() {
   if (!supported) note = `${BROWSER_NAME} doesn’t let extensions change this page`;
   else if (r.reason === 'off') note = 'Turned off everywhere';
   else if (r.reason === 'site') note = s.siteListMode === 'include' ? 'Not in your list of sites' : 'Off on this site';
-  else if (r.reason === 'schedule') note = scheduleNote(true);
+  else if (r.reason === 'schedule') note = scheduleNote();
   else if (pageStatus === 'missing') note = 'Reload the page to apply';
   else if (pageStatus?.isPdf && !s.darkPdf) note = 'PDFs are off — turn them on in Settings';
   else if (pageStatus?.pageState === 'native') note = 'Using the site’s own dark theme';
@@ -79,18 +79,32 @@ function paint() {
   $('onlySite').checked = onlySite();
   $('onlySiteLabel').textContent = host ? `Only for ${host}` : 'Only for this site';
   $('onlySite').closest('.row').hidden = !host;
-  $('autoNote').textContent = s.automation !== 'off' && r.reason !== 'schedule' ? scheduleNote(false) : '';
+
+  // schedule
+  $('automation').value = s.automation;
+  // "Sunset to sunrise" at chosen coordinates is set up in Settings; offer it here once it is.
+  $('automation').querySelector('[value="location"]').hidden = s.automation !== 'location' && (s.latitude == null || s.latitude === '');
+  $('scheduleInfo').textContent = scheduleHours();
+  $('timesNote').hidden = s.automation !== 'time';
+  for (const k of ['timeStart', 'timeEnd']) if (document.activeElement !== $(k)) $(k).value = s[k];
 }
 function fmt(m) { const d = new Date(); d.setHours(Math.floor(m / 60), m % 60, 0, 0); return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-function scheduleNote(waiting) {
-  if (s.automation === 'system') return waiting ? 'Waits for your system’s dark mode' : 'Follows your system’s dark mode';
-  if (s.automation === 'time') return waiting ? `Turns on at ${fmt(toMin(s.timeStart))}` : `Scheduled ${fmt(toMin(s.timeStart))}–${fmt(toMin(s.timeEnd))}`;
+function scheduleHours() {
+  const t = s.automation === 'night' ? NP.nightTimes() : s.automation === 'location' && s.latitude != null && s.latitude !== '' ? NP.sunTimes(new Date(), Number(s.latitude), Number(s.longitude)) : null;
+  return !t ? '' : t.polar ? (t.polar === 'night' ? 'Dark all day now' : 'No night now') : `${fmt(t.sunset)} – ${fmt(t.sunrise)}`;
+}
+// Why the theme is off right now, when the schedule is the reason.
+function scheduleNote() {
+  if (s.automation === 'system') return 'Waits for your system’s dark mode';
+  if (s.automation === 'time') return `Turns on at ${fmt(toMin(s.timeStart))}`;
+  if (s.automation === 'night') {
+    const t = NP.nightTimes();
+    return t.polar ? 'Turns on when it gets dark' : `Turns on at sunset (${fmt(t.sunset)})`;
+  }
   if (s.automation === 'location') {
-    if (s.latitude == null || s.latitude === '') return 'Sunset to sunrise (set your location in Settings)';
     const t = NP.sunTimes(new Date(), Number(s.latitude), Number(s.longitude));
-    if (t.polar) return 'Sunset to sunrise';
-    return waiting ? `Turns on at sunset (${fmt(t.sunset)})` : `Sunset to sunrise (${fmt(t.sunset)}–${fmt(t.sunrise)})`;
+    return t.polar ? 'Turns on when it gets dark' : `Turns on at sunset (${fmt(t.sunset)})`;
   }
   return '';
 }
@@ -101,6 +115,8 @@ $('siteOn').addEventListener('change', async () => {
   await toggleSite(url, { incognito: !!tab.incognito });
   if (tab.incognito) privateSites = await chrome.runtime.sendMessage({ type: 'privateSites' }) || {};
 });
+$('automation').addEventListener('change', e => setSettings({ automation: e.target.value }));
+for (const k of ['timeStart', 'timeEnd']) $(k).addEventListener('change', e => { if (e.target.value) setSettings({ [k]: e.target.value }); });
 $('scheme').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) saveTheme({ scheme: v }); });
 $('engine').addEventListener('change', e => saveTheme({ engine: e.target.value }));
 let previewT = 0;

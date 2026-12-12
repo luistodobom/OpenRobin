@@ -7,6 +7,7 @@
     "safari": "node scripts/build.mjs safari && xcodebuild -project safari/MobilePreview/MobilePreview.xcodeproj -scheme MobilePreview -configuration Release -derivedDataPath dist/safari-build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build && open dist/safari-build/Build/Products/Release/MobilePreview.app",
     "icons": "node scripts/icons.mjs",
     "test": "node test/run.mjs",
+    "test:session": "node test/session.mjs",
     "test:firefox": "node test/firefox.mjs",
     "screenshots": "node scripts/store-screenshots.mjs",
     "video": "node scripts/demo-video/assets.mjs && node scripts/demo-video/render.mjs"

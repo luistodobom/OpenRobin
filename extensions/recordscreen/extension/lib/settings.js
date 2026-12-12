@@ -36,6 +36,7 @@ export const DEFAULTS = {
   // Teleprompter
   prompterSpeed: 3,         // 1..10
   prompterFontSize: 28,
+  hidePrompter: false,      // paint it out of whole-screen recordings (Chrome); explained when turned on
 
   // Files
   saveAs: false,

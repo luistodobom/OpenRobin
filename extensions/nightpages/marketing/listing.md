@@ -16,14 +16,15 @@ Free and open source. No account, no ads, no tracking, and nothing to activate o
 Features
 • Dark theme for every site, applied before the page paints, including iframes, shadow DOM and pages that change later
 • Readable text guaranteed: every colour NightPages generates meets WCAG 4.5:1 contrast against its background
+• Keeps cards, sidebars and table stripes distinct, the way they are on the light page
 • Uses a site's built-in dark mode when it has one, so the page looks the way its designers intended
 • Leaves sites that are already dark alone (with a "Darken anyway" button)
-• Four engines: Dynamic (best), Filter, Filter+ and Static
+• Four engines: Dynamic (best), Invert colours, Invert colours with truer hues, and Simple dark
 • Dark or light theme, with brightness, contrast, sepia, grayscale and "dim images" sliders
 • Your own background, text, selection and scrollbar colours, font and text stroke
 • Turn it on or off per site, or keep separate settings for one site
 • Site lists with domains, wildcards, paths or regular expressions
-• Schedule: between set times, with your system's dark mode, or from sunset to sunrise (computed on your device)
+• Schedule: at night (sunset to sunrise for your computer's time zone, no location needed), between set times, or with your system's dark mode
 • Site fixes: your own CSS and "invert these elements" per site
 • Dark PDFs in Chrome's PDF viewer (optional)
 • Keyboard shortcuts and a right-click menu entry
@@ -97,14 +98,15 @@ Free and open source. No account, no ads, no tracking, and nothing to activate o
 Features
 • Dark theme for every site, applied before the page paints, including iframes, shadow DOM and pages that change later
 • Readable text guaranteed: every colour NightPages generates meets WCAG 4.5:1 contrast against its background
+• Keeps cards, sidebars and table stripes distinct, the way they are on the light page
 • Uses a site's built-in dark mode when it has one
 • Leaves sites that are already dark alone (with a "Darken anyway" button)
-• Four engines: Dynamic (best), Filter, Filter+ and Static
+• Four engines: Dynamic (best), Invert colours, Invert colours with truer hues, and Simple dark
 • Dark or light theme, with brightness, contrast, sepia, grayscale and "dim images" sliders
 • Your own background, text, selection and scrollbar colours, font (type its name) and text stroke
 • Turn it on or off per site, or keep separate settings for one site
 • Site lists with domains, wildcards, paths or regular expressions
-• Schedule: between set times, with your system's dark mode, or from sunset to sunrise (computed on your device)
+• Schedule: at night (sunset to sunrise for your computer's time zone, no location needed), between set times, or with your system's dark mode
 • Site fixes: your own CSS and "invert these elements" per site
 • Keyboard shortcuts and a right-click menu entry
 • Settings sync, import/export and reset

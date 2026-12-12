@@ -22,7 +22,7 @@ Features
 • Draw while you record: pen, highlighter, rectangle, arrow, eraser, six colours
 • Click rings and a cursor spotlight to show where you're pointing
 • Countdown, pause and resume, elapsed time on the toolbar button
-• Teleprompter that scrolls your script at your speed
+• Teleprompter that scrolls your script at your speed, with an option to hide it from whole-screen recordings
 • Editor: trim, cut out parts, crop, text captions, blur boxes; undo and redo; edits never change the original
 • Join several recordings into one
 • Save as MP4, WebM, GIF, WAV audio or a PNG of the current frame

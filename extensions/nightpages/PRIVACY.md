@@ -18,6 +18,7 @@ To recolour a page, NightPages needs to read the page's style sheets. Browsers d
 
 - **Settings.** Your theme, schedule, site lists and site fixes are kept in the browser's extension storage. If you use your browser's sync (Chrome Sync or Firefox Sync) and leave "Sync settings" on, the browser syncs them between your own devices; NightPages never receives them anywhere. In Safari, or with "Sync settings" off, they stay on this device.
 - **Location for "sunset to sunrise".** If you enter a latitude and longitude, they are stored with your settings and used only on your device to calculate sunrise and sunset. NightPages never asks the browser for your location.
+- **Time zone for "At night".** This schedule reads the time zone set on your computer and looks up its main city in a list inside the extension to calculate sunset and sunrise. Nothing is stored or sent.
 - **Backups.** "Export" saves a settings file to your computer only when you click it.
 
 ## Private windows

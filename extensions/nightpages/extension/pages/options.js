@@ -12,12 +12,12 @@ const T = k => `theme.${k}`;
 const SECTIONS = [
   { id: 'theme', title: 'Theme', desc: 'How pages look. Sites you customise from the toolbar popup keep their own adjustments.', rows: [
     { key: T('scheme'), type: 'select', label: 'Theme', options: { dark: 'Dark', light: 'Light — brightens dark sites' } },
-    { key: T('engine'), type: 'select', label: 'Engine', help: 'Dynamic rewrites the page’s own colours and gives the best result. Filter and Filter+ invert the page with a GPU filter (fast, but can blur text slightly). Static applies a simple generic style.', options: { dynamic: 'Dynamic (recommended)', filter: 'Filter', filterPlus: 'Filter+', static: 'Static' } },
+    { key: T('engine'), type: 'select', label: 'Engine', help: 'Dynamic recolours each part of the page and gives the best result. Invert colours flips the whole page like a photo negative, then flips pictures back; “truer hues” keeps strong colours closer to the original. Simple dark ignores the site’s colours and uses one plain dark style.', options: { dynamic: 'Dynamic (recommended)', filter: 'Invert colours', filterPlus: 'Invert colours, truer hues', static: 'Simple dark' } },
     { key: T('brightness'), type: 'range', label: 'Brightness', min: 50, max: 150 },
     { key: T('contrast'), type: 'range', label: 'Contrast', min: 50, max: 150 },
     { key: T('sepia'), type: 'range', label: 'Sepia', help: 'Warmer, paper-like colours.', min: 0, max: 100 },
     { key: T('grayscale'), type: 'range', label: 'Grayscale', min: 0, max: 100 },
-    { key: T('dimImages'), type: 'range', label: 'Dim images', help: 'Darkens photos and videos for night reading (Dynamic and Static engines).', min: 0, max: 80 },
+    { key: T('dimImages'), type: 'range', label: 'Dim images', help: 'Darkens photos and videos for night reading (Dynamic and Simple dark engines).', min: 0, max: 80 },
     { key: T('darkBg'), type: 'color', label: 'Background colour', help: 'Dark theme. Page backgrounds are mapped around this colour.', dependsOn: () => s.theme.scheme !== 'light' },
     { key: T('darkText'), type: 'color', label: 'Text colour', help: 'Dark theme.', dependsOn: () => s.theme.scheme !== 'light' },
     { key: T('lightBg'), type: 'color', label: 'Background colour', help: 'Light theme.', dependsOn: () => s.theme.scheme === 'light' },
@@ -26,7 +26,7 @@ const SECTIONS = [
     { key: T('scrollbar'), type: 'colorAuto', label: 'Scrollbars', help: 'Automatic matches the theme; Native leaves the site’s own scrollbars.', autoLabel: 'Automatic', native: true },
   ]},
   { id: 'schedule', title: 'Schedule', desc: 'When NightPages turns on by itself. The toolbar switch still turns it off completely.', rows: [
-    { key: 'automation', type: 'select', label: 'Turn on', options: { off: 'Always', system: `When ${BROWSER_NAME} or the system is in dark mode`, time: 'Between set times', location: 'From sunset to sunrise' } },
+    { key: 'automation', type: 'select', label: 'Turn on', help: ' ', options: { off: 'Always', night: 'At night, based on your time zone', system: `When ${BROWSER_NAME} or the system is in dark mode`, time: 'Between set times', location: 'From sunset to sunrise at a place you enter' } },
     { key: 'timeStart', type: 'time', label: 'From', dependsOn: () => s.automation === 'time' },
     { key: 'timeEnd', type: 'time', label: 'Until', dependsOn: () => s.automation === 'time' },
     { key: 'latitude', type: 'coord', label: 'Latitude', help: 'Sunrise and sunset are calculated on your device; your location is never sent anywhere. Use decimal degrees, e.g. 51.5 (north is positive).', min: -90, max: 90, dependsOn: () => s.automation === 'location' },
@@ -106,7 +106,7 @@ function listHTML(items, { empty, add, label }) {
 function themeSummary(t) {
   const d = THEME_DEFAULTS, parts = [];
   if (t.scheme && t.scheme !== s.theme.scheme) parts.push(t.scheme === 'light' ? 'light' : 'dark');
-  if (t.engine && t.engine !== s.theme.engine) parts.push({ dynamic: 'Dynamic', filter: 'Filter', filterPlus: 'Filter+', static: 'Static' }[t.engine]);
+  if (t.engine && t.engine !== s.theme.engine) parts.push({ dynamic: 'Dynamic', filter: 'Invert colours', filterPlus: 'Invert colours, truer hues', static: 'Simple dark' }[t.engine]);
   for (const k of ['brightness', 'contrast', 'sepia', 'grayscale', 'dimImages']) if (t[k] != null && t[k] !== d[k]) parts.push(`${{ dimImages: 'dim images' }[k] || k} ${t[k]}%`);
   return parts.join(' · ') || 'same as default';
 }
@@ -209,6 +209,13 @@ document.getElementById('reset').onclick = async () => {
 };
 
 // ---------------------------------------------------------------- paint & save
+function nightHelp() {
+  const t = NP.nightTimes();
+  const at = m => new Date(2000, 0, 1, Math.floor(m / 60), m % 60).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (!t.city) return `Your time zone (${t.zone || 'unknown'}) has no place, so night is ${at(t.sunset)} to ${at(t.sunrise)}.`;
+  if (t.polar) return `Time zone: ${t.city}. ${t.polar === 'night' ? 'It is dark all day there now.' : 'The sun does not set there now.'}`;
+  return `Time zone: ${t.city}. Dark from sunset (${at(t.sunset)}) to sunrise (${at(t.sunrise)}) today; the times follow the seasons.`;
+}
 function paint() {
   for (const r of rows) {
     const input = root.querySelector(`[data-k="${r.key}"]`);
@@ -232,6 +239,7 @@ function paint() {
       if (/Bg|Text/.test(r.key) || /time|latitude|longitude/i.test(r.key)) row.hidden = !on; else row.classList.toggle('disabled', !on);
     }
   }
+  root.querySelector('[data-row="automation"] small').textContent = s.automation === 'night' ? nightHelp() : '';
   const lm = root.querySelector('[data-k="siteListMode"]'); if (lm) lm.value = s.siteListMode;
   document.getElementById('useSync').checked = s.useSync;
   paintSites();

@@ -37,6 +37,7 @@ Everything runs on the device. There is no account, no cloud and no upload, so c
 - **Private by construction**: recordings never leave the browser; nothing to sign in to.
 - **Camera in screen recordings**: the camera is composited into desktop/window recordings too (corner and size set in settings), not only on web pages.
 - **Crash-safe recording**: chunks are written to IndexedDB every second, so a crash or closed browser keeps everything up to that point (recovered on next start).
+- **Teleprompter hidden from screen recordings** (Chrome, off by default, explained when turned on): painted out of whole-screen recordings with the last pixels seen behind it.
 - **Save a frame as PNG** from the editor.
 - **Keyboard shortcuts** for start/stop and pause.
 

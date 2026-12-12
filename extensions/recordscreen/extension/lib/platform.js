@@ -6,6 +6,8 @@
 //   • chrome.offscreen  — Chrome only: the recorder runs in a hidden document, so the user
 //                         stays on their page. Elsewhere it runs in a small recorder window
 //                         (pages/recorder.html).
+//                         (The offscreen document itself only gets chrome.runtime, so code
+//                         that runs there must test BROWSER, not these feature flags.)
 //   • chrome.downloads  — Chrome and Firefox; Safari has none, so files are saved through an
 //                         <a download> link from the editor.
 const scheme = (() => { try { return new URL(chrome.runtime.getURL('')).protocol; } catch { return ''; } })();
