@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recorder · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <main id="app">
+    <div class="stage" id="stage">
+      <video id="preview" muted playsinline hidden></video>
+      <div class="placeholder" id="placeholder">
+        <div class="ill" data-icon="screen" id="ill"></div>
+        <p id="lead">Choose a screen or window to record</p>
+        <p class="muted small" id="sub">Your browser will ask what to share.</p>
+      </div>
+      <div class="count" id="count" hidden aria-live="assertive"></div>
+    </div>
+    <div class="bar">
+      <span class="rec-dot" id="dot" hidden></span>
+      <span class="time" id="time" hidden>0:00</span>
+      <span class="spacer"></span>
+      <button class="btn" id="cancel">Cancel</button>
+      <button class="btn" id="pause" hidden data-icon="pause"> Pause</button>
+      <button class="btn primary" id="go" disabled>Choose what to share</button>
+      <button class="btn primary" id="stop" hidden data-icon="stop"> Stop &amp; save</button>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </main>
+  <script type="module" src="recorder.js"></script>
+</body>
+</html>

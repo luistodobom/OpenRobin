@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a phone (2 px bezel, chamfered corners)
+       with a small tablet edge behind it on the left. -->
+  <path fill-rule="evenodd" d="M7 1h6v1h1v12h-1v1H7v-1H6V2h1z M8 3h4v9H8z M9 13h2v1H9z"/>
+  <path d="M1 4h4v1H2v7h3v1H1z"/>
+</svg>

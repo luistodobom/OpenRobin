@@ -1,0 +1,59 @@
+/* Image editor, laid out like Chrome's print preview: the image on a grey stage on the left,
+   a settings column with the primary action on the right. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--border); flex: none; }
+.title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.title .logo { color: var(--accent); display: grid; }
+.title .logo svg.i { width: 24px; height: 24px; }
+.title b { display: block; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+.title small { color: var(--text-2); font-size: 12px; }
+.tools { display: flex; align-items: center; gap: 4px; }
+.tools .btn:not(.icon) { height: 32px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-soft-text); border-color: transparent; }
+.right { flex: 1; display: flex; justify-content: flex-end; }
+.body { flex: 1; display: flex; min-height: 0; }
+.stage { flex: 1; min-width: 0; background: var(--stage); display: grid; place-items: center; overflow: hidden; position: relative; padding: 24px; }
+.canvas-wrap { position: relative; line-height: 0; box-shadow: var(--shadow-card);
+  background: #fff repeating-conic-gradient(#e8e8e8 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+#view { display: block; max-width: 100%; }
+.crop { position: absolute; outline: 1px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); cursor: move; touch-action: none; }
+.crop .dim { position: absolute; inset: 0; box-shadow: 0 0 0 9999px rgba(0,0,0,.5); pointer-events: none; }
+.crop i { position: absolute; width: 14px; height: 14px; background: #fff; border: 1px solid rgba(0,0,0,.5); border-radius: 3px; }
+.crop i[data-h="nw"] { left: -7px; top: -7px; cursor: nwse-resize; }
+.crop i[data-h="ne"] { right: -7px; top: -7px; cursor: nesw-resize; }
+.crop i[data-h="sw"] { left: -7px; bottom: -7px; cursor: nesw-resize; }
+.crop i[data-h="se"] { right: -7px; bottom: -7px; cursor: nwse-resize; }
+.stage.cropping { cursor: crosshair; }
+.side { width: 300px; flex: none; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--surface); border-left: 1px solid var(--border); overflow: auto; }
+.side h2 { margin: 0; font-size: 16px; font-weight: 400; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { color: var(--text-2); font-size: 12px; font-weight: 500; display: flex; justify-content: space-between; }
+.field select.input { width: 100%; }
+.size { display: flex; align-items: flex-start; gap: 4px; }
+.size label { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.size .input { width: 100%; }
+.size small { color: var(--text-2); font-size: 11px; padding-left: 4px; }
+#lock { color: var(--text-3); }
+#lock[aria-pressed="true"] { color: var(--accent); background: transparent; }
+.scales { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.scales button { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--outline); background: transparent; color: var(--text); font: 500 12px var(--font); cursor: pointer; }
+.scales button:hover { background: var(--hover); }
+.scales button.on { background: var(--accent-soft); color: var(--accent-soft-text); border-color: transparent; }
+input[type=range] { width: 100%; }
+.small { font-size: 12px; }
+.spacer { flex: 1; }
+.actions { display: flex; justify-content: flex-end; }
+.actions .btn { min-width: 120px; }
+.state { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--text-2); max-width: 420px; }
+.state .ill svg.i { width: 56px; height: 56px; stroke-width: 1.2; color: var(--text-3); }
+.state #stateTitle { font-size: 15px; font-weight: 500; color: var(--text); margin: 12px 0 4px; }
+.state p { margin: 4px 0; }
+.state .btn { margin-top: 16px; }
+.spinner { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface-3); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .body { flex-direction: column; }
+  .side { width: auto; border-left: 0; border-top: 1px solid var(--border); }
+  .title b { max-width: 30vw; }
+}

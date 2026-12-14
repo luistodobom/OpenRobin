@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downloads · SaveVideo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="files.css">
+<link rel="stylesheet" href="downloads.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="downloads.html"><span class="logo" data-icon="logo"></span><span id="pageTitle">Downloads</span></a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search downloads" aria-label="Search downloads" autocomplete="off" spellcheck="false"></div></div>
+      <button class="btn icon" id="moreBtn" title="More actions" aria-label="More actions" aria-haspopup="menu" data-icon="more"></button>
+    </div>
+  </header>
+  <div class="menu" id="pageMenu" role="menu">
+    <button class="item" role="menuitem" id="openFolder" data-icon="folder">Open downloads folder</button>
+    <button class="item" role="menuitem" id="clearAll" data-icon="trash">Clear all</button>
+  </div>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="SaveVideo">
+      <a class="nav-item" href="downloads.html" data-view="downloads" data-icon="download">Downloads</a>
+      <a class="nav-item" href="downloads.html#saved" data-view="saved" data-icon="bookmark">Saved for later</a>
+      <a class="nav-item" href="options.html" data-icon="settings">Settings</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/savevideo" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <div class="host-note" id="hostNote" hidden><span data-icon="info"></span><span>Keep this tab open while SaveVideo is downloading. Streams are put together here, in your browser.</span></div>
+      <div id="active"></div>
+      <div id="listing"></div>
+      <p class="no-match muted" id="noMatch" hidden>No downloads match your search.</p>
+      <div class="empty" id="empty" hidden>
+        <div class="ill" data-icon="download"></div>
+        <p id="emptyTitle">Files you download appear here</p>
+        <p class="muted small" id="emptyText">Click the SaveVideo button on a page with a video.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="downloads.js"></script>
+</body>
+</html>

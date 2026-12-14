@@ -1,0 +1,260 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Demo video composition. render.mjs calls render(t) for every frame and screenshots it. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; position: relative; }
+  .abs { position: absolute; }
+  img { display: block; }
+  #bg { inset: 0; background: linear-gradient(125deg, #d4e3ff 0%, #eaf0fc 42%, #f8ece4 70%, #fbd9c2 100%); }
+  #cam { left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  #win { width: 1280px; height: 884px; transform-origin: 0 0; border-radius: 12px; overflow: hidden; background: #fff;
+         box-shadow: 0 40px 90px rgba(20, 40, 90, .28), 0 0 0 1px rgba(0, 0, 0, .08); }
+  /* Browser chrome */
+  #tabs { left: 0; top: 0; width: 1280px; height: 40px; background: #dee3ea; }
+  .lights { left: 16px; top: 14px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  #tab { left: 86px; top: 7px; width: 290px; height: 33px; background: #fff; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 9px; padding: 0 14px; font-size: 12.5px; color: #1f1f1f; }
+  #tab .fav { width: 16px; height: 16px; flex: none; }
+  #tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bar { left: 0; top: 40px; width: 1280px; height: 44px; background: #fff; border-bottom: 1px solid #e3e6ea; }
+  .nav { left: 14px; top: 11px; display: flex; gap: 14px; }
+  #omni { left: 118px; top: 6px; width: 1010px; height: 32px; border-radius: 16px; background: #eef1f5; display: flex; align-items: center; padding: 0 16px; gap: 10px; font-size: 14px; color: #1f1f1f; }
+  #omni .host { color: #5f6368; }
+  #extIcon { left: 1150px; top: 10px; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; }
+  #extIcon img { width: 16px; height: 16px; }
+  #content { left: 0; top: 84px; width: 1280px; height: 800px; overflow: hidden; background: #fff; }
+  .layer { left: 0; top: 0; width: 1280px; height: 800px; }
+  /* The panel that opens over the video (shot on its own, see assets.mjs) */
+  #panel { width: 360px; border-radius: 12px; overflow: hidden; transform-origin: 20px 0;
+           box-shadow: 0 2px 6px 2px rgba(0,0,0,.15), 0 1px 2px 0 rgba(0,0,0,.3); background: #fff; }
+  #panel img { position: absolute; left: 0; top: 0; width: 360px; }
+  /* Key presses */
+  .key { min-width: 64px; height: 64px; padding: 0 14px; border-radius: 12px; background: #fff; color: #1f1f1f;
+         font-size: 36px; font-weight: 600; display: grid; place-items: center; transform-origin: 50% 50%;
+         box-shadow: 0 4px 0 #c4c7cc, 0 6px 16px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.1); z-index: 8; }
+  /* Cursor and click ripple */
+  #cursor { left: 0; top: 0; width: 26px; transform-origin: 0 0; z-index: 10; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  #ripple { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(11, 87, 208, .35); z-index: 9; }
+  /* Full-screen cards */
+  #cardBg { inset: 0; overflow: hidden; }
+  #cardBg img { position: absolute; left: -5%; top: -5%; width: 110%; filter: blur(22px) saturate(1.2); }
+  #cardBg::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.62); }
+  .kin { left: 210px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+  .kin div { font-size: 128px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; color: #121212; }
+  .kin div.dim { color: #9aa0a8; font-size: 76px; margin-top: 22px; letter-spacing: -.025em; }
+  .logo { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo .ic { width: 170px; height: 170px; }
+  .logo h1 { font-size: 132px; font-weight: 800; letter-spacing: -.04em; color: #121212; margin-top: 6px; }
+  .logo p { font-size: 40px; color: #4a4f57; font-weight: 500; letter-spacing: -.01em; margin-top: 4px; }
+  .store { margin-top: 34px; background: #0b57d0; color: #fff; font-size: 40px; font-weight: 700; padding: 20px 44px; border-radius: 20px; letter-spacing: -.01em; box-shadow: 0 10px 30px rgba(11,87,208,.35); }
+  .gh { margin-top: 30px; font-size: 30px; color: #5f6368; font-weight: 500; }
+  /* Captions */
+  .cap { left: 960px; top: 900px; transform-origin: 50% 50%; white-space: nowrap; background: #121212; color: #fff; font-size: 58px; font-weight: 800; letter-spacing: -.025em; padding: 14px 32px 17px; border-radius: 20px; box-shadow: 0 12px 34px rgba(0,0,0,.28); z-index: 20; }
+  .cap b { color: #5b9bff; font-weight: 800; }
+</style></head>
+<body>
+<div id="bg" class="abs"></div>
+
+<div id="cam" class="abs">
+  <div id="win" class="abs">
+    <div id="tabs" class="abs">
+      <div class="lights abs"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div id="tab" class="abs"><img class="fav" src="assets/favicon.ico"><span id="tabTitle"></span></div>
+    </div>
+    <div id="bar" class="abs">
+      <div class="nav abs">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="#5f6368"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z" fill="#b5b9be"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 19.7 14h-2.1a6 6 0 1 1-1.4-6.2L13 11h7V4z" fill="#5f6368"/></svg>
+      </div>
+      <div id="omni" class="abs">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 17v2h6v-2zm0-12v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z" fill="#5f6368"/></svg>
+        <span>commons.wikimedia.org</span><span class="host">/wiki/File:Sintel_movie_4K.webm</span>
+      </div>
+      <div id="extIcon" class="abs"><img src="assets/toolbar.png"></div>
+      <svg class="abs" style="left:1190px;top:12px" width="20" height="20" viewBox="0 0 24 24"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" fill="#5f6368"/></svg>
+      <div class="abs" style="left:1228px;top:10px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#8ab4f8,#1a73e8)"></div>
+    </div>
+    <div id="content" class="abs"><div id="pages"></div></div>
+    <div id="panel" class="abs"></div>
+    <div id="keys"></div>
+    <div id="ripple" class="abs"></div>
+    <svg id="cursor" class="abs" viewBox="0 0 26 38"><path d="M2 2v29l7.2-6.6 4.6 10.6 4.6-2-4.5-10.4H23z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<div id="cardBg" class="abs"><img src="assets/page.png"></div>
+<div id="intro" class="kin abs"><div>Lectures drag.</div><div>Solos fly by.</div><div>Songs in the wrong key.</div><div class="dim">And the player stops at 2×.</div></div>
+<div id="logo" class="logo abs"><img class="ic" src="assets/icon.svg"><h1>PlaySpeed</h1><p>Speed, pitch and loops for every video.</p></div>
+<div id="feat" class="kin abs"><div>Free.</div><div>Open source.</div><div>Private.</div><div class="dim">No account. Works on any site.</div></div>
+<div id="end" class="logo abs"><img class="ic" src="assets/icon.svg"><h1>PlaySpeed</h1><div class="store">Free on the Chrome Web Store</div><div class="gh">github.com/luistodobom/OpenRobin</div></div>
+
+<div id="caps"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const back = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+// Visible between a and b with fades of length f.
+const vis = (t, a, b, f = .3) => Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b));
+
+let meta;
+const K = 1.12, WIN_X = (1920 - 1280 * K) / 2, WIN_Y = (1080 - 884 * K) / 2;
+const toCanvas = ([x, y]) => [WIN_X + x * K, WIN_Y + y * K]; // window coords → canvas
+const C = (x, y) => [x, y + 84];                                // content coords → window coords
+
+const CAPS = [
+  [8.9, 12.7, 'Speed control <b>on every video.</b>'],
+  [13.1, 16.6, 'Keyboard shortcuts. <b>Your keys.</b>'],
+  [18.2, 22.3, 'Click it for <b>pitch & key.</b>'],
+  [23.1, 27.3, 'A–B loops that <b>speed up as you learn.</b>'],
+  [28.1, 31.8, 'EQ, vocal reducer, <b>volume boost.</b>'],
+];
+// What's on screen: [from time, page shot, panel shot or null]
+const STATES = [
+  [0, 'page', null], [8.6, 'ov-100', null], [9.85, 'ov-125', null], [10.55, 'ov-150', null],
+  [13.5, 'ov-175', null], [14.2, 'ov-200', null], [14.9, 'ov-175', null], [15.5, 'ov-150', null], [16.1, 'ov-125', null],
+  [18.0, 'pitch-0', 'pitch-0-panel'], [19.65, 'pitch-1', 'pitch-1-panel'], [20.05, 'pitch-2', 'pitch-2-panel'], [20.45, 'pitch-3', 'pitch-3-panel'],
+  [23.0, 'loop', 'loop-panel'],
+  [28.0, 'sound-0', 'sound-0-panel'], [28.95, 'sound-1', 'sound-1-panel'], [29.75, 'sound-2', 'sound-2-panel'],
+];
+const KEYS = [[13.5, '+'], [14.2, '+'], [14.9, '−'], [15.5, '−'], [16.1, '−']];
+const DURATION = 40;
+
+let camKeys, cursorKeys, clicks, drags;
+function setup(m) {
+  meta = m;
+  $('tabTitle').textContent = meta.title;
+  const names = [...new Set(STATES.map(s => s[1]))], panels = [...new Set(STATES.map(s => s[2]).filter(Boolean))];
+  for (const n of names) { const im = new Image(); im.src = `assets/${n}.png`; im.className = 'layer abs'; im.dataset.n = n; $('pages').appendChild(im); }
+  for (const n of panels) { const im = new Image(); im.src = `assets/${n}.png`; im.dataset.n = n; $('panel').appendChild(im); }
+  for (const [, , html] of CAPS) {
+    const d = document.createElement('div'); d.className = 'cap abs'; d.innerHTML = html; $('caps').appendChild(d);
+  }
+  const o = meta.overlay, kx = o.plus.x + o.plus.w + 120;
+  for (const [, k] of KEYS) { const d = document.createElement('div'); d.className = 'key abs'; d.textContent = k; $('keys').appendChild(d); }
+  meta.keyAt = C(kx, o.val.y - 6);
+  $('panel').style.left = meta.panel.x + 'px'; $('panel').style.top = meta.panel.y + 84 + 'px';
+
+  const ctr = r => C(r.x + r.w / 2, r.y + r.h / 2);
+  const mid = [640, 442];
+  const ovFocus = C(o.minus.x + 150, o.val.y + 90);
+  const pitchFocus = C(meta.panel.x + 180, meta.semis.y - 120);
+  const panelFocus = C(meta.panel.x + 180, meta.panel.y + 300);
+  camKeys = [
+    [0, 1, mid], [8.7, 1, mid], [9.3, 1.9, ovFocus], [16.7, 1.9, ovFocus], [17.4, 1, mid],
+    [18.3, 1, mid], [18.9, 1.55, pitchFocus], [22.5, 1.55, pitchFocus], [23.2, 1.3, panelFocus], [31.8, 1.3, panelFocus], [32.4, 1, mid],
+  ];
+  const s = meta.semis, thumb = f => C(s.x + 8 + f * (s.w - 16), s.y + s.h / 2);
+  const e = meta.eqLow, eqThumb = f => C(e.x + 8 + f * (e.w - 16), e.y + e.h / 2);
+  const hover = C(meta.video.x + meta.video.width * .62, meta.video.y + meta.video.height * .58);
+  cursorKeys = [
+    [7.6, C(980, 760)], [8.5, hover], [9.0, hover], [9.6, ctr(o.plus)], [12.2, ctr(o.plus)], [12.8, C(760, 470)],
+    [17.0, C(760, 470)], [17.8, ctr(o.val)], [18.3, ctr(o.val)], [19.1, thumb(s.steps[0])], [19.3, thumb(s.steps[0])],
+    [19.6, thumb(s.steps[1])], [20.0, thumb(s.steps[2])], [20.4, thumb(s.steps[3])], [22.3, thumb(s.steps[3])],
+    [22.8, ctr(meta.tabs.loop)], [23.3, ctr(meta.tabs.loop)], [27.4, ctr(meta.tabs.loop)],
+    [27.8, ctr(meta.tabs.sound)], [28.3, ctr(meta.tabs.sound)], [28.7, eqThumb(.5)], [28.95, eqThumb(.5 + 2 / 24)], [29.75, eqThumb(.5 + 4 / 24)], [31.4, eqThumb(.5 + 4 / 24)],
+  ];
+  clicks = [[9.85, ctr(o.plus)], [10.55, ctr(o.plus)], [18.0, ctr(o.val)], [23.0, ctr(meta.tabs.loop)], [28.0, ctr(meta.tabs.sound)]];
+  drags = [[19.3, 20.5], [28.7, 29.8]];
+}
+function interp(keys, t, f) {
+  if (t <= keys[0][0]) return f(keys[0], keys[0], 0);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) return f(keys[i - 1], keys[i], easeIO(seg(t, keys[i - 1][0], keys[i][0])));
+  const l = keys[keys.length - 1]; return f(l, l, 0);
+}
+// Keep a zoomed camera inside the browser window.
+function fit([x, y], z) {
+  const [cx, cy] = toCanvas([x, y]);
+  if (z <= 1) return [cx, cy];
+  const hw = 960 / z, hh = 540 / z;
+  return [clamp(cx, WIN_X + hw, WIN_X + 1280 * K - hw), clamp(cy, WIN_Y + hh, WIN_Y + 884 * K - hh)];
+}
+
+function render(t) {
+  // Camera
+  const [z, fx, fy] = interp(camKeys, t, (a, b, p) => {
+    const fa = fit(a[2], a[1]), fb = fit(b[2], b[1]);
+    return [lerp(a[1], b[1], p), lerp(fa[0], fb[0], p), lerp(fa[1], fb[1], p)];
+  });
+  const cz = Math.max(z, 1);
+  const cx = lerp(960, fx, clamp((cz - 1) * 3)), cy = lerp(540, fy, clamp((cz - 1) * 3));
+  $('cam').style.transform = `translate(${960 - cz * cx}px, ${540 - cz * cy}px) scale(${cz})`;
+
+  // Window entrance
+  const wIn = easeOut(seg(t, 7.1, 7.9));
+  $('win').style.transform = `translate(${WIN_X}px, ${WIN_Y + (1 - wIn) * 70}px) scale(${K * lerp(.96, 1, wIn)})`;
+  $('win').style.opacity = wIn;
+
+  // Page and panel shots
+  const st = STATES.filter(s => t >= s[0]).pop();
+  for (const im of $('pages').children) im.style.opacity = im.dataset.n === st[1] ? 1 : 0;
+  const pIn = st[2] ? easeOut(seg(t, 18.0, 18.18)) : 0;
+  $('panel').style.opacity = pIn;
+  $('panel').style.transform = `scale(${lerp(.96, 1, pIn)})`;
+  if (st[2]) $('panel').style.height = meta.panelH[st[2].replace('-panel', '')] + 'px';
+  for (const im of $('panel').children) im.style.opacity = im.dataset.n === st[2] ? 1 : 0;
+
+  // Key presses
+  [...$('keys').children].forEach((d, i) => {
+    const [kt] = KEYS[i], next = KEYS[i + 1]?.[0] ?? kt + .7;
+    const p = seg(t, kt - .12, kt), out = seg(t, Math.min(next - .1, kt + .55), Math.min(next, kt + .65));
+    d.style.opacity = Math.min(p, 1 - out);
+    const press = t >= kt && t < kt + .12;
+    d.style.transform = `translate(${meta.keyAt[0]}px, ${meta.keyAt[1]}px) translateY(${press ? 3 : 0}px) scale(${lerp(.7, 1, back(p))})`;
+  });
+
+  // Cursor
+  const cur = interp(cursorKeys, t, (a, b, p) => [lerp(a[1][0], b[1][0], p), lerp(a[1][1], b[1][1], p)]);
+  const curVis = vis(t, 7.6, 12.9, .25) + vis(t, 17.0, 31.6, .25);
+  const press = clicks.some(([ct]) => t >= ct && t < ct + .12) || drags.some(([a, b]) => t >= a && t < b);
+  $('cursor').style.opacity = clamp(curVis);
+  $('cursor').style.transform = `translate(${cur[0] - 2}px, ${cur[1] - 2}px) scale(${(press ? .86 : 1) / cz})`;
+  const ck = clicks.find(([ct]) => t >= ct && t < ct + .45);
+  if (ck) { const p = seg(t, ck[0], ck[0] + .45); $('ripple').style.opacity = 1 - p; $('ripple').style.transform = `translate(${ck[1][0]}px, ${ck[1][1]}px) scale(${(.4 + p) / cz})`; }
+  else $('ripple').style.opacity = 0;
+  $('extIcon').style.background = 'transparent';
+
+  // Full-screen cards
+  const bgOn = Math.max(1 - seg(t, 7.0, 7.5), seg(t, 32.2, 32.6));
+  $('cardBg').style.opacity = bgOn;
+  kinetic($('intro'), t, [.25, .7, 1.15, 1.9], 4.0, 4.35);
+  const lg = seg(t, 4.35, 4.75), lgOut = seg(t, 7.0, 7.4);
+  const [ic, h1, p] = $('logo').children;
+  ic.style.transform = `scale(${lerp(.5, 1, back(lg))})`; ic.style.opacity = lg;
+  h1.style.opacity = seg(t, 4.55, 4.9); h1.style.transform = `translateY(${(1 - easeOut(seg(t, 4.55, 4.9))) * 30}px)`;
+  p.style.opacity = seg(t, 4.85, 5.2); p.style.transform = `translateY(${(1 - easeOut(seg(t, 4.85, 5.2))) * 24}px)`;
+  $('logo').style.opacity = 1 - lgOut; $('logo').style.transform = `scale(${1 + lgOut * .06})`;
+  kinetic($('feat'), t, [32.6, 33.0, 33.4, 33.9], 35.3, 35.65);
+  const e = seg(t, 35.65, 36.05);
+  const [eic, eh1, est, egh] = $('end').children;
+  eic.style.opacity = e; eic.style.transform = `scale(${lerp(.5, 1, back(e))})`;
+  eh1.style.opacity = seg(t, 35.85, 36.2); eh1.style.transform = `translateY(${(1 - easeOut(seg(t, 35.85, 36.2))) * 30}px)`;
+  const s2 = seg(t, 36.2, 36.6); est.style.opacity = s2; est.style.transform = `scale(${lerp(.8, 1, back(s2))})`;
+  egh.style.opacity = seg(t, 36.6, 37.0);
+
+  // Captions
+  [...$('caps').children].forEach((d, i) => {
+    const [a, b] = CAPS[i];
+    const pin = seg(t, a, a + .22), pout = seg(t, b - .18, b);
+    d.style.opacity = Math.min(pin, 1 - pout);
+    d.style.transform = `translate(-50%, -50%) scale(${lerp(.82, 1, back(pin)) * lerp(1, .92, pout)})`;
+  });
+}
+function kinetic(el, t, starts, outA, outB) {
+  const out = seg(t, outA, outB);
+  [...el.children].forEach((d, i) => {
+    const p = easeOut(seg(t, starts[i], starts[i] + .35));
+    d.style.opacity = p * (1 - out);
+    d.style.transform = `translateY(${(1 - p) * 40 - out * 20}px)`;
+  });
+}
+window.setup = setup; window.render = render; window.DURATION = DURATION;
+</script>
+</body></html>

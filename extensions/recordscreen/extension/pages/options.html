@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · RecordScreen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="files.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="library.html"><span class="logo" data-icon="logo"></span>Settings</a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false"></div></div>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="RecordScreen">
+      <a class="nav-item" href="library.html" data-icon="library">Recordings</a>
+      <a class="nav-item on" href="options.html" aria-current="page" data-icon="settings">Settings</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/recordscreen" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <div id="sections"></div>
+      <p class="no-match muted" id="noMatch" hidden>No matching settings.</p>
+      <p class="muted foot">Changes are saved automatically and synced with your browser profile. RecordScreen is free and open source: no limits, no watermark, no account.</p>
+    </main>
+  </div>
+  <dialog id="hideDialog" aria-labelledby="hideTitle">
+    <form method="dialog">
+      <h2 id="hideTitle">Hide the teleprompter from screen recordings?</h2>
+      <p>Browsers can’t leave a window out of a screen recording, so RecordScreen covers the teleprompter with the last image it saw behind it.</p>
+      <ul>
+        <li><b>That area is frozen in the video.</b> If something changes behind the teleprompter, such as a video playing or a page scrolling, the recording keeps showing the old image there.</li>
+        <li><b>Anything in front of it disappears too,</b> including your pointer and other windows.</li>
+        <li><b>Open the teleprompter before you start recording if you can.</b> It flashes and moves aside for a moment, before the countdown. If you open it while recording, the video stands still for about a second.</li>
+      </ul>
+      <p>Keep it over something that doesn’t change, like an empty part of your desktop. The teleprompter tells you whether it’s hidden, and shows two small colour marks that RecordScreen uses to follow it when you move it. Tab recordings never include it, with this on or off.</p>
+      <div class="actions"><button class="btn" value="" autofocus>Cancel</button><button class="btn primary" value="on">Turn on</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

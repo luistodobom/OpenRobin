@@ -1,0 +1,617 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		937125A030C8EAD900C66A7F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9371259F30C8EAD900C66A7F /* AppDelegate.swift */; };
+		937125A430C8EAD900C66A7F /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 937125A230C8EAD900C66A7F /* Main.html */; };
+		937125A630C8EAD900C66A7F /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 937125A530C8EAD900C66A7F /* Icon.png */; };
+		937125A830C8EAD900C66A7F /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 937125A730C8EAD900C66A7F /* Style.css */; };
+		937125AA30C8EAD900C66A7F /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 937125A930C8EAD900C66A7F /* Script.js */; };
+		937125AC30C8EAD900C66A7F /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937125AB30C8EAD900C66A7F /* ViewController.swift */; };
+		937125AF30C8EAD900C66A7F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 937125AD30C8EAD900C66A7F /* Main.storyboard */; };
+		937125B130C8EADA00C66A7F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 937125B030C8EADA00C66A7F /* Assets.xcassets */; };
+		937125B830C8EADB00C66A7F /* RecordScreen Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 937125B730C8EADB00C66A7F /* RecordScreen Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		937125BD30C8EADB00C66A7F /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937125BC30C8EADB00C66A7F /* SafariWebExtensionHandler.swift */; };
+		937125CF30C8EADB00C66A7F /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 937125C930C8EADB00C66A7F /* background.js */; };
+		937125D030C8EADB00C66A7F /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 937125CA30C8EADB00C66A7F /* icons */; };
+		937125D130C8EADB00C66A7F /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 937125CB30C8EADB00C66A7F /* manifest.json */; };
+		937125D230C8EADB00C66A7F /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 937125CC30C8EADB00C66A7F /* lib */; };
+		937125D330C8EADB00C66A7F /* pages in Resources */ = {isa = PBXBuildFile; fileRef = 937125CD30C8EADB00C66A7F /* pages */; };
+		937125D430C8EADB00C66A7F /* agent.js in Resources */ = {isa = PBXBuildFile; fileRef = 937125CE30C8EADB00C66A7F /* agent.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		937125B930C8EADB00C66A7F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9371259430C8EAD900C66A7F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 937125B630C8EADB00C66A7F;
+			remoteInfo = "RecordScreen Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		937125C430C8EADB00C66A7F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				937125B830C8EADB00C66A7F /* RecordScreen Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9371259C30C8EAD900C66A7F /* RecordScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecordScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9371259F30C8EAD900C66A7F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		937125A330C8EAD900C66A7F /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		937125A530C8EAD900C66A7F /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		937125A730C8EAD900C66A7F /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		937125A930C8EAD900C66A7F /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		937125AB30C8EAD900C66A7F /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		937125AE30C8EAD900C66A7F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		937125B030C8EADA00C66A7F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		937125B230C8EADA00C66A7F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		937125B730C8EADB00C66A7F /* RecordScreen Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "RecordScreen Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		937125BC30C8EADB00C66A7F /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		937125BE30C8EADB00C66A7F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		937125C930C8EADB00C66A7F /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		937125CA30C8EADB00C66A7F /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../dist/safari/icons; sourceTree = "<group>"; };
+		937125CB30C8EADB00C66A7F /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		937125CC30C8EADB00C66A7F /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		937125CD30C8EADB00C66A7F /* pages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = pages; path = ../../../dist/safari/pages; sourceTree = "<group>"; };
+		937125CE30C8EADB00C66A7F /* agent.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = agent.js; path = ../../../dist/safari/agent.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9371259930C8EAD900C66A7F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		937125B430C8EADB00C66A7F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9371259330C8EAD900C66A7F = {
+			isa = PBXGroup;
+			children = (
+				9371259E30C8EAD900C66A7F /* RecordScreen */,
+				937125BB30C8EADB00C66A7F /* RecordScreen Extension */,
+				9371259D30C8EAD900C66A7F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9371259D30C8EAD900C66A7F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9371259C30C8EAD900C66A7F /* RecordScreen.app */,
+				937125B730C8EADB00C66A7F /* RecordScreen Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9371259E30C8EAD900C66A7F /* RecordScreen */ = {
+			isa = PBXGroup;
+			children = (
+				9371259F30C8EAD900C66A7F /* AppDelegate.swift */,
+				937125AB30C8EAD900C66A7F /* ViewController.swift */,
+				937125AD30C8EAD900C66A7F /* Main.storyboard */,
+				937125B030C8EADA00C66A7F /* Assets.xcassets */,
+				937125B230C8EADA00C66A7F /* Info.plist */,
+				937125A130C8EAD900C66A7F /* Resources */,
+			);
+			path = RecordScreen;
+			sourceTree = "<group>";
+		};
+		937125A130C8EAD900C66A7F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				937125A230C8EAD900C66A7F /* Main.html */,
+				937125A530C8EAD900C66A7F /* Icon.png */,
+				937125A730C8EAD900C66A7F /* Style.css */,
+				937125A930C8EAD900C66A7F /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		937125BB30C8EADB00C66A7F /* RecordScreen Extension */ = {
+			isa = PBXGroup;
+			children = (
+				937125C830C8EADB00C66A7F /* Resources */,
+				937125BC30C8EADB00C66A7F /* SafariWebExtensionHandler.swift */,
+				937125BE30C8EADB00C66A7F /* Info.plist */,
+			);
+			path = "RecordScreen Extension";
+			sourceTree = "<group>";
+		};
+		937125C830C8EADB00C66A7F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				937125C930C8EADB00C66A7F /* background.js */,
+				937125CA30C8EADB00C66A7F /* icons */,
+				937125CB30C8EADB00C66A7F /* manifest.json */,
+				937125CC30C8EADB00C66A7F /* lib */,
+				937125CD30C8EADB00C66A7F /* pages */,
+				937125CE30C8EADB00C66A7F /* agent.js */,
+			);
+			name = Resources;
+			path = "RecordScreen Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9371259B30C8EAD900C66A7F /* RecordScreen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 937125C530C8EADB00C66A7F /* Build configuration list for PBXNativeTarget "RecordScreen" */;
+			buildPhases = (
+				9371259830C8EAD900C66A7F /* Sources */,
+				9371259930C8EAD900C66A7F /* Frameworks */,
+				9371259A30C8EAD900C66A7F /* Resources */,
+				937125C430C8EADB00C66A7F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				937125BA30C8EADB00C66A7F /* PBXTargetDependency */,
+			);
+			name = RecordScreen;
+			packageProductDependencies = (
+			);
+			productName = RecordScreen;
+			productReference = 9371259C30C8EAD900C66A7F /* RecordScreen.app */;
+			productType = "com.apple.product-type.application";
+		};
+		937125B630C8EADB00C66A7F /* RecordScreen Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 937125C130C8EADB00C66A7F /* Build configuration list for PBXNativeTarget "RecordScreen Extension" */;
+			buildPhases = (
+				937125B330C8EADB00C66A7F /* Sources */,
+				937125B430C8EADB00C66A7F /* Frameworks */,
+				937125B530C8EADB00C66A7F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RecordScreen Extension";
+			packageProductDependencies = (
+			);
+			productName = "RecordScreen Extension";
+			productReference = 937125B730C8EADB00C66A7F /* RecordScreen Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9371259430C8EAD900C66A7F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					9371259B30C8EAD900C66A7F = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					937125B630C8EADB00C66A7F = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = 9371259730C8EAD900C66A7F /* Build configuration list for PBXProject "RecordScreen" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9371259330C8EAD900C66A7F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9371259D30C8EAD900C66A7F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9371259B30C8EAD900C66A7F /* RecordScreen */,
+				937125B630C8EADB00C66A7F /* RecordScreen Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9371259A30C8EAD900C66A7F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				937125A630C8EAD900C66A7F /* Icon.png in Resources */,
+				937125AF30C8EAD900C66A7F /* Main.storyboard in Resources */,
+				937125AA30C8EAD900C66A7F /* Script.js in Resources */,
+				937125A430C8EAD900C66A7F /* Main.html in Resources */,
+				937125B130C8EADA00C66A7F /* Assets.xcassets in Resources */,
+				937125A830C8EAD900C66A7F /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		937125B530C8EADB00C66A7F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				937125CF30C8EADB00C66A7F /* background.js in Resources */,
+				937125D330C8EADB00C66A7F /* pages in Resources */,
+				937125D430C8EADB00C66A7F /* agent.js in Resources */,
+				937125D130C8EADB00C66A7F /* manifest.json in Resources */,
+				937125D230C8EADB00C66A7F /* lib in Resources */,
+				937125D030C8EADB00C66A7F /* icons in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9371259830C8EAD900C66A7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				937125AC30C8EAD900C66A7F /* ViewController.swift in Sources */,
+				937125A030C8EAD900C66A7F /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		937125B330C8EADB00C66A7F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				937125BD30C8EADB00C66A7F /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		937125BA30C8EADB00C66A7F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 937125B630C8EADB00C66A7F /* RecordScreen Extension */;
+			targetProxy = 937125B930C8EADB00C66A7F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		937125A230C8EAD900C66A7F /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				937125A330C8EAD900C66A7F /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		937125AD30C8EAD900C66A7F /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				937125AE30C8EAD900C66A7F /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		937125BF30C8EADB00C66A7F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		937125C030C8EADB00C66A7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		937125C230C8EADB00C66A7F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RecordScreen Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RecordScreen Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.RecordScreen.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		937125C330C8EADB00C66A7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "RecordScreen Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "RecordScreen Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.RecordScreen.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		937125C630C8EADB00C66A7F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RecordScreen/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RecordScreen;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.RecordScreen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		937125C730C8EADB00C66A7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RecordScreen/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RecordScreen;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.RecordScreen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9371259730C8EAD900C66A7F /* Build configuration list for PBXProject "RecordScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				937125BF30C8EADB00C66A7F /* Debug */,
+				937125C030C8EADB00C66A7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		937125C130C8EADB00C66A7F /* Build configuration list for PBXNativeTarget "RecordScreen Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				937125C230C8EADB00C66A7F /* Debug */,
+				937125C330C8EADB00C66A7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		937125C530C8EADB00C66A7F /* Build configuration list for PBXNativeTarget "RecordScreen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				937125C630C8EADB00C66A7F /* Debug */,
+				937125C730C8EADB00C66A7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9371259430C8EAD900C66A7F /* Project object */;
+}

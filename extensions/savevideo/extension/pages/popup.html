@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SaveVideo</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>SaveVideo</h1>
+    <div class="actions">
+      <button class="btn icon" id="downloads" title="Downloads" aria-label="Downloads" data-icon="history"></button>
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <section id="jobs" aria-label="Downloads in progress" hidden></section>
+
+  <div class="notice" id="notice" hidden>
+    <span class="ni" data-icon="info"></span>
+    <div class="nt"><p id="noticeText"></p><button class="btn primary" id="noticeBtn" hidden></button></div>
+  </div>
+
+  <main id="list" aria-label="Media on this page"></main>
+
+  <div class="empty" id="empty" hidden>
+    <div class="ill" data-icon="video"></div>
+    <p class="big">No videos found on this page yet</p>
+    <p class="muted">Start playing the video, then open SaveVideo again. If it was already playing before SaveVideo was installed, reload the page.</p>
+  </div>
+
+  <div class="menu" id="itemMenu" role="menu">
+    <button class="item" role="menuitem" data-act="rename" data-icon="edit">Rename</button>
+    <button class="item" role="menuitem" data-act="subs" data-icon="subs">Download subtitles</button>
+    <button class="item" role="menuitem" data-act="later" data-icon="bookmark">Save for later</button>
+    <button class="item" role="menuitem" data-act="copy" data-icon="link">Copy link</button>
+    <button class="item" role="menuitem" data-act="open" data-icon="play">Open in new tab</button>
+    <div class="sep"></div>
+    <button class="item" role="menuitem" data-act="hide" data-icon="hide">Hide from list</button>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

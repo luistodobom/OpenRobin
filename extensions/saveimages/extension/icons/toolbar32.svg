@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="COLOR">
+  <!-- Toolbar glyph for 2x screens: a picture frame with a download arrow. -->
+  <path d="M17 23H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9" fill="none" stroke="COLOR" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17" cy="11" r="2.5"/>
+  <path d="M7.5 20.5 12.5 13l4.5 7.5z"/>
+  <path d="M25 18.5v9m0 0-4-4m4 4 4-4" fill="none" stroke="COLOR" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

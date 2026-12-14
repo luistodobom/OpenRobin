@@ -1,0 +1,617 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		933904F230C90C6B00D072D6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933904F130C90C6B00D072D6 /* AppDelegate.swift */; };
+		933904F630C90C6B00D072D6 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 933904F430C90C6B00D072D6 /* Main.html */; };
+		933904F830C90C6B00D072D6 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 933904F730C90C6B00D072D6 /* Icon.png */; };
+		933904FA30C90C6B00D072D6 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 933904F930C90C6B00D072D6 /* Style.css */; };
+		933904FC30C90C6B00D072D6 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 933904FB30C90C6B00D072D6 /* Script.js */; };
+		933904FE30C90C6B00D072D6 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933904FD30C90C6B00D072D6 /* ViewController.swift */; };
+		9339050130C90C6B00D072D6 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 933904FF30C90C6B00D072D6 /* Main.storyboard */; };
+		9339050330C90C6F00D072D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9339050230C90C6F00D072D6 /* Assets.xcassets */; };
+		9339050A30C90C6F00D072D6 /* PlaySpeed Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9339050930C90C6F00D072D6 /* PlaySpeed Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9339050F30C90C6F00D072D6 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9339050E30C90C6F00D072D6 /* SafariWebExtensionHandler.swift */; };
+		9339052130C90C7100D072D6 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 9339051B30C90C7000D072D6 /* background.js */; };
+		9339052230C90C7100D072D6 /* content in Resources */ = {isa = PBXBuildFile; fileRef = 9339051C30C90C7000D072D6 /* content */; };
+		9339052330C90C7100D072D6 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 9339051D30C90C7000D072D6 /* icons */; };
+		9339052430C90C7100D072D6 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9339051E30C90C7000D072D6 /* manifest.json */; };
+		9339052530C90C7100D072D6 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 9339051F30C90C7000D072D6 /* lib */; };
+		9339052630C90C7100D072D6 /* pages in Resources */ = {isa = PBXBuildFile; fileRef = 9339052030C90C7000D072D6 /* pages */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9339050B30C90C6F00D072D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 933904E630C90C6B00D072D6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9339050830C90C6F00D072D6;
+			remoteInfo = "PlaySpeed Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9339051630C90C6F00D072D6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9339050A30C90C6F00D072D6 /* PlaySpeed Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		933904EE30C90C6B00D072D6 /* PlaySpeed.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PlaySpeed.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		933904F130C90C6B00D072D6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		933904F530C90C6B00D072D6 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		933904F730C90C6B00D072D6 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		933904F930C90C6B00D072D6 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		933904FB30C90C6B00D072D6 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		933904FD30C90C6B00D072D6 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		9339050030C90C6B00D072D6 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		9339050230C90C6F00D072D6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9339050430C90C6F00D072D6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9339050930C90C6F00D072D6 /* PlaySpeed Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "PlaySpeed Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9339050E30C90C6F00D072D6 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		9339051030C90C6F00D072D6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9339051B30C90C7000D072D6 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../dist/safari/background.js; sourceTree = "<group>"; };
+		9339051C30C90C7000D072D6 /* content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = content; path = ../../../dist/safari/content; sourceTree = "<group>"; };
+		9339051D30C90C7000D072D6 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../dist/safari/icons; sourceTree = "<group>"; };
+		9339051E30C90C7000D072D6 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../dist/safari/manifest.json; sourceTree = "<group>"; };
+		9339051F30C90C7000D072D6 /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../../../dist/safari/lib; sourceTree = "<group>"; };
+		9339052030C90C7000D072D6 /* pages */ = {isa = PBXFileReference; lastKnownFileType = folder; name = pages; path = ../../../dist/safari/pages; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		933904EB30C90C6B00D072D6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9339050630C90C6F00D072D6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		933904E530C90C6B00D072D6 = {
+			isa = PBXGroup;
+			children = (
+				933904F030C90C6B00D072D6 /* PlaySpeed */,
+				9339050D30C90C6F00D072D6 /* PlaySpeed Extension */,
+				933904EF30C90C6B00D072D6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		933904EF30C90C6B00D072D6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				933904EE30C90C6B00D072D6 /* PlaySpeed.app */,
+				9339050930C90C6F00D072D6 /* PlaySpeed Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		933904F030C90C6B00D072D6 /* PlaySpeed */ = {
+			isa = PBXGroup;
+			children = (
+				933904F130C90C6B00D072D6 /* AppDelegate.swift */,
+				933904FD30C90C6B00D072D6 /* ViewController.swift */,
+				933904FF30C90C6B00D072D6 /* Main.storyboard */,
+				9339050230C90C6F00D072D6 /* Assets.xcassets */,
+				9339050430C90C6F00D072D6 /* Info.plist */,
+				933904F330C90C6B00D072D6 /* Resources */,
+			);
+			path = PlaySpeed;
+			sourceTree = "<group>";
+		};
+		933904F330C90C6B00D072D6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				933904F430C90C6B00D072D6 /* Main.html */,
+				933904F730C90C6B00D072D6 /* Icon.png */,
+				933904F930C90C6B00D072D6 /* Style.css */,
+				933904FB30C90C6B00D072D6 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9339050D30C90C6F00D072D6 /* PlaySpeed Extension */ = {
+			isa = PBXGroup;
+			children = (
+				9339051A30C90C7000D072D6 /* Resources */,
+				9339050E30C90C6F00D072D6 /* SafariWebExtensionHandler.swift */,
+				9339051030C90C6F00D072D6 /* Info.plist */,
+			);
+			path = "PlaySpeed Extension";
+			sourceTree = "<group>";
+		};
+		9339051A30C90C7000D072D6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9339051B30C90C7000D072D6 /* background.js */,
+				9339051C30C90C7000D072D6 /* content */,
+				9339051D30C90C7000D072D6 /* icons */,
+				9339051E30C90C7000D072D6 /* manifest.json */,
+				9339051F30C90C7000D072D6 /* lib */,
+				9339052030C90C7000D072D6 /* pages */,
+			);
+			name = Resources;
+			path = "PlaySpeed Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		933904ED30C90C6B00D072D6 /* PlaySpeed */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9339051730C90C6F00D072D6 /* Build configuration list for PBXNativeTarget "PlaySpeed" */;
+			buildPhases = (
+				933904EA30C90C6B00D072D6 /* Sources */,
+				933904EB30C90C6B00D072D6 /* Frameworks */,
+				933904EC30C90C6B00D072D6 /* Resources */,
+				9339051630C90C6F00D072D6 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9339050C30C90C6F00D072D6 /* PBXTargetDependency */,
+			);
+			name = PlaySpeed;
+			packageProductDependencies = (
+			);
+			productName = PlaySpeed;
+			productReference = 933904EE30C90C6B00D072D6 /* PlaySpeed.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9339050830C90C6F00D072D6 /* PlaySpeed Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9339051330C90C6F00D072D6 /* Build configuration list for PBXNativeTarget "PlaySpeed Extension" */;
+			buildPhases = (
+				9339050530C90C6F00D072D6 /* Sources */,
+				9339050630C90C6F00D072D6 /* Frameworks */,
+				9339050730C90C6F00D072D6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "PlaySpeed Extension";
+			packageProductDependencies = (
+			);
+			productName = "PlaySpeed Extension";
+			productReference = 9339050930C90C6F00D072D6 /* PlaySpeed Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		933904E630C90C6B00D072D6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					933904ED30C90C6B00D072D6 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					9339050830C90C6F00D072D6 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+				};
+			};
+			buildConfigurationList = 933904E930C90C6B00D072D6 /* Build configuration list for PBXProject "PlaySpeed" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 933904E530C90C6B00D072D6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 933904EF30C90C6B00D072D6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				933904ED30C90C6B00D072D6 /* PlaySpeed */,
+				9339050830C90C6F00D072D6 /* PlaySpeed Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		933904EC30C90C6B00D072D6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				933904F830C90C6B00D072D6 /* Icon.png in Resources */,
+				9339050130C90C6B00D072D6 /* Main.storyboard in Resources */,
+				933904FC30C90C6B00D072D6 /* Script.js in Resources */,
+				933904F630C90C6B00D072D6 /* Main.html in Resources */,
+				9339050330C90C6F00D072D6 /* Assets.xcassets in Resources */,
+				933904FA30C90C6B00D072D6 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9339050730C90C6F00D072D6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9339052430C90C7100D072D6 /* manifest.json in Resources */,
+				9339052530C90C7100D072D6 /* lib in Resources */,
+				9339052330C90C7100D072D6 /* icons in Resources */,
+				9339052630C90C7100D072D6 /* pages in Resources */,
+				9339052230C90C7100D072D6 /* content in Resources */,
+				9339052130C90C7100D072D6 /* background.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		933904EA30C90C6B00D072D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				933904FE30C90C6B00D072D6 /* ViewController.swift in Sources */,
+				933904F230C90C6B00D072D6 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9339050530C90C6F00D072D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9339050F30C90C6F00D072D6 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9339050C30C90C6F00D072D6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9339050830C90C6F00D072D6 /* PlaySpeed Extension */;
+			targetProxy = 9339050B30C90C6F00D072D6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		933904F430C90C6B00D072D6 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				933904F530C90C6B00D072D6 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		933904FF30C90C6B00D072D6 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9339050030C90C6B00D072D6 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		9339051130C90C6F00D072D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		9339051230C90C6F00D072D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		9339051430C90C6F00D072D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PlaySpeed Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PlaySpeed Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PlaySpeed.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9339051530C90C6F00D072D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PlaySpeed Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PlaySpeed Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PlaySpeed.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9339051830C90C6F00D072D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlaySpeed/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PlaySpeed;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PlaySpeed;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9339051930C90C6F00D072D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlaySpeed/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PlaySpeed;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.luistodobom.PlaySpeed;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		933904E930C90C6B00D072D6 /* Build configuration list for PBXProject "PlaySpeed" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9339051130C90C6F00D072D6 /* Debug */,
+				9339051230C90C6F00D072D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9339051330C90C6F00D072D6 /* Build configuration list for PBXNativeTarget "PlaySpeed Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9339051430C90C6F00D072D6 /* Debug */,
+				9339051530C90C6F00D072D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9339051730C90C6F00D072D6 /* Build configuration list for PBXNativeTarget "PlaySpeed" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9339051830C90C6F00D072D6 /* Debug */,
+				9339051930C90C6F00D072D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 933904E630C90C6B00D072D6 /* Project object */;
+}

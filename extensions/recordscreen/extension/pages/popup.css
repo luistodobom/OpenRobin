@@ -1,0 +1,51 @@
+/* Toolbar popup, laid out like Chrome's own bubbles/app menu: a title row, menu-style rows
+   with icons, toggles, then one primary action. */
+body { width: 340px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 16px; min-height: 48px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 500; }
+header .actions { display: flex; }
+
+.list { display: flex; flex-direction: column; }
+.row {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 40px; padding: 8px 16px;
+  border: 0; background: transparent; color: var(--text); font: 13px var(--font); text-align: left; cursor: pointer;
+}
+button.row:hover, label.row:hover { background: var(--hover); }
+button.row:active { background: var(--pressed); }
+.row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.row .ri { display: grid; place-items: center; color: var(--text-2); }
+.row .rt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.row b { font-weight: 400; font-size: 13px; }
+.row small { color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.row:has(.switch input:focus-visible) { background: var(--hover); }
+.row.sub { cursor: default; padding: 0 16px 8px 52px; min-height: 0; }
+.row.sub:hover { background: transparent; }
+.row.sub select { width: 100%; height: 32px; }
+.src .tick { color: var(--accent); visibility: hidden; display: grid; }
+.src[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-soft-text); }
+.src[aria-checked="true"] .ri, .src[aria-checked="true"] small { color: inherit; }
+.src[aria-checked="true"] .tick { visibility: visible; color: inherit; }
+.src[aria-checked="true"]:hover { background: linear-gradient(var(--hover), var(--hover)) var(--accent-soft); }
+.sep { height: 1px; background: var(--border); margin: 8px 0; }
+.opts .row { min-height: 44px; }
+
+.start { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 16px 4px; }
+.btn.big { height: 40px; border-radius: 20px; font-size: 14px; }
+.btn.big svg.i { color: inherit; }
+.start .kbd { text-align: center; }
+.start .kbd:empty { display: none; }
+
+#busy, #error { display: flex; flex-direction: column; align-items: center; padding: 16px 16px 20px; text-align: center; }
+#busy[hidden], #error[hidden], #idle[hidden] { display: none; }
+#idle { padding-bottom: 4px; }
+.state { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-2); }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #d93025; animation: blink 1.2s steps(1) infinite; }
+.paused .rec-dot { background: var(--outline); animation: none; }
+@keyframes blink { 50% { opacity: .35; } }
+.clock { font-size: 44px; font-weight: 400; font-variant-numeric: tabular-nums; margin: 4px 0 2px; letter-spacing: -.5px; }
+.hint { margin: 0; font-size: 12px; }
+.stop-actions { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+.err-icon { color: var(--danger); }
+.err-icon svg.i { width: 32px; height: 32px; }
+#errMsg { color: var(--text-2); margin: 8px 0 16px; }
+.err-actions { display: flex; gap: 8px; justify-content: center; }

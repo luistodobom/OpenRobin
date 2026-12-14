@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit image · SaveImages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="title"><span class="logo" data-icon="logo"></span><div><b id="name">Edit image</b><small id="dims"></small></div></div>
+    <div class="tools" role="toolbar" aria-label="Edit">
+      <button class="btn icon" id="rotL" title="Rotate left" aria-label="Rotate left" data-icon="rotateLeft"></button>
+      <button class="btn icon" id="rotR" title="Rotate right" aria-label="Rotate right" data-icon="rotateRight"></button>
+      <button class="btn icon" id="flipH" title="Flip horizontally" aria-label="Flip horizontally" data-icon="flipH"></button>
+      <button class="btn icon" id="flipV" title="Flip vertically" aria-label="Flip vertically" data-icon="flipV"></button>
+      <button class="btn" id="crop" data-icon="crop" aria-pressed="false">Crop</button>
+      <button class="btn ghost" id="reset">Reset</button>
+    </div>
+    <div class="right">
+      <button class="btn icon" id="search" title="Search image" aria-label="Search image" data-icon="lens"></button>
+      <button class="btn icon" id="copy" title="Copy image" aria-label="Copy image" data-icon="copy"></button>
+    </div>
+  </header>
+  <div class="body">
+    <main class="stage" id="stage">
+      <div class="canvas-wrap" id="wrap" hidden>
+        <canvas id="view"></canvas>
+        <div class="crop" id="cropBox" hidden><span class="dim"></span><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+      </div>
+      <div class="state" id="state">
+        <div class="ill" id="stateIcon"><div class="spinner"></div></div>
+        <p id="stateTitle">Opening image…</p>
+        <p class="small muted" id="stateText"></p>
+        <button class="btn primary" id="allow" hidden></button>
+      </div>
+    </main>
+    <aside class="side" aria-label="Save options">
+      <h2>Save image</h2>
+      <div class="field"><span>Format</span>
+        <select class="input" id="format"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
+      </div>
+      <div class="field" id="qualityRow"><span>Quality <output id="qOut"></output></span>
+        <input type="range" id="quality" min="0.5" max="1" step="0.01">
+      </div>
+      <div class="field"><span>Size</span>
+        <div class="size">
+          <label><input class="input" type="number" id="outW" min="1" aria-label="Width"><small>Width</small></label>
+          <button class="btn icon" id="lock" title="Keep proportions" aria-label="Keep proportions" aria-pressed="true" data-icon="link"></button>
+          <label><input class="input" type="number" id="outH" min="1" aria-label="Height"><small>Height</small></label>
+        </div>
+        <div class="scales" role="group" aria-label="Scale"><button data-s="0.25">25%</button><button data-s="0.5">50%</button><button data-s="0.75">75%</button><button data-s="1">100%</button><button data-s="2">200%</button></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="actions"><button class="btn primary" id="save" data-icon="download" disabled>Save</button></div>
+    </aside>
+  </div>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

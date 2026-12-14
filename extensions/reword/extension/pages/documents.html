@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Documents · ReWord</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="files.css">
+<link rel="stylesheet" href="documents.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="documents.html"><span class="logo" data-icon="logo"></span>Documents</a>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="ReWord">
+      <a class="nav-item" href="options.html" data-icon="settings">Settings</a>
+      <a class="nav-item on" href="documents.html" aria-current="page" data-icon="doc">Documents</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/reword" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <div class="sec-head"><h2 class="sec-title">Translate documents</h2></div>
+
+      <section class="card opts" aria-label="Translation options">
+        <label class="opt"><span>From</span><select class="input" id="from"><option value="">Detect automatically</option></select></label>
+        <span class="arrow" aria-hidden="true">→</span>
+        <label class="opt"><span>To</span><select class="input" id="to"></select></label>
+        <label class="opt"><span>Output</span><select class="input" id="mode"><option value="replace">Translation only</option><option value="bilingual">Bilingual</option></select></label>
+      </section>
+
+      <section class="drop" id="drop" aria-label="Choose documents to translate">
+        <div class="ill" data-icon="upload"></div>
+        <p class="drop-title" id="dropTitle">Drop documents here</p>
+        <button class="btn primary" id="choose" data-icon="doc"> Choose files</button>
+        <p class="muted small formats">PDF, Word, PowerPoint, Excel, OpenDocument, EPUB, HTML, Markdown, subtitles (SRT, VTT), CSV and text</p>
+        <input type="file" id="file" multiple hidden>
+      </section>
+      <p class="muted small privacy" data-icon="lock">Documents are translated on this device. They are never uploaded.</p>
+
+      <div class="sec-head" id="jobsHead" hidden><h2 class="sec-title">Translations</h2><button class="btn ghost" id="clear">Clear list</button></div>
+      <div class="jobs" id="jobs" role="list"></div>
+    </main>
+  </div>
+  <div class="drag-veil" id="veil" hidden><div><span data-icon="upload"></span>Drop to translate</div></div>
+  <script type="module" src="documents.js"></script>
+</body>
+</html>

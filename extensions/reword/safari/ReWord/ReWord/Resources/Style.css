@@ -1,0 +1,85 @@
+* {
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    cursor: default;
+}
+
+:root {
+    color-scheme: light dark;
+
+    --spacing: 14px;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: var(--spacing);
+    margin: 0 calc(var(--spacing) * 3);
+    height: 100%;
+
+    font: -apple-system-short-body;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font: 600 20px -apple-system, system-ui;
+}
+
+p {
+    margin: 0;
+}
+
+.about {
+    color: -apple-system-secondary-label;
+}
+
+.model {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: -apple-system-tertiary-label;
+}
+
+.model[data-state="ready"] .dot {
+    background: -apple-system-green;
+}
+
+.model[data-state="modelNotReady"] .dot {
+    background: -apple-system-orange;
+}
+
+.model[data-state="appleIntelligenceNotEnabled"] .dot,
+.model[data-state="deviceNotEligible"] .dot {
+    background: -apple-system-red;
+}
+
+body:not(.state-on, .state-off) :is(.state-on, .state-off) {
+    display: none;
+}
+
+body.state-on :is(.state-off, .state-unknown) {
+    display: none;
+}
+
+body.state-off :is(.state-on, .state-unknown) {
+    display: none;
+}
+
+button {
+    font-size: 1em;
+}

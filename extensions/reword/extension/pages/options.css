@@ -1,0 +1,47 @@
+/* Settings sections modelled on chrome://settings: a heading on the page background,
+   then a card of rows separated by hairlines; controls are right-aligned. */
+section.settings { margin-bottom: 24px; }
+section.settings .sec-head { margin: 16px 0 4px; min-height: 0; flex-direction: column; align-items: flex-start; }
+section.settings .sec-head p { margin: 2px 0 0; color: var(--text-2); font-size: 12px; }
+section.settings .card { margin-top: 8px; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 48px; padding: 12px 20px;
+}
+.row + .row { border-top: 1px solid var(--border); }
+label.row:has(.switch) { cursor: pointer; }
+.row .lbl { flex: 1; min-width: 0; }
+.row .lbl b { display: block; font-weight: 400; }
+.row .lbl small { display: block; color: var(--text-2); font-size: 12px; line-height: 1.5; margin-top: 2px; }
+.row .ctl { flex: none; display: flex; align-items: center; gap: 12px; }
+.row .ctl select.input { width: 200px; }
+.row .ctl input[type=text].input { width: 240px; }
+.row .ctl input[type=number].input { width: 120px; }
+.row.disabled .lbl, .row.disabled .ctl { opacity: .38; }
+.row.disabled { pointer-events: none; }
+code { font: 12px var(--mono); background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+.foot { margin: 24px 0 0; font-size: 12px; }
+@media (max-width: 600px) {
+  .row { flex-wrap: wrap; }
+  .row .ctl select.input, .row .ctl input[type=text].input { width: 100%; }
+  .row .ctl:has(select, input[type=text]) { width: 100%; }
+}
+
+/* model card */
+.model { display: flex; gap: 16px; align-items: flex-start; }
+.model .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-text); display: grid; place-items: center; flex: none; }
+.model .ico.bad { background: var(--surface-2); color: var(--text-2); }
+.model .lbl b { font-weight: 500; }
+.progress { height: 4px; border-radius: 2px; background: var(--surface-3); overflow: hidden; margin-top: 8px; width: 240px; max-width: 100%; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.state .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--outline); }
+.state.ok .dot { background: #1e8e3e; }
+/* word lists */
+.words { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px; }
+.words:empty::before { content: attr(data-empty); color: var(--text-2); }
+.word { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 4px 0 10px; border-radius: 8px; border: 1px solid var(--border-strong); font-size: 13px; }
+.word button { width: 22px; height: 22px; border: 0; border-radius: 50%; background: transparent; color: var(--text-2); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.word button:hover { background: var(--hover); }
+.word button svg.i { width: 14px; height: 14px; }
+.addrow { display: flex; gap: 8px; }

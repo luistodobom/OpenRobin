@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="COLOR">
+  <!-- Toolbar glyph for 2x screens: a play triangle with speed lines. -->
+  <path d="M12 5.8v20.4a1.3 1.3 0 0 0 2 1.1l15.6-10.2a1.3 1.3 0 0 0 0-2.2L14 4.7a1.3 1.3 0 0 0-2 1.1z"/>
+  <path d="M3.5 11h5M1.5 16h7M3.5 21h5" fill="none" stroke="COLOR" stroke-width="3" stroke-linecap="round"/>
+</svg>

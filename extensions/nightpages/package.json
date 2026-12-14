@@ -1,0 +1,31 @@
+{
+  "name": "nightpages",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs chrome firefox --zip",
+    "safari": "node scripts/build.mjs safari && xcodebuild -project safari/NightPages/NightPages.xcodeproj -scheme NightPages -configuration Release -derivedDataPath dist/safari-build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build && open dist/safari-build/Build/Products/Release/NightPages.app",
+    "icons": "node scripts/icons.mjs",
+    "test": "node test/run.mjs",
+    "test:firefox": "node test/firefox.mjs",
+    "screenshots": "node scripts/store-screenshots.mjs",
+    "video": "node scripts/demo-video/assets.mjs && node scripts/demo-video/render.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luistodobom/OpenRobin.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/luistodobom/OpenRobin/issues"
+  },
+  "homepage": "https://github.com/luistodobom/OpenRobin/tree/main/extensions/nightpages#readme",
+  "description": "Open-source dark mode for every website, for Chrome, Firefox and Safari",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "type": "module",
+  "private": true
+}

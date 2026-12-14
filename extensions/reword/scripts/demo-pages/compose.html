@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>New message</title>
+<meta name="color-scheme" content="light dark">
+<!-- A neutral mail-compose page for the store screenshots and demo video (no real product). -->
+<style>
+  :root { --bg: #f6f8fc; --card: #fff; --text: #1f1f1f; --muted: #5f6368; --line: #e3e6ea; --accent: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1f1f1f; --card: #2b2c2f; --text: #e3e3e3; --muted: #a8abaf; --line: #3c3d40; --accent: #a8c7fa; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; height: 100vh; display: flex; }
+  nav { width: 240px; padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+  nav .compose { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; margin-bottom: 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 16%, var(--card)); font-weight: 500; width: fit-content; }
+  nav a { display: flex; justify-content: space-between; padding: 6px 16px; border-radius: 16px; color: var(--text); text-decoration: none; }
+  nav a.on { background: color-mix(in srgb, var(--accent) 20%, transparent); font-weight: 600; }
+  main { flex: 1; padding: 16px 24px 16px 8px; display: flex; }
+  .sheet { flex: 1; background: var(--card); border-radius: 16px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.08); overflow: hidden; }
+  .head { padding: 12px 20px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); font-weight: 500; }
+  .row { display: flex; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .row b { color: var(--text); font-weight: 400; }
+  #body { flex: 1; padding: 16px 20px; outline: none; font-size: 15px; line-height: 1.6; }
+  #body p { margin: 0; }
+  .foot { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+  .send { background: var(--accent); color: var(--card); border-radius: 18px; padding: 8px 24px; font-weight: 600; }
+  .foot span { color: var(--muted); }
+</style></head>
+<body>
+<nav>
+  <div class="compose">✎ Compose</div>
+  <a class="on" href="#">Inbox <span>12</span></a><a href="#">Starred</a><a href="#">Sent</a><a href="#">Drafts <span>1</span></a>
+</nav>
+<main><div class="sheet">
+  <div class="head">New message</div>
+  <div class="row">To <b>Sam Rivera</b></div>
+  <div class="row">Subject <b>Thursday’s workshop</b></div>
+  <div id="body" contenteditable="true" spellcheck="false"><p><br></p></div>
+  <div class="foot"><div class="send">Send</div><span>A</span><span>📎</span><span>🔗</span></div>
+</div></main>
+</body></html>

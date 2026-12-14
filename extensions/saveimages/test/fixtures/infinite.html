@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lazy feed fixture</title>
+<style>body{margin:0;font:16px system-ui}.item{height:420px;padding:10px}.item img{width:400px;height:267px;background:#eee}</style></head>
+<body>
+<div id="feed"></div>
+<script>
+  // Images load only when scrolled near (IntersectionObserver), like real feeds.
+  const feed = document.getElementById('feed');
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement('div'); d.className = 'item';
+    const img = document.createElement('img'); img.alt = 'feed ' + i; img.dataset.later = `img/hero-400.jpg?feed=${i}`;
+    d.append(img, document.createTextNode('Post ' + i)); feed.appendChild(d);
+  }
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && e.target.dataset.later) { e.target.src = e.target.dataset.later; delete e.target.dataset.later; } });
+  feed.querySelectorAll('img').forEach(i => io.observe(i));
+</script>
+</body></html>

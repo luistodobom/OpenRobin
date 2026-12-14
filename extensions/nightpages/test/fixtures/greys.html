@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Grey surfaces</title>
+<style>
+  /* Neighbouring greys that a reader tells apart on the light page must stay apart in the dark. */
+  :root { --page: #ffffff; --s1: #f6f8fa; --s2: #eaecf0; --s3: #d8dee4; --line: #d0d7de; --rgb: 240, 240, 240; --shadow: 0 1px 4px rgba(0,0,0,.3); }
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: var(--page); color: #1f2328; }
+  section { padding: 12px 20px; } section > div { display: inline-block; width: 150px; padding: 14px; margin: 4px; }
+  .v1 { background: var(--s1); } .v2 { background: var(--s2); } .v3 { background: var(--s3); } .v4 { background: rgb(var(--rgb)); }
+  .h1 { background: #f5f5f5; } .h2 { background: #eeeeee; } .h3 { background: #dddddd; } .h4 { background: #cccccc; }
+  .t1 { background: rgba(0,0,0,.04); } .t2 { background: rgba(0,0,0,.08); } .t3 { background: rgba(31,35,40,.15); }
+  .wrap { background: #f0f2f5; } .wrap > div { background: #fff; box-shadow: var(--shadow); }
+  .dark { background: #222; color: #eee; } .dark > div { background: #333; } .dark > .d2 { background: #111; }
+  table { border-collapse: collapse; margin: 8px 24px; } td { border: 1px solid var(--line); padding: 6px 20px; } tr:nth-child(even) { background: #f7f7f7; }
+  .clip { background: linear-gradient(90deg, #0a2a43, #1d4f73); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 8px 24px; }
+  .muted { color: #6e7781; }
+</style><!-- Sheets that don't apply on screen at this width must stay that way in their dark copies. -->
+<style media="print">body { background: #ccc; }</style>
+<style media="(max-width: 200px)">body { background: #bbb; }</style>
+</head><body>
+<section><div class="v1">var #f6f8fa <span class="muted">muted</span></div><div class="v2">var #eaecf0 <span class="muted">muted</span></div><div class="v3">var #d8dee4</div><div class="v4">rgb triplet 240</div></section>
+<section><div class="h1">#f5f5f5</div><div class="h2">#eee <span class="muted">muted</span></div><div class="h3">#ddd</div><div class="h4">#ccc</div></section>
+<section><div class="t1">black 4%</div><div class="t2">black 8%</div><div class="t3">ink 15%</div></section>
+<section class="wrap"><div>White card on grey</div><div>White card on grey</div></section>
+<h2 class="clip" id="clip">Gradient-filled headline</h2>
+<table><tr><td>Row one</td><td>1</td></tr><tr><td>Row two (striped)</td><td>2</td></tr><tr><td>Row three</td><td>3</td></tr><tr><td>Row four (striped)</td><td>4</td></tr></table>
+<section class="dark">Dark footer on a light page <div>#333 panel</div><div class="d2">#111 panel</div></section>
+</body></html>

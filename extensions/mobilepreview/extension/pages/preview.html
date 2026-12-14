@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MobilePreview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../icons/icon32.png">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="pv-bar" id="bar">
+    <div class="nav">
+      <button class="btn icon" id="back" title="Back" aria-label="Back" data-icon="back"></button>
+      <button class="btn icon" id="forward" title="Forward" aria-label="Forward" data-icon="forward"></button>
+      <button class="btn icon" id="reload" title="Reload" aria-label="Reload" data-icon="reload"></button>
+    </div>
+    <form class="omnibox" id="omnibox" autocomplete="off">
+      <span class="lead" id="lead" data-icon="globe"></span>
+      <input id="url" type="text" spellcheck="false" placeholder="Enter a web address, e.g. localhost:3000" aria-label="Address">
+    </form>
+    <div class="tools">
+      <button class="btn" id="addBtn" aria-haspopup="menu" title="Add a device"><span data-icon="add"></span><span class="lbl">Device</span></button>
+      <button class="btn icon" id="syncBtn" aria-pressed="true" title="Scroll and navigate all devices together" data-icon="sync"></button>
+      <select class="input zoom" id="zoom" aria-label="Zoom" title="Zoom">
+        <option value="fit">Fit</option>
+        <option value="0.25">25%</option>
+        <option value="0.33">33%</option>
+        <option value="0.5">50%</option>
+        <option value="0.67">67%</option>
+        <option value="0.75">75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+      </select>
+      <button class="btn icon" id="displayBtn" aria-haspopup="menu" title="Display" data-icon="display"></button>
+      <button class="btn icon" id="shotAllBtn" aria-haspopup="menu" title="Screenshot" data-icon="camera"></button>
+      <button class="btn icon" id="moreBtn" aria-haspopup="menu" title="More" data-icon="more"></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="devices" id="devices"></div>
+  </main>
+
+  <section class="perm" id="perm" hidden>
+    <div class="card perm-card">
+      <div class="perm-ill" data-icon="devices"></div>
+      <h1>Allow MobilePreview to show websites</h1>
+      <p>To display a site inside a device frame with that device’s user agent and touch, MobilePreview needs access to the sites you preview. It only acts inside this preview tab, and nothing is sent anywhere.</p>
+      <button class="btn primary" id="permBtn">Allow</button>
+    </div>
+  </section>
+
+  <div class="recbar" id="recbar" hidden role="status">
+    <span class="dot"></span><span id="recTime">0:00</span><span class="muted" id="recWhat"></span>
+    <button class="btn" id="recStop"><span data-icon="stop"></span>Stop</button>
+  </div>
+  <div class="present-hint" id="presentHint" hidden>Press <b>Esc</b> to exit presentation mode</div>
+
+  <!-- Menus -->
+  <div class="menu picker" id="picker" role="menu">
+    <div class="picker-search"><div class="search"><span data-icon="search"></span><input type="search" id="pickerQ" placeholder="Search devices" aria-label="Search devices" autocomplete="off" spellcheck="false"></div></div>
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+  <div class="menu" id="displayMenu" role="menu"></div>
+  <div class="menu" id="shotMenu" role="menu"></div>
+  <div class="menu" id="moreMenu" role="menu">
+    <button class="item" data-act="present" role="menuitem"><span data-icon="present"></span>Presentation mode</button>
+    <button class="item" data-act="fullscreen" role="menuitem"><span data-icon="fullscreen"></span>Full screen</button>
+    <div class="sep"></div>
+    <button class="item" data-act="newtab" role="menuitem"><span data-icon="external"></span>Open page in a normal tab</button>
+    <button class="item" data-act="settings" role="menuitem"><span data-icon="settings"></span>Settings</button>
+  </div>
+
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

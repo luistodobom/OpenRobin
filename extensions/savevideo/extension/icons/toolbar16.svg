@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a play button over a download tray. -->
+  <path d="M5 1.5v8.5l7-4.25z" stroke="COLOR" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M1 11h2v2h10v-2h2v4H1z" shape-rendering="crispEdges"/>
+</svg>

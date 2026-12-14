@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- App icon (chrome://extensions, Web Store): a picture with a download badge on a blue tile.
+       The tile leaves transparent padding, as the Web Store icon guidelines ask. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b57d0"/>
+  <rect x="24" y="30" width="68" height="56" rx="7" fill="#fff"/>
+  <circle cx="74" cy="46" r="7" fill="#7cacf8"/>
+  <path d="M32 78 50 53l13 17 7-8 14 16z" fill="#0b57d0"/>
+  <circle cx="88" cy="86" r="21" fill="#fff" stroke="#0b57d0" stroke-width="6"/>
+  <path d="M88 75v20M79.5 87.5 88 96l8.5-8.5" fill="none" stroke="#0b57d0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

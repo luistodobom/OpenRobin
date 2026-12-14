@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery fixture</title>
+<link rel="icon" href="img/favicon.ico">
+<meta property="og:image" content="img/hero-1600.jpg">
+<style>
+  body { font: 16px system-ui; margin: 0 auto; max-width: 900px; padding: 24px; }
+  .bg { width: 320px; height: 200px; background: url("img/background.jpg") center / cover; }
+  .pseudo::before { content: ""; display: block; width: 120px; height: 90px; background-image: url(img/anim.gif); }
+  .gradient { width: 200px; height: 60px; background: linear-gradient(red, blue); }
+  img { max-width: 100%; }
+  .spacer { height: 1400px; }
+</style>
+</head>
+<body>
+  <h1>Gallery fixture</h1>
+  <!-- responsive image: the largest srcset candidate is the original -->
+  <img id="hero" src="img/hero-400.jpg" srcset="img/hero-400.jpg 400w, img/hero-800.jpg 800w, img/hero-1600.jpg 1600w" sizes="400px" alt="Hero mountains">
+  <!-- smaller copy of the same picture elsewhere on the page -->
+  <img src="img/hero-800.jpg" width="200" alt="Hero thumb">
+  <!-- lazy image with a placeholder -->
+  <img id="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="img/lazy-photo.jpg" alt="Lazy photo">
+  <picture><source srcset="img/picture.webp" type="image/webp"><img src="img/picture.jpg" alt="Picture element"></picture>
+  <img src="img/photo.webp" alt="WebP photo">
+  <img src="img/graphic.png" alt="Logo graphic">
+  <img src="img/icon-32.png" alt="Small icon">
+  <img src="img/pixel.gif" width="1" height="1" alt="">
+  <img src="img/vector.svg" alt="Vector">
+  <img src="img/noext-image" alt="No extension">
+  <img src="{{OTHER}}/img/hero-400.jpg?cross=1" alt="Cross-origin">
+  <img src="img/wp-photo-300x200.jpg" alt="WordPress thumbnail">
+  <a href="img/wp-photo.jpg">Full size</a>
+  <img src="img/220px-Wiki_photo.jpg" alt="Wikipedia thumbnail">
+  <a href="img/Wiki_photo.jpg">Original file</a>
+  <div class="bg" id="bg"></div>
+  <div class="pseudo"></div>
+  <div class="gradient"></div>
+  <a href="img/linked-full.jpg"><img src="img/linked-thumb.jpg" alt="Linked thumb"></a>
+  <video poster="img/poster.jpg" width="360" height="240"></video>
+  <svg width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-6 5 2 8-6-4-6 4 2-8-6-5h7z"/></symbol></svg>
+  <svg id="inline" width="48" height="48" style="color:#c00" aria-label="Star"><use href="#star" fill="currentColor"/></svg>
+  <canvas id="cv" width="160" height="100"></canvas>
+  <img id="blobimg" alt="Blob image">
+  <shadow-gallery></shadow-gallery>
+  <iframe src="frame.html" width="300" height="200"></iframe>
+  <div class="spacer"></div>
+  <p>End of page</p>
+  <script>
+    const g = document.getElementById('cv').getContext('2d');
+    g.fillStyle = '#3a7'; g.fillRect(0, 0, 160, 100); g.fillStyle = '#fff'; g.fillText('canvas', 50, 55);
+    fetch('img/graphic.png').then(r => r.blob()).then(b => { document.getElementById('blobimg').src = URL.createObjectURL(b); });
+    customElements.define('shadow-gallery', class extends HTMLElement {
+      constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<img src="img/in-shadow.png" alt="In shadow DOM">'; }
+    });
+  </script>
+</body>
+</html>

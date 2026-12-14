@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Images · SaveImages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="images.css">
+</head>
+<body>
+  <header class="top">
+    <div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Filter by URL or text" aria-label="Filter images by URL or text" autocomplete="off" spellcheck="false"></div>
+    <div class="actions">
+      <button class="btn icon" id="loadMore" title="Load more images (scrolls the page once)" aria-label="Load more images" data-icon="scrollDown"></button>
+      <button class="btn icon" id="allTabs" title="Images from all tabs in this window" aria-label="Images from all tabs in this window" aria-pressed="false" data-icon="tabs"></button>
+      <button class="btn icon" id="area" title="Capture an area of the page" aria-label="Capture an area of the page" data-icon="area"></button>
+      <button class="btn icon" id="panel" title="Open in side panel" aria-label="Open in side panel" data-icon="panel"></button>
+      <button class="btn icon" id="openTab" title="Open in a tab" aria-label="Open in a tab" data-icon="external"></button>
+      <button class="btn icon" id="options" title="Settings" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <div class="filters" role="toolbar" aria-label="Filters">
+    <button class="chip-btn" data-menu="sizeMenu" id="sizeChip" aria-haspopup="true"><span>Size</span><span data-icon="chevron"></span></button>
+    <button class="chip-btn" data-menu="typeMenu" id="typeChip" aria-haspopup="true"><span>Type</span><span data-icon="chevron"></span></button>
+    <button class="chip-btn" data-menu="kindMenu" id="kindChip" aria-haspopup="true"><span>Kind</span><span data-icon="chevron"></span></button>
+    <button class="chip-btn" data-menu="sourceMenu" id="sourceChip" aria-haspopup="true"><span>Found in</span><span data-icon="chevron"></span></button>
+    <button class="btn ghost small" id="clearFilters" hidden>Clear filters</button>
+    <span class="spacer"></span>
+    <label class="sort"><span class="sr">Sort by</span>
+      <select class="input small" id="sort" aria-label="Sort by">
+        <option value="position">Page order</option>
+        <option value="size">Largest first</option>
+        <option value="type">File type</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <div class="seg" id="layout" role="group" aria-label="Layout">
+      <button data-v="s" title="Small thumbnails" aria-label="Small thumbnails" data-icon="gridSmall"></button>
+      <button data-v="m" title="Medium thumbnails" aria-label="Medium thumbnails" data-icon="grid"></button>
+      <button data-v="l" title="Large thumbnails" aria-label="Large thumbnails" data-icon="gridLarge"></button>
+      <button data-v="list" title="List with details" aria-label="List with details" data-icon="list"></button>
+    </div>
+  </div>
+
+  <!-- Filter menus -->
+  <div class="menu filter-menu" id="sizeMenu" role="dialog" aria-label="Size filter">
+    <div class="presets" role="group" aria-label="Minimum size">
+      <button data-min="0">Any size</button><button data-min="100">100 px +</button><button data-min="300">300 px +</button><button data-min="800">800 px +</button>
+    </div>
+    <div class="fields">
+      <label>Min width<input class="input" type="number" min="0" id="minWidth" placeholder="0"></label>
+      <label>Min height<input class="input" type="number" min="0" id="minHeight" placeholder="0"></label>
+      <label>Max width<input class="input" type="number" min="0" id="maxWidth" placeholder="Any"></label>
+      <label>Max height<input class="input" type="number" min="0" id="maxHeight" placeholder="Any"></label>
+    </div>
+    <label class="mrow"><input type="checkbox" id="hideTiny"> Hide tiny images (16 px or less)</label>
+  </div>
+  <div class="menu filter-menu" id="typeMenu" role="dialog" aria-label="File type filter"><div class="checks" id="typeChecks"></div></div>
+  <div class="menu filter-menu" id="kindMenu" role="dialog" aria-label="Kind filter">
+    <div class="checks" id="kindChecks"></div>
+    <div class="sep"></div>
+    <label class="mrow"><input type="checkbox" id="hideDuplicates"><span>Hide smaller copies<small>The same picture at other sizes is listed once, at its largest</small></span></label>
+  </div>
+  <div class="menu filter-menu" id="sourceMenu" role="dialog" aria-label="Where images were found"><div class="checks" id="sourceChecks"></div></div>
+
+  <!-- Per-image menu -->
+  <div class="menu" id="itemMenu" role="menu">
+    <button class="item" role="menuitem" data-act="open" data-icon="external">Open image in new tab</button>
+    <button class="item" role="menuitem" data-act="copy" data-icon="copy">Copy image URL</button>
+    <button class="item" role="menuitem" data-act="locate" data-icon="locate">Show on page</button>
+    <div class="sep"></div>
+    <button class="item" role="menuitem" data-act="download" data-icon="download">Download</button>
+    <button class="item" role="menuitem" data-act="save-jpg" data-icon="download">Save as JPG</button>
+    <button class="item" role="menuitem" data-act="save-png" data-icon="download">Save as PNG</button>
+    <button class="item" role="menuitem" data-act="save-webp" data-icon="download">Save as WebP</button>
+    <div class="sep"></div>
+    <button class="item" role="menuitem" data-act="edit" data-icon="edit">Edit image…</button>
+    <button class="item" role="menuitem" data-act="search" data-icon="lens">Search image</button>
+  </div>
+
+  <main id="grid" class="grid m" role="listbox" aria-multiselectable="true" aria-label="Images"></main>
+
+  <section id="state" class="state" hidden>
+    <div class="ill" id="stateIcon"></div>
+    <p id="stateTitle"></p>
+    <p class="small muted" id="stateText"></p>
+    <div class="state-actions">
+      <button class="btn primary" id="stateAllow" hidden></button>
+      <button class="btn" id="stateClear" hidden>Clear filters</button>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <label class="selall"><input type="checkbox" id="selAll" aria-label="Select all shown images"><span id="count"></span></label>
+    <span class="spacer"></span>
+    <label class="opt" title="Convert before saving"><span class="sr">Save as</span>
+      <select class="input small" id="convertTo" aria-label="Save as">
+        <option value="original">Original format</option>
+        <option value="jpg">Convert to JPG</option>
+        <option value="png">Convert to PNG</option>
+        <option value="webp">Convert to WebP</option>
+      </select>
+    </label>
+    <label class="opt zip" title="Put the images in one ZIP file"><input type="checkbox" id="zip"> ZIP</label>
+    <button class="btn primary" id="download" data-icon="download"><span id="dlLabel">Download</span></button>
+  </footer>
+  <div class="progress" id="progress" hidden><i></i></div>
+  <script type="module" src="images.js"></script>
+</body>
+</html>

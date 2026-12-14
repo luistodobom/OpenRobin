@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- comment -->
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Fixture &amp; Friends Blog</title>
+  <atom:link href="http://127.0.0.1/rss2.xml" rel="self" type="application/rss+xml"/>
+  <link>https://fixture.example/</link>
+  <description>A test feed</description>
+  <image><url>https://fixture.example/logo.png</url></image>
+  <item>
+    <title>First post with &lt;b&gt;markup&lt;/b&gt; &amp;amp; entities&#8230;</title>
+    <link>https://fixture.example/first?utm_source=rss</link>
+    <guid isPermaLink="false">post-1</guid>
+    <dc:creator><![CDATA[Ada Lovelace]]></dc:creator>
+    <pubDate>Mon, 02 Dec 2024 10:00:00 +0000</pubDate>
+    <description><![CDATA[<p>Summary of the first post.</p>]]></description>
+    <content:encoded><![CDATA[<p>Hello <b>world</b>, this is the <a href="/relative">first</a> post.</p><img src="/img/photo.jpg" width="600" height="400"><img src="https://feeds.feedburner.com/~r/x/~4/abc" width="1" height="1"><script>alert(1)</script><p onclick="evil()">Click</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Second post: SPONSORED content</title>
+    <link>https://fixture.example/second</link>
+    <pubDate>Tue, 3 Dec 2024 08:30 GMT</pubDate>
+    <description>Plain &lt;i&gt;escaped&lt;/i&gt; html&nbsp;here</description>
+    <enclosure url="https://fixture.example/ep1.mp3" type="audio/mpeg" length="1234"/>
+  </item>
+  <item>
+    <title>Third post, no date</title>
+    <link>https://fixture.example/third</link>
+    <description><p>Raw <em>unescaped</em> HTML<br> in description</p></description>
+  </item>
+</channel>
+</rss>

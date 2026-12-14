@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- App icon (chrome://extensions, Web Store): a play button over a download tray on a blue tile.
+       The tile leaves transparent padding, as the Web Store icon guidelines ask. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b57d0"/>
+  <path fill="#fff" d="M50 28.5v41a3.5 3.5 0 0 0 5.3 3l34-20.5a3.5 3.5 0 0 0 0-6l-34-20.5a3.5 3.5 0 0 0-5.3 3z"/>
+  <path d="M30 78v12a6 6 0 0 0 6 6h56a6 6 0 0 0 6-6V78" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

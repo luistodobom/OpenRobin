@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="COLOR">
+  <!-- Toolbar glyph, hand-placed on the 16 px grid: a picture frame with a download arrow. -->
+  <path fill-rule="evenodd" shape-rendering="crispEdges" d="M1 2h12v6h-2V4H3v6h5v2H1z"/>
+  <rect x="7" y="5" width="2" height="2" shape-rendering="crispEdges"/>
+  <path d="M3 10 5.5 6.5 8 10z"/>
+  <path shape-rendering="crispEdges" d="M12 9h2v3h-2z"/>
+  <path d="M10 12h6l-3 3z"/>
+</svg>

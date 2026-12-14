@@ -1,0 +1,53 @@
+/* Toolbar popup: a Chrome menu bubble. Title row with icon buttons, the current site's feeds,
+   then unread posts as menu-like rows. */
+body { width: 380px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 2px 16px; min-height: 48px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 500; }
+header h1 .count { color: var(--text-2); font-weight: 400; margin-left: 6px; }
+header .actions { display: flex; }
+#refresh.spin svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.site { margin: 4px 12px 8px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-soft-text); padding: 4px 0; }
+.site .srow { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 8px 4px 12px; }
+.site .srow .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.site .srow b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site .srow small { font-size: 12px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site .ri { display: grid; place-items: center; }
+.site .btn { height: 32px; padding: 0 14px; }
+.site .following { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding-right: 8px; }
+.site .following svg.i { width: 16px; height: 16px; }
+.site .serr { padding: 0 12px 8px 44px; font-size: 12px; color: var(--danger); }
+.site .more-feeds { padding: 0 12px 6px 44px; }
+.site .more-feeds button { border: 0; background: none; color: inherit; font: 500 12px var(--font); cursor: pointer; padding: 4px 0; text-decoration: underline; }
+
+main { max-height: 470px; overflow-y: auto; }
+.plist { display: flex; flex-direction: column; }
+.prow {
+  position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px 9px 16px; cursor: pointer;
+  text-decoration: none; color: var(--text);
+}
+.prow:hover { background: var(--hover); text-decoration: none; }
+.prow:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.prow .fav { margin-top: 2px; }
+.prow .t { flex: 1; min-width: 0; }
+.prow .title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; line-height: 1.4; }
+.prow.read .title { font-weight: 400; color: var(--text-2); }
+.prow.hl .title { background: color-mix(in srgb, #fbbc04 30%, transparent); border-radius: 2px; }
+.prow .meta { color: var(--text-2); font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .acts { display: flex; gap: 0; margin: -4px -4px 0 0; opacity: 0; transition: opacity .1s; }
+.prow:hover .acts, .prow:focus-within .acts, .prow .acts .on { opacity: 1; }
+.prow .acts .btn.icon { width: 32px; height: 32px; }
+.prow .acts .btn.icon svg.i { width: 18px; height: 18px; }
+.prow .acts .on { color: var(--accent); }
+
+.pempty { padding: 28px 24px 24px; text-align: center; }
+.pempty .ill { width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-soft-text); }
+.pempty .ill svg.i { width: 28px; height: 28px; }
+.pempty p { margin: 4px 0; }
+.pempty b { font-weight: 500; font-size: 14px; }
+.addrow { display: flex; gap: 8px; margin-top: 12px; }
+.addrow .input { flex: 1; }
+
+footer { border-top: 1px solid var(--border); padding: 6px 8px; display: flex; justify-content: center; }
+footer .btn { height: 32px; }

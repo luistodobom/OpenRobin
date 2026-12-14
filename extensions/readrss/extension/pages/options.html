@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · ReadRSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="options.css">
+<link rel="stylesheet" href="options-extra.css">
+</head>
+<body>
+  <header class="cr-toolbar">
+    <div class="tb-main">
+      <a class="brand" href="reader.html"><span class="logo" data-icon="logo"></span>Settings</a>
+      <div class="tb-center"><div class="search"><span data-icon="search"></span><input type="search" id="q" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false"></div></div>
+    </div>
+  </header>
+  <div class="cr-body">
+    <nav class="sidebar" aria-label="ReadRSS">
+      <a class="nav-item" href="reader.html" data-icon="inbox">Reader</a>
+      <div class="nav-sep"></div>
+      <a class="nav-item" href="#feeds" data-sec="feeds" data-icon="rss">Feeds</a>
+      <a class="nav-item" href="#rules" data-sec="rules" data-icon="filter">Rules</a>
+      <a class="nav-item" href="#updates" data-sec="updates" data-icon="refresh">Updates</a>
+      <a class="nav-item" href="#notifications" data-sec="notifications" data-icon="bell">Notifications</a>
+      <a class="nav-item" href="#reading" data-sec="reading" data-icon="article">Reading</a>
+      <a class="nav-item" href="#privacy" data-sec="privacy" data-icon="lock">Privacy and data</a>
+      <div class="nav-sep"></div>
+      <button class="nav-item" id="navShortcuts" data-icon="keyboard">Keyboard shortcuts<span class="ext" data-icon="external"></span></button>
+      <a class="nav-item" href="https://github.com/luistodobom/OpenRobin/tree/main/extensions/readrss" target="_blank" rel="noopener" data-icon="code">Source code<span class="ext" data-icon="external"></span></a>
+    </nav>
+    <main class="content">
+      <section class="settings" id="feeds">
+        <div class="sec-head row-head"><div><h2 class="sec-title">Feeds</h2><p id="feedsSummary"></p></div>
+          <div class="head-acts"><button class="btn" id="importBtn" data-icon="upload">Import</button><button class="btn" id="exportBtn" data-icon="download">Export</button><a class="btn tonal" href="reader.html?add=" data-icon="add">Follow a site</a></div></div>
+        <input type="file" id="importFile" accept=".opml,.xml,text/xml,application/xml,text/x-opml" hidden>
+        <div class="card" id="importCard" hidden></div>
+        <div class="card feeds-card" id="feedList"></div>
+      </section>
+      <section class="settings" id="rules">
+        <div class="sec-head row-head"><div><h2 class="sec-title">Rules</h2><p>Hide, highlight, star or get notified about posts that match words you choose. Separate alternatives with commas.</p></div>
+          <div class="head-acts"><button class="btn" id="applyRules">Apply to existing posts</button><button class="btn tonal" id="addRule" data-icon="add">Add rule</button></div></div>
+        <div class="card" id="ruleList"></div>
+      </section>
+      <div id="sections"></div>
+      <p class="no-match muted" id="noMatch" hidden>No matching settings.</p>
+      <p class="muted foot">Settings are saved automatically and synced with your browser profile. Feeds and posts stay on this device. ReadRSS is free and open source, and there is no premium tier.</p>
+    </main>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

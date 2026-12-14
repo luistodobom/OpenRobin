@@ -1,0 +1,40 @@
+/* Toolbar popup: laid out like Chrome's own bubbles/app menu (title row, menu-style action
+   rows with icons). Same structure as the other OpenRobin popups. */
+body { width: 340px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 16px; min-height: 48px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 500; }
+.list { display: flex; flex-direction: column; padding: 0; }
+.row {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 40px; padding: 8px 16px;
+  border: 0; background: transparent; color: var(--text); font: 13px var(--font); text-align: left; cursor: pointer;
+}
+button.row:hover { background: var(--hover); }
+button.row:active { background: var(--pressed); }
+button.row[disabled] { opacity: .38; pointer-events: none; }
+.row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.row .ri { display: grid; place-items: center; color: var(--text-2); }
+.row .rt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.row b { font-weight: 400; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row small { color: var(--text-2); font-size: 12px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.primary-row { min-height: 56px; }
+.primary-row .ri { color: var(--accent); }
+.primary-row b { font-weight: 500; }
+.row.danger, .row.danger .ri { color: var(--danger); }
+.sep { height: 1px; background: var(--border); margin: 8px 0; }
+.join { display: flex; gap: 8px; padding: 4px 16px 12px 52px; }
+.join .input { flex: 1; }
+h4 { margin: 4px 16px 4px; font-size: 12px; color: var(--text-2); font-weight: 500; }
+#idle, #inParty { padding-bottom: 8px; }
+.party-head { display: flex; align-items: center; gap: 12px; padding: 4px 16px 12px; }
+.party-head b { display: block; font-weight: 500; }
+.party-head small { display: block; font-size: 12px; }
+.who { display: flex; }
+.av { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; background: var(--c, var(--surface-3)); margin-left: -8px; box-shadow: 0 0 0 2px var(--surface); }
+.av:first-child { margin-left: 0; }
+#msg { display: flex; flex-direction: column; align-items: center; padding: 16px 20px 20px; text-align: center; }
+#msg[hidden] { display: none; }
+#msgText { color: var(--text-2); margin: 8px 0 16px; }
+.err-icon { color: var(--text-2); }
+.err-icon svg.i { width: 32px; height: 32px; }
+.rm { opacity: 0; }
+.row:hover .rm, .row:focus-within .rm { opacity: 1; }

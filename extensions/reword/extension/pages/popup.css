@@ -1,0 +1,52 @@
+/* Toolbar popup — laid out like Chrome's own bubbles/app menu: a title row, menu-style
+   action rows with icons and accelerators, then a settings row with a toggle. */
+body { width: 340px; background: var(--surface); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px 16px; min-height: 48px; }
+header h1 { margin: 0; font-size: 15px; font-weight: 500; }
+header .actions { display: flex; gap: 0; }
+
+.list { display: flex; flex-direction: column; padding: 0; }
+.row {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 40px; padding: 8px 16px;
+  border: 0; background: transparent; color: var(--text); font: 13px var(--font); text-align: left; cursor: pointer;
+}
+button.row:hover, label.row:hover { background: var(--hover); }
+button.row:active { background: var(--pressed); }
+.row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.row .ri { display: grid; place-items: center; color: var(--text-2); }
+.row .rt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.row b { font-weight: 400; font-size: 13px; }
+.row small { color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.primary-row { min-height: 56px; }
+.primary-row .ri { color: var(--accent); }
+.primary-row b { font-weight: 500; }
+.opts .row { padding-top: 10px; padding-bottom: 10px; }
+.row.sub { cursor: default; min-height: 44px; padding-top: 0; padding-left: 52px; }
+.row.sub select.input { width: 180px; height: 32px; }
+.row:has(.switch input:focus-visible) { background: var(--hover); }
+.row[aria-disabled="true"] { opacity: .38; pointer-events: none; }
+.sep { height: 1px; background: var(--border); margin: 8px 0; }
+
+.setup { margin: 4px 12px 8px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-soft-text); display: flex; flex-direction: column; gap: 10px; }
+.setup.warn { background: var(--surface-2); color: var(--text); }
+.setup-text { display: flex; flex-direction: column; }
+.setup b { font-weight: 500; }
+.setup small { font-size: 12px; line-height: 1.4; opacity: .9; }
+.setup .btn { align-self: flex-start; }
+.bar { height: 4px; border-radius: 2px; background: color-mix(in srgb, currentColor 20%, transparent); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: currentColor; transition: width .2s; }
+
+footer { display: flex; align-items: center; gap: 8px; padding: 10px 16px 12px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 12px; margin-top: 4px; }
+footer svg.i { width: 16px; height: 16px; }
+
+/* Cite this page: a segmented style picker like Chrome's, the citation, and Copy */
+.cite { margin: 0 16px 8px 52px; display: flex; flex-direction: column; gap: 10px; }
+.seg { display: inline-flex; align-self: flex-start; border: 1px solid var(--border-strong, var(--border)); border-radius: 16px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--text); font: 500 12px var(--font); height: 28px; padding: 0 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border-strong, var(--border)); }
+.seg button:hover { background: var(--hover); }
+.seg button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-soft-text); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.citation { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 12px; line-height: 1.5; user-select: text; overflow-wrap: anywhere; }
+.cite-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cite-actions small { color: var(--text-2); font-size: 11px; }

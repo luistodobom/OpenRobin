@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- App icon (chrome://extensions, Web Store): a document with a play button on a blue tile,
+       with a progress track under it. The tile leaves transparent padding, as the Web Store asks. -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b57d0"/>
+  <path fill="#fff" d="M41 24h32l18 18v53a5 5 0 0 1-5 5H41a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5z"/>
+  <path fill="#c9d8f5" d="M73 24v13a5 5 0 0 0 5 5h13z"/>
+  <path fill="#0b57d0" d="M55 52.5v27a2 2 0 0 0 3 1.7l22-13.5a2 2 0 0 0 0-3.4l-22-13.5a2 2 0 0 0-3 1.7z"/>
+  <rect x="44" y="88" width="40" height="4" rx="2" fill="#c9d8f5"/>
+  <rect x="44" y="88" width="22" height="4" rx="2" fill="#0b57d0"/>
+</svg>
