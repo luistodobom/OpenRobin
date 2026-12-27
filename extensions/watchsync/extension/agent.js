@@ -37,7 +37,7 @@
   </style><div class="shield"></div><div class="wrap"><div class="grip" title="Drag to resize"></div></div>`;
   const wrap = root.querySelector('.wrap'), shield = root.querySelector('.shield'), grip = root.querySelector('.grip');
   const frame = document.createElement('iframe');
-  frame.allow = 'camera; microphone; autoplay; clipboard-write; fullscreen; display-capture';
+  frame.allow = 'camera; microphone; autoplay; clipboard-write; fullscreen; picture-in-picture; display-capture';
   frame.title = 'WatchSync party';
 
   // Narrow the page so the sidebar sits beside it, not over it.
