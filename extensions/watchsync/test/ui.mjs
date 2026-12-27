@@ -93,6 +93,13 @@ for (const scheme of ['light', 'dark']) {
   const tiles = await fa.evaluate(() => document.querySelectorAll('#tiles .tile').length);
   const remoteVideo = await fa.evaluate(() => [...document.querySelectorAll('#tiles .tile:not(.me) video')].some(v => v.videoWidth > 0));
   console.log(scheme, 'call tiles', tiles, 'remote video frames', remoteVideo);
+  if (remoteVideo && await fa.evaluate(() => document.pictureInPictureEnabled)) {
+    const pip = '.tile:not(.me) .pip';
+    await tap(A.page, fa, pip);
+    await fa.waitForFunction(() => document.pictureInPictureElement?.matches('.tile:not(.me) video'));
+    await tap(A.page, fa, pip);
+    await fa.waitForFunction(() => !document.pictureInPictureElement);
+  }
   // Hidden sidebar + reopen pill
   await tap(A.page, fa, '#hide'); await sleep(500);
   const hidden = await A.page.evaluate(() => getComputedStyle(document.documentElement).width);

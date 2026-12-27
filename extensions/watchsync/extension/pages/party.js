@@ -610,7 +610,14 @@ function tileFor(id, p, stream, mine) {
   if (!t) {
     t = document.createElement('div');
     t.className = 'tile' + (mine ? ' me' : '');
-    t.innerHTML = `<video playsinline autoplay ${mine ? 'muted' : ''}></video><span class="av"></span><span class="lbl"><span></span></span>`;
+    t.innerHTML = `<video playsinline autoplay ${mine ? 'muted' : ''}></video><span class="av"></span><span class="lbl"><span></span></span>
+      <button class="btn icon pip" title="Picture-in-Picture" aria-label="Picture-in-Picture">${icon('pip')}</button>`;
+    t.querySelector('.pip').onclick = async () => {
+      try {
+        if (document.pictureInPictureElement === v) await document.exitPictureInPicture();
+        else await v.requestPictureInPicture();
+      } catch { toast('Picture-in-Picture is unavailable for this video.'); }
+    };
     tiles.set(id, t);
   }
   const v = t.querySelector('video');
@@ -619,7 +626,8 @@ function tileFor(id, p, stream, mine) {
     v.play().catch(() => { $('hearBtn').hidden = false; });
   }
   const camOn = p.cam && stream?.getVideoTracks().some(x => x.readyState === 'live');
-  v.style.visibility = camOn ? 'visible' : 'hidden';
+  v.hidden = !camOn;
+  t.querySelector('.pip').hidden = !camOn || !document.pictureInPictureEnabled;
   const av = t.querySelector('.av'); av.hidden = camOn; av.textContent = p.avatar; av.style.setProperty('--c', p.color);
   t.querySelector('.lbl').innerHTML = `${p.mic ? '' : icon('micOff')}<span>${esc(mine ? 'You' : p.name)}</span>`;
   return t;
@@ -637,7 +645,12 @@ function paintTiles() {
   const order = [];
   if (localStream) order.push(tileFor(me.id, me, localStream, true));
   for (const p of inCall) order.push(tileFor(p.id, p, p.stream, false));
-  box.replaceChildren(...order);
+  // Detaching a video closes its Picture-in-Picture window in Firefox.
+  order.forEach((tile, i) => {
+    if (box.children[i] !== tile) box.insertBefore(tile, box.children[i] || null);
+  });
+  const pip = document.pictureInPictureElement;
+  if (pip && (pip.hidden || !pip.isConnected)) document.exitPictureInPicture().catch(() => {});
   box.classList.toggle('one', order.length === 1);
   $('micBtn').hidden = $('camBtn').hidden = $('hangBtn').hidden = !localStream;
   $('micBtn').classList.toggle('off', !me.mic); $('micBtn').innerHTML = icon(me.mic ? 'mic' : 'micOff');

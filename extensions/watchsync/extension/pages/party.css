@@ -104,6 +104,9 @@ body.drag .composer { box-shadow: inset 0 0 0 2px var(--accent); }
 .tile { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; }
 .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile.me video { transform: scaleX(-1); }
+.tile .pip { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; background: rgba(0,0,0,.55); color: #fff; }
+.tile:not(:hover) .pip:not(:focus-visible) { opacity: 0; }
+.tile .pip:hover { background: rgba(0,0,0,.8); }
 .tile .av { width: 44px; height: 44px; font-size: 24px; position: absolute; }
 .tile .lbl { position: absolute; left: 6px; bottom: 6px; display: flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; max-width: calc(100% - 12px); }
 .tile .lbl span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
